@@ -2,7 +2,7 @@
    the game says (talk, finds, errors) stays above. ADAPTATION: Flash has one screen */
 #include "nayasquest_port.h"
 
-/* as2c-base: 930ce896e0b2 */
+/* as2c-base: 54e732bc14ca */
 void gameclass_drawgui(gameclass *self, mapclass *param1, graphicsclass *param2)
 {
 	(void)self, (void)param1, (void)param2;

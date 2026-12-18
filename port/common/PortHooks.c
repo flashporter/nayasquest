@@ -2,6 +2,7 @@
    room (gameclass.drawgui: the arrows and LEFT, UP, DOWN, RIGHT, slanted as the room is) are here twice as large and are pressed;
    for the rooms seen from above and for the keys that turn her the game has straight and bent arrows. The upper screen keeps the
    room and all that is said. ADAPTATION: Flash has one screen and a keyboard. */
+#include <string.h>
 #include "platform/flash/port_hooks.h"
 #include "nayasquest_port.h"
 
@@ -47,18 +48,53 @@ enum {
 	GROUND, ROOM_ARROWS, ROOM_WORDS, TURNED_WORDS = ROOM_WORDS + 4, LIVES_WORD = TURNED_WORDS + 4, BOX, BOX_EDGE,
 	JUMP_WORD, OK_WORD, SCAN_WORD, SPIN_WORD, ASK_WORD, KEYS_WORD, NUMBER, STRAIGHT = NUMBER + 100, SLANTED = STRAIGHT + 30, PARTS = SLANTED + 30
 };
-enum { HINTS_W = 152, HINTS_H = 112 };
+enum { HINTS_W = 240, HINTS_H = 160 }; /* (room for the longer words of other languages: DROITE was cut) */
 static BitmapData *parts[PARTS];
 static int16_t partX[PARTS], partY[PARTS]; /* where the picture began in what was painted */
+
+/* the next character of a UTF-8 text, as the game's charCodeAt gives it (its fonts have the codes 0-255) */
+static int next_code(const char **text)
+{
+	const uint8_t *s = (const uint8_t *)*text;
+	int code = s[0], more = code >= 0xF0 ? 3 : code >= 0xE0 ? 2 : code >= 0xC0 ? 1 : 0;
+	if (more > 0) {
+		code &= 0x3F >> more;
+	}
+	(*text)++;
+	for (; more > 0 && (**text & 0xC0) == 0x80; more--) {
+		code = code << 6 | (**text & 0x3F);
+		(*text)++;
+	}
+	return code < 256 ? code : '?';
+}
+
+/* the number of characters (not bytes) of a UTF-8 text */
+static int characters(const char *text)
+{
+	int n = 0;
+	while (*text != 0) {
+		next_code(&text);
+		n++;
+	}
+	return n;
+}
+
+/* how many letters a word has more than the English's four (DOWN, LEFT) */
+static int longer(const char *word)
+{
+	int n = characters(word) - 4;
+	return n > 0 ? n : 0;
+}
 
 /* the game's letters, slanted down to the right */
 static void letters(BitmapData *dst, const char *text, int x, int y)
 {
 	ColorTransform white = {0, 0, 0, 1, 255, 255, 255, 0}; /* (the pictures of the letters are black) */
-	for (; *text != 0; text++) {
+	while (*text != 0) {
+		int code = next_code(&text);
 		Matrix at = {2, 0, 0, 2, x, y};
-		int wide = (int)any_to_num(List_get(Naya_now.gfx->bfontlen2, (uint8_t)*text));
-		BitmapData_draw(dst, (const BitmapData *)List_getObj(Naya_now.gfx->bfont2, (uint8_t)*text), &at, &white, NULL, NULL, false);
+		int wide = (int)any_to_num(List_get(Naya_now.gfx->bfontlen2, code));
+		BitmapData_draw(dst, (const BitmapData *)List_getObj(Naya_now.gfx->bfont2, code), &at, &white, NULL, NULL, false);
 		x += wide * 2, y += wide;
 	}
 }
@@ -82,7 +118,9 @@ static void ground(BitmapData *dst)
    of the game (gameclass.drawgui: 254, 187 less) */
 static void paint(int part, BitmapData *to)
 {
-	static const char *const words[] = {"JUMP", "OK", "SCAN", "SPIN", "???"};
+	/* (in the chosen language: port/lang, drawn with the game's letters) */
+	const char *const words[] = {PORT_TEXT("jump", "JUMP"), PORT_TEXT("ok", "OK"), PORT_TEXT("scan", "SCAN"),
+	                             PORT_TEXT("spin", "SPIN"), "???"};
 	graphicsclass *gfx = Naya_now.gfx;
 	BitmapData *kept = gfx->textbuffer;
 	AS3_STORE_FIELD(BitmapData *, gfx, gfx->textbuffer, to);
@@ -94,31 +132,33 @@ static void paint(int part, BitmapData *to)
 		graphicsclass_drawtbimage(gfx, ARROWS, 1, 24, 255, 255, 255, true);
 		break;
 	case ROOM_WORDS:
-		graphicsclass_print(gfx, 1, 12, "LEFT", 255, 255, 255, false);
+		graphicsclass_print(gfx, 1, 12, PORT_TEXT("left", "LEFT"), 255, 255, 255, false);
 		break;
 	case ROOM_WORDS + 1:
-		graphicsclass_print2(gfx, 40, 6, "UP", 255, 255, 255, false);
+		graphicsclass_print2(gfx, 40, 6, PORT_TEXT("up", "UP"), 255, 255, 255, false);
 		break;
 	case ROOM_WORDS + 2:
-		graphicsclass_print2(gfx, 1, 30, "DOWN", 255, 255, 255, false);
+		graphicsclass_print2(gfx, 1, 30 - 3 * longer(PORT_TEXT("down", "DOWN")), PORT_TEXT("down", "DOWN"), 255, 255, 255, false);
 		break;
-	case ROOM_WORDS + 3:
-		graphicsclass_print(gfx, 31, 40, "RIGHT", 255, 255, 255, false);
+	case ROOM_WORDS + 3: /* on from where a longer word than DOWN ends: that one starts higher, to end where DOWN ends (a letter is 6 across, 3 down: AŞAĞI) */
+		graphicsclass_print(gfx, 31 + 6 * longer(PORT_TEXT("down", "DOWN")), 40,
+		                    PORT_TEXT("right", "RIGHT"), 255, 255, 255, false);
 		break;
 	case TURNED_WORDS:
-		graphicsclass_print(gfx, 5, 10, "UP", 255, 255, 255, false);
+		graphicsclass_print(gfx, 5, 10, PORT_TEXT("up", "UP"), 255, 255, 255, false);
 		break;
 	case TURNED_WORDS + 1:
-		graphicsclass_print2(gfx, 30, 1, "RIGHT", 255, 255, 255, false);
+		graphicsclass_print2(gfx, 30, 1, PORT_TEXT("right", "RIGHT"), 255, 255, 255, false);
 		break;
 	case TURNED_WORDS + 2:
-		graphicsclass_print2(gfx, 1, 30, "LEFT", 255, 255, 255, false);
+		graphicsclass_print2(gfx, 1, 30 - 3 * longer(PORT_TEXT("left", "LEFT")), PORT_TEXT("left", "LEFT"), 255, 255, 255, false);
 		break;
-	case TURNED_WORDS + 3:
-		graphicsclass_print(gfx, 35, 38, "DOWN", 255, 255, 255, false);
+	case TURNED_WORDS + 3: /* (on from a longer word than LEFT, as above) */
+		graphicsclass_print(gfx, 35 + 6 * longer(PORT_TEXT("left", "LEFT")), 38,
+		                    PORT_TEXT("down", "DOWN"), 255, 255, 255, false);
 		break;
 	case LIVES_WORD:
-		graphicsclass_print(gfx, 7, 23, "LIVES", 255, 255, 255, false);
+		graphicsclass_print(gfx, 7, 23, PORT_TEXT("lives", "LIVES"), 255, 255, 255, false);
 		break;
 	case BOX:
 	case BOX_EDGE: /* a slanted box like the ones of the talk */
@@ -146,6 +186,20 @@ static void paint(int part, BitmapData *to)
 		}
 	}
 	AS3_STORE_FIELD(BitmapData *, gfx, gfx->textbuffer, kept);
+}
+
+/* the parts with words are painted again in another language (a language change starts the game again, but these
+   statics stay: guide 7.4), and from the game's new pictures: until the new start's first picture Naya_now is still
+   the old start's, whose pictures (UP, DOWN...) are the old language's */
+static void parts_of_language(void)
+{
+	static char painted[sizeof NativeText_language];
+	static const graphicsclass *paintedWith;
+	if (strcmp(painted, NativeText_language) != 0 || paintedWith != Naya_now.gfx) {
+		snprintf(painted, sizeof painted, "%s", NativeText_language);
+		paintedWith = Naya_now.gfx;
+		memset(parts, 0, sizeof parts); /* (the collector takes the old ones) */
+	}
 }
 
 static const BitmapData *part_made(int part)
@@ -193,6 +247,17 @@ static void show(BitmapData *dst, int part, int x, int y, int zoom, uint32_t col
 	ColorTransform tint = {(color >> 16 & 255) / 255.0, (color >> 8 & 255) / 255.0, (color & 255) / 255.0, 1, 0, 0, 0, 0};
 	Matrix at = {zoom, 0, 0, zoom, x + zoom * partX[part], y + zoom * partY[part]};
 	BitmapData_draw(dst, white, &at, &tint, NULL, NULL, false);
+}
+
+/* a picture twice as large, its middle across (way 'x': at x, its top at y) or down (way 'y': at y, its left at x) */
+static void centred(BitmapData *dst, int part, int x, int y, char way, uint32_t color)
+{
+	const BitmapData *p = part_made(part);
+	if (way == 'x') {
+		show(dst, part, x - 2 * partX[part] - p->width, y, 2, color);
+	} else {
+		show(dst, part, x, y - 2 * partY[part] - p->height, 2, color);
+	}
 }
 
 /* a slanted box as a button; false: not touched */
@@ -273,12 +338,13 @@ static void arrows(BitmapData *dst, const Look *look, int down)
 		}
 	} else if (pad_now() == PAD_STRAIGHT) {
 		show(dst, STRAIGHT + ARROWS, MID_X - 60, MID_Y - 56, 2, still);
-		show(dst, STRAIGHT + UP, MID_X - 25, MID_Y - 86, 2, INK(1));
-		show(dst, STRAIGHT + LEFT, MID_X - 92, MID_Y - 50, 2, INK(2));
-		show(dst, STRAIGHT + RIGHT, MID_X + 68, MID_Y - 65, 2, INK(3));
-		show(dst, STRAIGHT + DOWN, MID_X - 54, MID_Y + 62, 2, INK(4));
+		/* (round the middles of the English words: another language's are as long as they are) */
+		centred(dst, STRAIGHT + UP, MID_X, MID_Y - 86, 'x', INK(1));
+		centred(dst, STRAIGHT + LEFT, MID_X - 92, MID_Y, 'y', INK(2));
+		centred(dst, STRAIGHT + RIGHT, MID_X + 68, MID_Y - 1, 'y', INK(3));
+		centred(dst, STRAIGHT + DOWN, MID_X - 1, MID_Y + 62, 'x', INK(4));
 	} else {
-		show(dst, STRAIGHT + FORWARD, MID_X - 96, PAD_Y + 11, 2, INK(1));
+		centred(dst, STRAIGHT + FORWARD, MID_X - 1, PAD_Y + 11, 'x', INK(1));
 		show(dst, STRAIGHT + TURNS, MID_X - 90, PAD_Y + 35, 3, ink(look, down == 2 || down == 3));
 		if (compass_now() > 0) { /* slanted in the rooms, as the game draws it */
 			bool flat = Naya_now.game->diagonalmovement;
@@ -318,6 +384,7 @@ bool PortHooks_drawBottom(BitmapData *dst)
 	Look look = look_now();
 	bool play = !Naya_titles && Naya_now.game != NULL;
 	bool ready = Naya_now.gfx != NULL && Naya_now.gfx->images->length > 26 && Naya_now.gfx->bfontlen2->length == 256; /* its pictures are made */
+	parts_of_language();
 	PortHooks_rect(dst, 0, 0, 320, 240, look.back);
 	if (ready) {
 		show(dst, GROUND, 0, 0, 1, look.line);
@@ -327,6 +394,9 @@ bool PortHooks_drawBottom(BitmapData *dst)
 	if (slanted(dst, ready, SIDE_X, play ? 4 : 44, "jump", play ? JUMP_WORD : OK_WORD, &look, down == 5)) {
 		PortHooks_key(KEY_JUMP);
 		held = 5;
+	}
+	if (!play) { /* the language of the texts (port/lang), on the menus, over the pad */
+		PortHooks_languagePicker(dst, 8, 8, 220, 26);
 	}
 	if (play) {
 		/* (-1: she has not found the scanner yet; the game does not name the key either) */
