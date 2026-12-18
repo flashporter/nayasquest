@@ -130,7 +130,7 @@ void scriptclass_load(scriptclass *self, mapclass *param1, gameclass *param2, co
 			scriptclass_add((scriptclass *)self, "pos(45,102)");
 			scriptclass_add((scriptclass *)self, "colour(0)");
 			scriptclass_add((scriptclass *)self, "width(240)");
-			scriptclass_add((scriptclass *)self, "talk(I must be getting close.)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#5", "talk(I must be getting close.)"));
 			scriptclass_add((scriptclass *)self, "scriptflag(1)");
 		}
 	} else if (as3_streq(param3, "opening2")) {
@@ -138,7 +138,7 @@ void scriptclass_load(scriptclass *self, mapclass *param1, gameclass *param2, co
 			scriptclass_add((scriptclass *)self, "pos(25,90)");
 			scriptclass_add((scriptclass *)self, "colour(0)");
 			scriptclass_add((scriptclass *)self, "width(240)");
-			scriptclass_add((scriptclass *)self, "talk(Finally! This must be it!)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#11", "talk(Finally! This must be it!)"));
 			scriptclass_add((scriptclass *)self, "scriptflag(2)");
 		}
 	} else if (as3_streq(param3, "opening2_2")) {
@@ -146,7 +146,7 @@ void scriptclass_load(scriptclass *self, mapclass *param1, gameclass *param2, co
 			scriptclass_add((scriptclass *)self, "pos(121,10)");
 			scriptclass_add((scriptclass *)self, "colour(0)");
 			scriptclass_add((scriptclass *)self, "width(240)");
-			scriptclass_add((scriptclass *)self, "talkr(The last town before the edge.)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#17", "talkr(The last town before the edge.)"));
 			scriptclass_add((scriptclass *)self, "scriptflag(2)");
 		}
 	} else if (as3_streq(param3, "opening3")) {
@@ -154,7 +154,7 @@ void scriptclass_load(scriptclass *self, mapclass *param1, gameclass *param2, co
 			scriptclass_add((scriptclass *)self, "pos(145,2)");
 			scriptclass_add((scriptclass *)self, "colour(0)");
 			scriptclass_add((scriptclass *)self, "width(260)");
-			scriptclass_add((scriptclass *)self, "talkr(Looks like it's abandoned.)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#23", "talkr(Looks like it's abandoned.)"));
 			scriptclass_add((scriptclass *)self, "scriptflag(3)");
 		}
 	} else if (as3_streq(param3, "opening4")) {
@@ -162,7 +162,7 @@ void scriptclass_load(scriptclass *self, mapclass *param1, gameclass *param2, co
 			scriptclass_add((scriptclass *)self, "pos(161,6)");
 			scriptclass_add((scriptclass *)self, "colour(0)");
 			scriptclass_add((scriptclass *)self, "width(200)");
-			scriptclass_add((scriptclass *)self, "talkr(Just like all the other towns out here.)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#29", "talkr(Just like all the other towns out here.)"));
 			scriptclass_add((scriptclass *)self, "scriptflag(4)");
 		}
 	} else if (as3_streq(param3, "opening5")) {
@@ -170,7 +170,7 @@ void scriptclass_load(scriptclass *self, mapclass *param1, gameclass *param2, co
 			scriptclass_add((scriptclass *)self, "pos(21,118)");
 			scriptclass_add((scriptclass *)self, "colour(0)");
 			scriptclass_add((scriptclass *)self, "width(240)");
-			scriptclass_add((scriptclass *)self, "talkr(I met a monk on the road here. Trying to get away.)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#35", "talkr(I met a monk on the road here. Trying to get away.)"));
 			scriptclass_add((scriptclass *)self, "scriptflag(5)");
 		}
 	} else if (as3_streq(param3, "opening6")) {
@@ -178,7 +178,7 @@ void scriptclass_load(scriptclass *self, mapclass *param1, gameclass *param2, co
 			scriptclass_add((scriptclass *)self, "pos(9,110)");
 			scriptclass_add((scriptclass *)self, "colour(0)");
 			scriptclass_add((scriptclass *)self, "width(300)");
-			scriptclass_add((scriptclass *)self, "talkr(Terrified of whatever it was he saw out here. He couldn't explain it.)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#41", "talkr(Terrified of whatever it was he saw out here. He couldn't explain it.)"));
 			scriptclass_add((scriptclass *)self, "scriptflag(6)");
 		}
 	} else if (as3_streq(param3, "opening7")) {
@@ -186,43 +186,43 @@ void scriptclass_load(scriptclass *self, mapclass *param1, gameclass *param2, co
 			scriptclass_add((scriptclass *)self, "pos(13,122)");
 			scriptclass_add((scriptclass *)self, "colour(0)");
 			scriptclass_add((scriptclass *)self, "width(220)");
-			scriptclass_add((scriptclass *)self, "talkr(He told me that he'd left something behind. Something I could use.)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#47", "talkr(He told me that he'd left something behind. Something I could use.)"));
 			scriptclass_add((scriptclass *)self, "scriptflag(7)");
 		}
 	} else if (as3_streq(param3, "opening8")) {
 		scriptclass_add((scriptclass *)self, "pos(9,138)");
 		scriptclass_add((scriptclass *)self, "colour(0)");
 		scriptclass_add((scriptclass *)self, "width(240)");
-		scriptclass_add((scriptclass *)self, "talkr(This must be his house. I should check it out.)");
+		scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#53", "talkr(This must be his house. I should check it out.)"));
 	} else if (as3_streq(param3, "opening9")) {
 		scriptclass_add((scriptclass *)self, "pos(13,78)");
 		scriptclass_add((scriptclass *)self, "colour(0)");
 		scriptclass_add((scriptclass *)self, "width(240)");
-		scriptclass_add((scriptclass *)self, "talk(No turning back now.)");
+		scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#58", "talk(No turning back now.)"));
 	} else if (as3_streq(param3, "letter")) {
 		scriptclass_add((scriptclass *)self, "haltplayer()");
 		scriptclass_add((scriptclass *)self, "textdelay(240)");
 		scriptclass_add((scriptclass *)self, "pos(133,2)");
 		scriptclass_add((scriptclass *)self, "colour(0)");
 		scriptclass_add((scriptclass *)self, "width(270)");
-		scriptclass_add((scriptclass *)self, "talkr(There's a package here, and a letter...)");
+		scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#65", "talkr(There's a package here, and a letter...)"));
 		scriptclass_add((scriptclass *)self, "fadeout()");
 		scriptclass_add((scriptclass *)self, "delay(60)");
 		scriptclass_add((scriptclass *)self, "textdelay(300)");
 		scriptclass_add((scriptclass *)self, "pos(80,20)");
 		scriptclass_add((scriptclass *)self, "colour(0)");
 		scriptclass_add((scriptclass *)self, "width(240)");
-		scriptclass_add((scriptclass *)self, "talkr(A gift, to anyone who seeks clarity.)");
+		scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#72", "talkr(A gift, to anyone who seeks clarity.)"));
 		scriptclass_add((scriptclass *)self, "textdelay(300)");
 		scriptclass_add((scriptclass *)self, "pos(80,60)");
 		scriptclass_add((scriptclass *)self, "colour(0)");
 		scriptclass_add((scriptclass *)self, "width(240)");
-		scriptclass_add((scriptclass *)self, "talkr(If you've come to see the edge, then this device will help reveal your way.)");
+		scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#77", "talkr(If you've come to see the edge, then this device will help reveal your way.)"));
 		scriptclass_add((scriptclass *)self, "textdelay(300)");
 		scriptclass_add((scriptclass *)self, "pos(80,120)");
 		scriptclass_add((scriptclass *)self, "colour(0)");
 		scriptclass_add((scriptclass *)self, "width(240)");
-		scriptclass_add((scriptclass *)self, "talkr(I hope you find what you're looking for.)");
+		scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#82", "talkr(I hope you find what you're looking for.)"));
 		scriptclass_add((scriptclass *)self, "cleartext()");
 		scriptclass_add((scriptclass *)self, "delay(60)");
 		scriptclass_add((scriptclass *)self, "fadein()");
@@ -230,7 +230,7 @@ void scriptclass_load(scriptclass *self, mapclass *param1, gameclass *param2, co
 		scriptclass_add((scriptclass *)self, "pos(121,-2)");
 		scriptclass_add((scriptclass *)self, "colour(0)");
 		scriptclass_add((scriptclass *)self, "width(260)");
-		scriptclass_add((scriptclass *)self, "talkr(It's some sort of machine...)");
+		scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#90", "talkr(It's some sort of machine...)"));
 		scriptclass_add((scriptclass *)self, "removedoor()");
 		scriptclass_add((scriptclass *)self, "releaseplayer()");
 		scriptclass_add((scriptclass *)self, "gotscanner()");
@@ -240,28 +240,28 @@ void scriptclass_load(scriptclass *self, mapclass *param1, gameclass *param2, co
 		scriptclass_add((scriptclass *)self, "colour(1)");
 		scriptclass_add((scriptclass *)self, "width(260)");
 		if (AS3_NN(gameclass *, param2)->newgameplusmode == 1) {
-			scriptclass_add((scriptclass *)self, "talkr(Found mysterious device...   Press X to use.)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#99", "talkr(Found mysterious device...   Press X to use.)"));
 		} else {
-			scriptclass_add((scriptclass *)self, "talkr(Found cross section scanner! Press X to use.)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#100", "talkr(Found cross section scanner! Press X to use.)"));
 		}
 		scriptclass_add((scriptclass *)self, "fixdoor()");
 		if (AS3_NN(gameclass *, param2)->newgameplusmode == 1) {
 			scriptclass_add((scriptclass *)self, "pos(1,104)");
 			scriptclass_add((scriptclass *)self, "colour(0)");
 			scriptclass_add((scriptclass *)self, "width(280)");
-			scriptclass_add((scriptclass *)self, "talk(Huh, weird. It's not working here?)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#105", "talk(Huh, weird. It's not working here?)"));
 		} else {
 			scriptclass_add((scriptclass *)self, "pos(1,94)");
 			scriptclass_add((scriptclass *)self, "colour(0)");
 			scriptclass_add((scriptclass *)self, "width(280)");
-			scriptclass_add((scriptclass *)self, "talk(Oh, I see! This should be useful.)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#109", "talk(Oh, I see! This should be useful.)"));
 		}
 	} else if (as3_streq(param3, "opening10")) {
 		if (AS3_NN(mapclass *, param1)->scriptflag < 21) {
 			scriptclass_add((scriptclass *)self, "pos(9,98)");
 			scriptclass_add((scriptclass *)self, "colour(0)");
 			scriptclass_add((scriptclass *)self, "width(260)");
-			scriptclass_add((scriptclass *)self, "talk(In a couple of weeks, this town will be gone.)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#114", "talk(In a couple of weeks, this town will be gone.)"));
 			scriptclass_add((scriptclass *)self, "scriptflag(21)");
 		}
 	} else if (as3_streq(param3, "opening11")) {
@@ -269,7 +269,7 @@ void scriptclass_load(scriptclass *self, mapclass *param1, gameclass *param2, co
 			scriptclass_add((scriptclass *)self, "pos(109,2)");
 			scriptclass_add((scriptclass *)self, "colour(0)");
 			scriptclass_add((scriptclass *)self, "width(280)");
-			scriptclass_add((scriptclass *)self, "talkr(The world is shrinking. Every day, the edge gets closer and closer.)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#120", "talkr(The world is shrinking. Every day, the edge gets closer and closer.)"));
 			scriptclass_add((scriptclass *)self, "scriptflag(22)");
 		}
 	} else if (as3_streq(param3, "opening12")) {
@@ -277,7 +277,7 @@ void scriptclass_load(scriptclass *self, mapclass *param1, gameclass *param2, co
 			scriptclass_add((scriptclass *)self, "pos(113,10)");
 			scriptclass_add((scriptclass *)self, "colour(0)");
 			scriptclass_add((scriptclass *)self, "width(240)");
-			scriptclass_add((scriptclass *)self, "talkr(Maybe one day the whole world will shrink to nothing.)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#126", "talkr(Maybe one day the whole world will shrink to nothing.)"));
 			scriptclass_add((scriptclass *)self, "scriptflag(23)");
 		}
 	} else if (as3_streq(param3, "opening13")) {
@@ -288,38 +288,38 @@ void scriptclass_load(scriptclass *self, mapclass *param1, gameclass *param2, co
 		scriptclass_add((scriptclass *)self, "pos(193,30)");
 		scriptclass_add((scriptclass *)self, "colour(0)");
 		scriptclass_add((scriptclass *)self, "width(240)");
-		scriptclass_add((scriptclass *)self, "talkr(So this is it?)");
+		scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#134", "talkr(So this is it?)"));
 	} else if (as3_streq(param3, "one2")) {
 		scriptclass_add((scriptclass *)self, "pos(25,90)");
 		scriptclass_add((scriptclass *)self, "colour(0)");
 		scriptclass_add((scriptclass *)self, "width(240)");
-		scriptclass_add((scriptclass *)self, "talk(I must be getting close now.)");
+		scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#139", "talk(I must be getting close now.)"));
 	} else if (as3_streq(param3, "one3")) {
 		scriptclass_add((scriptclass *)self, "pos(9,94)");
 		scriptclass_add((scriptclass *)self, "colour(0)");
 		scriptclass_add((scriptclass *)self, "width(180)");
-		scriptclass_add((scriptclass *)self, "talk(I need to watch my step around here...)");
+		scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#144", "talk(I need to watch my step around here...)"));
 	} else if (as3_streq(param3, "one4")) {
 		scriptclass_add((scriptclass *)self, "pos(153,98)");
 		scriptclass_add((scriptclass *)self, "colour(0)");
 		scriptclass_add((scriptclass *)self, "width(210)");
 		if (AS3_NN(gameclass *, param2)->newgameplusmode == 1) {
-			scriptclass_add((scriptclass *)self, "talkr(This spinner should come in useful here.)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#149", "talkr(This spinner should come in useful here.)"));
 		} else {
-			scriptclass_add((scriptclass *)self, "talkr(This scanner should come in useful here.)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#150", "talkr(This scanner should come in useful here.)"));
 		}
 	} else if (as3_streq(param3, "one5")) {
 		scriptclass_add((scriptclass *)self, "pos(157,102)");
 		scriptclass_add((scriptclass *)self, "colour(0)");
 		scriptclass_add((scriptclass *)self, "width(240)");
-		scriptclass_add((scriptclass *)self, "talkr(I can figure this out.)");
+		scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#155", "talkr(I can figure this out.)"));
 	} else if (as3_streq(param3, "intermission1_1")) {
 		if (AS3_NN(mapclass *, param1)->scriptflag < 25) {
 			scriptclass_add((scriptclass *)self, "scriptflag(25)");
 			scriptclass_add((scriptclass *)self, "pos(33,78)");
 			scriptclass_add((scriptclass *)self, "colour(0)");
 			scriptclass_add((scriptclass *)self, "width(240)");
-			scriptclass_add((scriptclass *)self, "talk(I'm back outside?)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#161", "talk(I'm back outside?)"));
 		}
 	} else if (as3_streq(param3, "intermission1_2")) {
 		if (AS3_NN(mapclass *, param1)->scriptflag < 26) {
@@ -327,7 +327,7 @@ void scriptclass_load(scriptclass *self, mapclass *param1, gameclass *param2, co
 			scriptclass_add((scriptclass *)self, "pos(25,110)");
 			scriptclass_add((scriptclass *)self, "colour(0)");
 			scriptclass_add((scriptclass *)self, "width(240)");
-			scriptclass_add((scriptclass *)self, "talk(What is this place?)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#167", "talk(What is this place?)"));
 		}
 	} else if (as3_streq(param3, "intermission1_3")) {
 		if (AS3_NN(mapclass *, param1)->scriptflag < 27) {
@@ -335,7 +335,7 @@ void scriptclass_load(scriptclass *self, mapclass *param1, gameclass *param2, co
 			scriptclass_add((scriptclass *)self, "pos(9,78)");
 			scriptclass_add((scriptclass *)self, "colour(0)");
 			scriptclass_add((scriptclass *)self, "width(200)");
-			scriptclass_add((scriptclass *)self, "talk(The edge must be further out than I thought.)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#173", "talk(The edge must be further out than I thought.)"));
 		}
 	} else if (as3_streq(param3, "intermission1_4")) {
 		if (AS3_NN(mapclass *, param1)->scriptflag < 28) {
@@ -343,7 +343,7 @@ void scriptclass_load(scriptclass *self, mapclass *param1, gameclass *param2, co
 			scriptclass_add((scriptclass *)self, "pos(5,94)");
 			scriptclass_add((scriptclass *)self, "colour(0)");
 			scriptclass_add((scriptclass *)self, "width(270)");
-			scriptclass_add((scriptclass *)self, "talk(So be it. I'm not turning back.)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#179", "talk(So be it. I'm not turning back.)"));
 		}
 	} else if (as3_streq(param3, "intermission1_5")) {
 		if (AS3_NN(mapclass *, param1)->scriptflag < 29) {
@@ -351,7 +351,7 @@ void scriptclass_load(scriptclass *self, mapclass *param1, gameclass *param2, co
 			scriptclass_add((scriptclass *)self, "pos(9,82)");
 			scriptclass_add((scriptclass *)self, "colour(0)");
 			scriptclass_add((scriptclass *)self, "width(220)");
-			scriptclass_add((scriptclass *)self, "talk(I've heard so many stories about this place.)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#185", "talk(I've heard so many stories about this place.)"));
 		}
 	} else if (as3_streq(param3, "intermission1_6")) {
 		if (AS3_NN(mapclass *, param1)->scriptflag < 30) {
@@ -359,7 +359,7 @@ void scriptclass_load(scriptclass *self, mapclass *param1, gameclass *param2, co
 			scriptclass_add((scriptclass *)self, "pos(5,90)");
 			scriptclass_add((scriptclass *)self, "colour(0)");
 			scriptclass_add((scriptclass *)self, "width(240)");
-			scriptclass_add((scriptclass *)self, "talk(Stories of terrible things at the edge of the world.)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#191", "talk(Stories of terrible things at the edge of the world.)"));
 		}
 	} else if (as3_streq(param3, "intermission1_7")) {
 		if (AS3_NN(mapclass *, param1)->scriptflag < 31) {
@@ -367,7 +367,7 @@ void scriptclass_load(scriptclass *self, mapclass *param1, gameclass *param2, co
 			scriptclass_add((scriptclass *)self, "pos(9,94)");
 			scriptclass_add((scriptclass *)self, "colour(0)");
 			scriptclass_add((scriptclass *)self, "width(240)");
-			scriptclass_add((scriptclass *)self, "talk(I don't believe the stories.)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#197", "talk(I don't believe the stories.)"));
 		}
 	} else if (as3_streq(param3, "intermission1_8")) {
 		if (AS3_NN(mapclass *, param1)->scriptflag < 32) {
@@ -375,7 +375,7 @@ void scriptclass_load(scriptclass *self, mapclass *param1, gameclass *param2, co
 			scriptclass_add((scriptclass *)self, "pos(9,94)");
 			scriptclass_add((scriptclass *)self, "colour(0)");
 			scriptclass_add((scriptclass *)self, "width(240)");
-			scriptclass_add((scriptclass *)self, "talk(I only believe what I can see for myself, with my own eyes.)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#203", "talk(I only believe what I can see for myself, with my own eyes.)"));
 		}
 	} else if (as3_streq(param3, "intermission1_9")) {
 		if (AS3_NN(mapclass *, param1)->scriptflag < 33) {
@@ -383,30 +383,30 @@ void scriptclass_load(scriptclass *self, mapclass *param1, gameclass *param2, co
 			scriptclass_add((scriptclass *)self, "pos(9,102)");
 			scriptclass_add((scriptclass *)self, "colour(0)");
 			scriptclass_add((scriptclass *)self, "width(270)");
-			scriptclass_add((scriptclass *)self, "talk(I'm going to look over the edge, and see the truth for myself.)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#209", "talk(I'm going to look over the edge, and see the truth for myself.)"));
 		}
 	} else if (as3_streq(param3, "two1")) {
 		scriptclass_add((scriptclass *)self, "pos(141,10)");
 		scriptclass_add((scriptclass *)self, "colour(0)");
 		scriptclass_add((scriptclass *)self, "width(240)");
-		scriptclass_add((scriptclass *)self, "talkr(I feel like I understand better, the closer I get.)");
+		scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#214", "talkr(I feel like I understand better, the closer I get.)"));
 	} else if (as3_streq(param3, "two2")) {
 		scriptclass_add((scriptclass *)self, "pos(25,110)");
 		scriptclass_add((scriptclass *)self, "colour(0)");
 		scriptclass_add((scriptclass *)self, "width(240)");
-		scriptclass_add((scriptclass *)self, "talk(The way the world is.)");
+		scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#219", "talk(The way the world is.)"));
 	} else if (as3_streq(param3, "two3")) {
 		scriptclass_add((scriptclass *)self, "pos(13,94)");
 		scriptclass_add((scriptclass *)self, "colour(0)");
 		scriptclass_add((scriptclass *)self, "width(240)");
-		scriptclass_add((scriptclass *)self, "talk(I wonder if anyone else has ever gotten this close?)");
+		scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#224", "talk(I wonder if anyone else has ever gotten this close?)"));
 	} else if (as3_streq(param3, "intermission2_1")) {
 		if (AS3_NN(mapclass *, param1)->scriptflag < 40) {
 			scriptclass_add((scriptclass *)self, "scriptflag(40)");
 			scriptclass_add((scriptclass *)self, "pos(165,6)");
 			scriptclass_add((scriptclass *)self, "colour(0)");
 			scriptclass_add((scriptclass *)self, "width(240)");
-			scriptclass_add((scriptclass *)self, "talkr(It's becoming clearer.)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#230", "talkr(It's becoming clearer.)"));
 		}
 	} else if (as3_streq(param3, "intermission2_2")) {
 		if (AS3_NN(mapclass *, param1)->scriptflag < 41) {
@@ -414,7 +414,7 @@ void scriptclass_load(scriptclass *self, mapclass *param1, gameclass *param2, co
 			scriptclass_add((scriptclass *)self, "pos(5,90)");
 			scriptclass_add((scriptclass *)self, "colour(0)");
 			scriptclass_add((scriptclass *)self, "width(240)");
-			scriptclass_add((scriptclass *)self, "talk(Just a moment, here and there.)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#236", "talk(Just a moment, here and there.)"));
 		}
 	} else if (as3_streq(param3, "intermission2_3")) {
 		if (AS3_NN(mapclass *, param1)->scriptflag < 42) {
@@ -422,7 +422,7 @@ void scriptclass_load(scriptclass *self, mapclass *param1, gameclass *param2, co
 			scriptclass_add((scriptclass *)self, "pos(13,110)");
 			scriptclass_add((scriptclass *)self, "colour(0)");
 			scriptclass_add((scriptclass *)self, "width(280)");
-			scriptclass_add((scriptclass *)self, "talk(But I feel like the closer I get,)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#242", "talk(But I feel like the closer I get,)"));
 		}
 	} else if (as3_streq(param3, "intermission2_4")) {
 		if (AS3_NN(mapclass *, param1)->scriptflag < 43) {
@@ -430,7 +430,7 @@ void scriptclass_load(scriptclass *self, mapclass *param1, gameclass *param2, co
 			scriptclass_add((scriptclass *)self, "pos(125,10)");
 			scriptclass_add((scriptclass *)self, "colour(0)");
 			scriptclass_add((scriptclass *)self, "width(240)");
-			scriptclass_add((scriptclass *)self, "talkr(the more I see the strings that hold the world together.)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#248", "talkr(the more I see the strings that hold the world together.)"));
 		}
 	} else if (as3_streq(param3, "intermission2_5")) {
 		if (AS3_NN(mapclass *, param1)->scriptflag < 44) {
@@ -438,59 +438,59 @@ void scriptclass_load(scriptclass *self, mapclass *param1, gameclass *param2, co
 			scriptclass_add((scriptclass *)self, "pos(17,78)");
 			scriptclass_add((scriptclass *)self, "colour(0)");
 			scriptclass_add((scriptclass *)self, "width(190)");
-			scriptclass_add((scriptclass *)self, "talk(I can feel it.)");
+			scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#254", "talk(I can feel it.)"));
 		}
 	} else if (as3_streq(param3, "final1")) {
 		scriptclass_add((scriptclass *)self, "pos(105,34)");
 		scriptclass_add((scriptclass *)self, "colour(0)");
 		scriptclass_add((scriptclass *)self, "width(240)");
-		scriptclass_add((scriptclass *)self, "talkr(Wait, I...   )");
+		scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#259", "talkr(Wait, I...   )"));
 	} else if (as3_streq(param3, "final3")) {
 		scriptclass_add((scriptclass *)self, "pos(133,204)");
 		scriptclass_add((scriptclass *)self, "colour(0)");
 		scriptclass_add((scriptclass *)self, "width(240)");
-		scriptclass_add((scriptclass *)self, "talk(I had no idea there was so much out here...)");
+		scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#264", "talk(I had no idea there was so much out here...)"));
 	} else if (as3_streq(param3, "final4")) {
 		scriptclass_add((scriptclass *)self, "pos(125,18)");
 		scriptclass_add((scriptclass *)self, "colour(0)");
 		scriptclass_add((scriptclass *)self, "width(190)");
-		scriptclass_add((scriptclass *)self, "talkr(I thought I caught a glimpse of the edge, just now.)");
+		scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#269", "talkr(I thought I caught a glimpse of the edge, just now.)"));
 	} else if (as3_streq(param3, "final5")) {
 		scriptclass_add((scriptclass *)self, "pos(101,70)");
 		scriptclass_add((scriptclass *)self, "colour(0)");
 		scriptclass_add((scriptclass *)self, "width(140)");
-		scriptclass_add((scriptclass *)self, "talk(Just for a moment...)");
+		scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#274", "talk(Just for a moment...)"));
 	} else if (as3_streq(param3, "final8")) {
 		scriptclass_add((scriptclass *)self, "pos(89,218)");
 		scriptclass_add((scriptclass *)self, "colour(0)");
 		scriptclass_add((scriptclass *)self, "width(240)");
-		scriptclass_add((scriptclass *)self, "talk(No. Not yet.)");
+		scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#279", "talk(No. Not yet.)"));
 	} else if (as3_streq(param3, "final9")) {
 		scriptclass_add((scriptclass *)self, "pos(10,80)");
 		scriptclass_add((scriptclass *)self, "colour(0)");
 		scriptclass_add((scriptclass *)self, "width(190)");
-		scriptclass_add((scriptclass *)self, "talk(I haven't reached it. Not yet.)");
+		scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#284", "talk(I haven't reached it. Not yet.)"));
 	} else if (as3_streq(param3, "final10")) {
 		scriptclass_add((scriptclass *)self, "runending()");
 		scriptclass_add((scriptclass *)self, "pos(13,118)");
 		scriptclass_add((scriptclass *)self, "colour(0)");
 		scriptclass_add((scriptclass *)self, "width(240)");
-		scriptclass_add((scriptclass *)self, "talk(I won't give up.)");
+		scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#290", "talk(I won't give up.)"));
 	} else if (as3_streq(param3, "ending1")) {
 		scriptclass_add((scriptclass *)self, "pos(40,110)");
 		scriptclass_add((scriptclass *)self, "colour(0)");
 		scriptclass_add((scriptclass *)self, "width(240)");
-		scriptclass_add((scriptclass *)self, "talk(I'm going to see everything.)");
+		scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#295", "talk(I'm going to see everything.)"));
 	} else if (as3_streq(param3, "ending2")) {
 		scriptclass_add((scriptclass *)self, "pos(90,130)");
 		scriptclass_add((scriptclass *)self, "colour(0)");
 		scriptclass_add((scriptclass *)self, "width(240)");
-		scriptclass_add((scriptclass *)self, "talk(The edge is in sight.)");
+		scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#300", "talk(The edge is in sight.)"));
 	} else if (as3_streq(param3, "ending3")) {
 		scriptclass_add((scriptclass *)self, "pos(140,150)");
 		scriptclass_add((scriptclass *)self, "colour(0)");
 		scriptclass_add((scriptclass *)self, "width(240)");
-		scriptclass_add((scriptclass *)self, "talk(Closer than ever.)");
+		scriptclass_add((scriptclass *)self, NativeText_lang("scriptclass.load#305", "talk(Closer than ever.)"));
 	} else if (as3_streq(param3, "savepoint1")) {
 		scriptclass_add((scriptclass *)self, "saveprogression(1)");
 		scriptclass_add((scriptclass *)self, "saveflash()");

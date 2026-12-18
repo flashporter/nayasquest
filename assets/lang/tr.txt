@@ -1,0 +1,227 @@
+Main.gamerender#2	OYUN KAYDEDLD
+Main.gamerender#3	HATA: ÇOK FAZLA
+Main.gamerender#4	PARAZT
+Main.gamerender#5	HATA: ÇOK FAZLA
+Main.gamerender#6	PARAZT
+Main.render#1	[Balamak için tkla]
+Main.titlerender#10	DEVAM ET
+Main.titlerender#11	YEN OYUN+
+Main.titlerender#12	NORMAL OYUN
+Main.titlerender#13	DEVAM ET
+Main.titlerender#14	DEVAM ET
+Main.titlerender#15	YEN OYUN
+Main.titlerender#16	YEN OYUN
+Main.titlerender#17	DEVAM ET
+Main.titlerender#18	[A'YA BAS]
+Main.titlerender#19	YEN OYUN
+Main.titlerender#2	Terry Cavanagh'tan
+Main.titlerender#20	DEVAM ET
+Main.titlerender#21	DEVAM ET
+Main.titlerender#22	BRNC KAYIT NOKTASI
+Main.titlerender#23	KNC KAYIT NOKTASI
+Main.titlerender#24	ÜÇÜNCÜ KAYIT NOKTASI
+Main.titlerender#25	DÖRDÜNCÜ KAYIT NOKTASI
+Main.titlerender#26	SON KAYIT NOKTASI
+Main.titlerender#27	BRNC KAYIT NOKTASI
+Main.titlerender#28	BRNC KAYIT NOKTASI
+Main.titlerender#29	KNC KAYIT NOKTASI
+Main.titlerender#3	YEN OYUN+
+Main.titlerender#30	KNC KAYIT NOKTASI
+Main.titlerender#31	ÜÇÜNCÜ KAYIT NOKTASI
+Main.titlerender#32	ÜÇÜNCÜ KAYIT NOKTASI
+Main.titlerender#33	DÖRDÜNCÜ KAYIT NOKTASI
+Main.titlerender#34	DÖRDÜNCÜ KAYIT NOKTASI
+Main.titlerender#35	SON KAYIT NOKTASI
+Main.titlerender#36	SON KAYIT NOKTASI
+Main.titlerender#37	YUKARI =
+Main.titlerender#38	KUZEYBATI
+Main.titlerender#39	    YUKARI =
+Main.titlerender#4	YEN OYUN+
+Main.titlerender#40	KUZEYDOU
+Main.titlerender#41	(VARSAYILAN)
+Main.titlerender#42	[A - MENÜ]
+Main.titlerender#43	SON
+Main.titlerender#44	OYUN BTT
+Main.titlerender#45	KAYIT NOKTASINDAN DEVAM
+Main.titlerender#46	KAYIT NOKTASINDAN DEVAM
+Main.titlerender#47	BU ODADAN DEVAM
+Main.titlerender#48	ÖNCEK ODADAN DEVAM
+Main.titlerender#49	BU ODADAN DEVAM
+Main.titlerender#5	NORMAL OYUN
+Main.titlerender#50	ÖNCEK ODADAN DEVAM
+Main.titlerender#51	KAYIT NOKTASINDAN DEVAM
+Main.titlerender#52	BU ODADAN DEVAM
+Main.titlerender#53	ÖNCEK ODADAN DEVAM
+Main.titlerender#54	KAYIT NOKTASINDAN DEVAM
+Main.titlerender#55	KAYIT NOKTASINDAN DEVAM
+Main.titlerender#6	DEVAM ET
+Main.titlerender#7	YEN OYUN+
+Main.titlerender#8	NORMAL OYUN
+Main.titlerender#9	NORMAL OYUN
+Preloader.checkFrame#1	YÜKLENYOR...
+gameclass.drawgui#1	SOL
+gameclass.drawgui#10	SOL
+gameclass.drawgui#100	B - DÖNDÜR
+gameclass.drawgui#101	B - TARA
+gameclass.drawgui#11	A - ZIPLA
+gameclass.drawgui#12	B - DÖNDÜR
+gameclass.drawgui#13	B - TARA
+gameclass.drawgui#14	B - ???
+gameclass.drawgui#16	CAN
+gameclass.drawgui#17	SOL
+gameclass.drawgui#18	SA
+gameclass.drawgui#19	YUKARI
+gameclass.drawgui#2	SA
+gameclass.drawgui#20	AAI
+gameclass.drawgui#21	YUKARI
+gameclass.drawgui#22	AAI
+gameclass.drawgui#23	SA
+gameclass.drawgui#24	SOL
+gameclass.drawgui#25	A - ZIPLA
+gameclass.drawgui#26	B - ???
+gameclass.drawgui#27	B - DÖNDÜR
+gameclass.drawgui#28	B - TARA
+gameclass.drawgui#3	SOL
+gameclass.drawgui#30	CAN
+gameclass.drawgui#31	SOL
+gameclass.drawgui#32	SA
+gameclass.drawgui#33	YUKARI
+gameclass.drawgui#34	AAI
+gameclass.drawgui#35	YUKARI
+gameclass.drawgui#36	AAI
+gameclass.drawgui#37	SA
+gameclass.drawgui#38	SOL
+gameclass.drawgui#39	A - ZIPLA
+gameclass.drawgui#4	SA
+gameclass.drawgui#40	B - DÖNDÜR
+gameclass.drawgui#41	B - TARA
+gameclass.drawgui#43	CAN
+gameclass.drawgui#44	SOL
+gameclass.drawgui#45	SA
+gameclass.drawgui#46	SOL
+gameclass.drawgui#47	SA
+gameclass.drawgui#48	YUKARI
+gameclass.drawgui#49	AAI
+gameclass.drawgui#5	YUKARI
+gameclass.drawgui#50	YUKARI
+gameclass.drawgui#51	AAI
+gameclass.drawgui#52	SA
+gameclass.drawgui#53	SOL
+gameclass.drawgui#54	SOL
+gameclass.drawgui#55	SA
+gameclass.drawgui#56	YUKARI
+gameclass.drawgui#57	AAI
+gameclass.drawgui#58	YUKARI
+gameclass.drawgui#59	AAI
+gameclass.drawgui#6	AAI
+gameclass.drawgui#60	SA
+gameclass.drawgui#61	SOL
+gameclass.drawgui#62	A - ZIPLA
+gameclass.drawgui#63	B - ???
+gameclass.drawgui#64	B - DÖNDÜR
+gameclass.drawgui#65	B - TARA
+gameclass.drawgui#67	CAN
+gameclass.drawgui#68	SOL
+gameclass.drawgui#69	SA
+gameclass.drawgui#7	YUKARI
+gameclass.drawgui#70	YUKARI
+gameclass.drawgui#71	AAI
+gameclass.drawgui#72	YUKARI
+gameclass.drawgui#73	AAI
+gameclass.drawgui#74	SA
+gameclass.drawgui#75	SOL
+gameclass.drawgui#76	A - ZIPLA
+gameclass.drawgui#77	B - DÖNDÜR
+gameclass.drawgui#78	B - TARA
+gameclass.drawgui#79	
+gameclass.drawgui#8	AAI
+gameclass.drawgui#80	SOL
+gameclass.drawgui#81	SA
+gameclass.drawgui#82	YUKARI
+gameclass.drawgui#83	AAI
+gameclass.drawgui#84	YUKARI
+gameclass.drawgui#85	AAI
+gameclass.drawgui#86	SA
+gameclass.drawgui#87	SOL
+gameclass.drawgui#88	A - ZIPLA
+gameclass.drawgui#89	B - DÖNDÜR
+gameclass.drawgui#9	SA
+gameclass.drawgui#90	B - TARA
+gameclass.drawgui#91	SOL
+gameclass.drawgui#92	SA
+gameclass.drawgui#93	YUKARI
+gameclass.drawgui#94	AAI
+gameclass.drawgui#95	YUKARI
+gameclass.drawgui#96	AAI
+gameclass.drawgui#97	SA
+gameclass.drawgui#98	SOL
+gameclass.drawgui#99	A - ZIPLA
+graphicsclass.drawterminal#1	   *** SSTEM TERMNAL ***  
+graphicsclass.drawterminal#10	HAZIR
+graphicsclass.drawterminal#11	SEVYE = [
+graphicsclass.drawterminal#9	HAZIR_
+port.down	AAI
+port.jump	ATLA
+port.keys	YÖN
+port.left	SOL
+port.lives	CAN
+port.ok	SEÇ
+port.right	SA
+port.scan	TARA
+port.spin	DÖN
+port.up	YUKARI
+scriptclass.load#100	talkr(KEST TARAYICISI BULUNDU! KULLANMAK ÇN B'YE BAS.)
+scriptclass.load#105	talk(HIH, TUHAF. BURADA ÇALIMIYOR MU?)
+scriptclass.load#109	talk(HA, ANLADIM! BU E YARAR.)
+scriptclass.load#11	talk(SONUNDA! BURASI OLMALI!)
+scriptclass.load#114	talk(BRKAÇ HAFTAYA KALMAZ, BU KASABA YOK OLUR.)
+scriptclass.load#120	talkr(DÜNYA KÜÇÜLÜYOR. KENAR HER GÜN BRAZ DAHA YAKLAIYOR.)
+scriptclass.load#126	talkr(BELK BR GÜN BÜTÜN DÜNYA KÜÇÜLÜP YOK OLACAK.)
+scriptclass.load#134	talkr(DEMEK BU MU?)
+scriptclass.load#139	talk(ARTIK ÇOK YAKLAMI OLMALIYIM.)
+scriptclass.load#144	talk(BURADA ADIMIMA DKKAT ETMELYM...)
+scriptclass.load#149	talkr(BU DÖNDÜRÜCÜ BURADA ME YARAR.)
+scriptclass.load#150	talkr(BU TARAYICI BURADA ME YARAR.)
+scriptclass.load#155	talkr(BUNU ÇÖZEBLRM.)
+scriptclass.load#161	talk(YNE DIARIDA MIYIM?)
+scriptclass.load#167	talk(BURASI DA NERES?)
+scriptclass.load#17	talkr(KENARDAN ÖNCEK SON KASABA.)
+scriptclass.load#173	talk(KENAR SANDIIMDAN DAHA UZAKTA OLMALI.)
+scriptclass.load#179	talk(OLSUN. GER DÖNMEYECEM.)
+scriptclass.load#185	talk(BURASI HAKKINDA NE ÇOK HKÂYE DUYDUM.)
+scriptclass.load#191	talk(DÜNYANIN KENARINDAK KORKUNÇ EYLERN HKÂYELER.)
+scriptclass.load#197	talk(O HKÂYELERE NANMIYORUM.)
+scriptclass.load#203	talk(YALNIZCA KEND GÖZÜMLE GÖRDÜÜME NANIRIM.)
+scriptclass.load#209	talk(KENARDAN ÖTEYE BAKIP GERÇE KEND GÖZÜMLE GÖRECEM.)
+scriptclass.load#214	talkr(YAKLATIKÇA DAHA Y ANLIYORMUUM GB.)
+scriptclass.load#219	talk(DÜNYANIN NASIL OLDUUNU.)
+scriptclass.load#224	talk(BAKA HÇ KMSE BU KADAR YAKLAMI MIDIR ACABA?)
+scriptclass.load#23	talkr(TERK EDLM GB GÖRÜNÜYOR.)
+scriptclass.load#230	talkr(GTTKÇE NETLEYOR.)
+scriptclass.load#236	talk(SADECE BR AN, ORADA BURADA.)
+scriptclass.load#242	talk(AMA YAKLATIKÇA,)
+scriptclass.load#248	talkr(DÜNYAYI BR ARADA TUTAN PLER DAHA ÇOK GÖRÜYORUM SANK.)
+scriptclass.load#254	talk(HSSEDEBLYORUM.)
+scriptclass.load#259	talkr(DUR, BEN...   )
+scriptclass.load#264	talk(BURADA BU KADAR ÇOK EY OLDUUNU BLMYORDUM...)
+scriptclass.load#269	talkr(AZ ÖNCE KENARI BR ANLIK GÖRDÜM SANDIM.)
+scriptclass.load#274	talk(SADECE BR ANLIINA...)
+scriptclass.load#279	talk(HAYIR. HENÜZ DEL.)
+scriptclass.load#284	talk(ORAYA VARMADIM. HENÜZ DEL.)
+scriptclass.load#29	talkr(BURADAK BÜTÜN DER KASABALAR GB.)
+scriptclass.load#290	talk(PES ETMEYECEM.)
+scriptclass.load#295	talk(HER EY GÖRECEM.)
+scriptclass.load#300	talk(KENAR GÖRÜNDÜ.)
+scriptclass.load#305	talk(HÇ OLMADII KADAR YAKIN.)
+scriptclass.load#35	talkr(BURAYA GELRKEN YOLDA BR KELE KARILATIM. KAÇMAYA ÇALIIYORDU.)
+scriptclass.load#41	talkr(BURADA GÖRDÜÜ EY ONU DEHETE DÜÜRMÜTÜ. NE OLDUUNU ANLATAMADI.)
+scriptclass.load#47	talkr(ARKASINDA BR EY BIRAKTIINI SÖYLED. ME YARAYACAK BR EY.)
+scriptclass.load#5	talk(YAKLAIYOR OLMALIYIM.)
+scriptclass.load#53	talkr(BU ONUN EV OLMALI. BR BAKAYIM.)
+scriptclass.load#58	talk(ARTIK GER DÖNÜ YOK.)
+scriptclass.load#65	talkr(BURADA BR PAKET VAR, BR DE MEKTUP...)
+scriptclass.load#72	talkr(AÇIKLIK ARAYAN HERKESE BR ARMAAN.)
+scriptclass.load#77	talkr(KENARI GÖRMEYE GELDYSEN, BU ALET YOLUNU BULMANA YARDIM EDECEK.)
+scriptclass.load#82	talkr(UMARIM ARADIINI BULURSUN.)
+scriptclass.load#90	talkr(BR ÇET MAKNE...)
+scriptclass.load#99	talkr(GZEML BR ALET BULUNDU...   KULLANMAK ÇN B'YE BAS.)

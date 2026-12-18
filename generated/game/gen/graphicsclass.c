@@ -1504,11 +1504,16 @@ void graphicsclass_terminal(graphicsclass *self, gameclass *param1, const char *
 void graphicsclass_drawterminal(graphicsclass *self, gameclass *param1, mapclass *param2)
 {
 	gameclass *_t1;
+	gameclass *_t2;
+	gameclass *_t3;
+	gameclass *_t4;
+	int32_t _t5;
+	const char *_t6;
 	AS3_SELF(self);
 	graphicsclass_drawisobox((graphicsclass *)self, 67, AS3_INT((9 + ((Number)(AS3_NN(gameclass *, param1)->terminaldelay) * 20))), 35, 25, 1, 0);
 	graphicsclass_drawisobox((graphicsclass *)self, 67, AS3_INT((9 + ((Number)(AS3_NN(gameclass *, param1)->terminaldelay) * 20))), 35, 25, 1, 0);
 	AS3_NN(gameclass *, param1)->termline = 0;
-	graphicsclass_terminal((graphicsclass *)self, param1, "   *** SYSTEM TERMINAL ***  ");
+	_t1 = param1, graphicsclass_terminal((graphicsclass *)self, _t1, NativeText_lang("graphicsclass.drawterminal#1", "   *** SYSTEM TERMINAL ***  "));
 	graphicsclass_terminal((graphicsclass *)self, param1, "");
 	self->j = 0;
 	while (self->j < 9) {
@@ -1520,7 +1525,7 @@ void graphicsclass_drawterminal(graphicsclass *self, gameclass *param1, mapclass
 			} else if (mapclass_height((mapclass *)param2, self->i, self->j) == (-1)) {
 				AS3_STORE_FIELD(const char *, AS3_NN(gameclass *, param1), AS3_NN(gameclass *, param1)->termtext, AS3_CAT(AS3_NN(gameclass *, param1)->termtext, "-"));
 			} else {
-				_t1 = param1, AS3_STORE_FIELD(const char *, AS3_NN(gameclass *, _t1), AS3_NN(gameclass *, _t1)->termtext, AS3_CAT(AS3_NN(gameclass *, param1)->termtext, ((help_inited ? (void)0 : help_static_init()), help_hexadex(mapclass_height((mapclass *)param2, self->i, self->j)))));
+				_t2 = param1, AS3_STORE_FIELD(const char *, AS3_NN(gameclass *, _t2), AS3_NN(gameclass *, _t2)->termtext, AS3_CAT(AS3_NN(gameclass *, param1)->termtext, ((help_inited ? (void)0 : help_static_init()), help_hexadex(mapclass_height((mapclass *)param2, self->i, self->j)))));
 			}
 			if (self->i != 8) {
 				AS3_STORE_FIELD(const char *, AS3_NN(gameclass *, param1), AS3_NN(gameclass *, param1)->termtext, AS3_CAT(AS3_NN(gameclass *, param1)->termtext, ","));
@@ -1536,11 +1541,11 @@ void graphicsclass_drawterminal(graphicsclass *self, gameclass *param1, mapclass
 		self->j = (int32_t)(uint32_t)(((int64_t)self->j + 1));
 	}
 	if (as3_mod(help_slowsine, 32) >= 16) {
-		graphicsclass_terminal((graphicsclass *)self, param1, "READY_");
+		_t3 = param1, graphicsclass_terminal((graphicsclass *)self, _t3, NativeText_lang("graphicsclass.drawterminal#9", "READY_"));
 	} else {
-		graphicsclass_terminal((graphicsclass *)self, param1, "READY");
+		_t4 = param1, graphicsclass_terminal((graphicsclass *)self, _t4, NativeText_lang("graphicsclass.drawterminal#10", "READY"));
 	}
-	graphicsclass_print2((graphicsclass *)self, 70, AS3_INT((35 + ((Number)(AS3_NN(gameclass *, param1)->terminaldelay) * 20))), "HEIGHT = [", 255, 128, 128, false);
+	_t5 = AS3_INT((35 + ((Number)(AS3_NN(gameclass *, param1)->terminaldelay) * 20))), _t6 = NativeText_lang("graphicsclass.drawterminal#11", "HEIGHT = ["), graphicsclass_print2((graphicsclass *)self, 70, _t5, _t6, 255, 128, 128, false);
 }
 
 void graphicsclass_draweditorfloor(graphicsclass *self, gameclass *param1, mapclass *param2)

@@ -2139,6 +2139,81 @@ void Main_editorrender(Main *self, KeyPoll *param1, graphicsclass *param2, mapcl
 
 void Main_titlerender(Main *self, KeyPoll *param1, graphicsclass *param2, mapclass *param3, gameclass *param4, entityclass *param5)
 {
+	int32_t _t1;
+	const char *_t2;
+	const char *_t3;
+	const char *_t4;
+	const char *_t5;
+	const char *_t6;
+	const char *_t7;
+	const char *_t8;
+	const char *_t9;
+	const char *_t10;
+	const char *_t11;
+	const char *_t12;
+	const char *_t13;
+	const char *_t14;
+	const char *_t15;
+	const char *_t16;
+	const char *_t17;
+	const char *_t18;
+	const char *_t19;
+	const char *_t20;
+	const char *_t21;
+	int32_t _t22;
+	const char *_t23;
+	int32_t _t24;
+	const char *_t25;
+	int32_t _t26;
+	const char *_t27;
+	int32_t _t28;
+	const char *_t29;
+	int32_t _t30;
+	const char *_t31;
+	int32_t _t32;
+	const char *_t33;
+	int32_t _t34;
+	const char *_t35;
+	int32_t _t36;
+	const char *_t37;
+	int32_t _t38;
+	const char *_t39;
+	int32_t _t40;
+	const char *_t41;
+	int32_t _t42;
+	const char *_t43;
+	int32_t _t44;
+	const char *_t45;
+	int32_t _t46;
+	const char *_t47;
+	int32_t _t48;
+	const char *_t49;
+	int32_t _t50;
+	const char *_t51;
+	int32_t _t52;
+	const char *_t53;
+	int32_t _t54;
+	const char *_t55;
+	int32_t _t56;
+	const char *_t57;
+	int32_t _t58;
+	const char *_t59;
+	int32_t _t60;
+	const char *_t61;
+	const char *_t62;
+	const char *_t63;
+	const char *_t64;
+	const char *_t65;
+	const char *_t66;
+	const char *_t67;
+	const char *_t68;
+	const char *_t69;
+	const char *_t70;
+	const char *_t71;
+	const char *_t72;
+	const char *_t73;
+	const char *_t74;
+	const char *_t75;
 	AS3_SELF(self);
 	graphicsclass_drawbackground_menu((graphicsclass *)param2, param4);
 	graphicsclass_drawmergeimage((graphicsclass *)param2, 2, 0, 0);
@@ -2246,153 +2321,153 @@ void Main_titlerender(Main *self, KeyPoll *param1, graphicsclass *param2, mapcla
 	graphicsclass_movetotextbuffer((graphicsclass *)param2);
 	if ((AS3_NN(gameclass *, param4)->menumode < 2) && (AS3_NN(gameclass *, param4)->menumode >= (-1))) {
 		graphicsclass_print4((graphicsclass *)param2, 5, (int32_t)(uint32_t)(((int64_t)155 + (AS3_NN(gameclass *, param4)->menulerp))), "NAYA'S QUEST", 200, 200, 200, false);
-		graphicsclass_print2((graphicsclass *)param2, 15, (int32_t)(uint32_t)(((int64_t)175 + (AS3_NN(gameclass *, param4)->menulerp))), "by Terry Cavanagh", 200, 200, 200, false);
+		_t1 = (int32_t)(uint32_t)(((int64_t)175 + (AS3_NN(gameclass *, param4)->menulerp))), _t2 = NativeText_lang("Main.titlerender#2", "by Terry Cavanagh"), graphicsclass_print2((graphicsclass *)param2, 15, _t1, _t2, 200, 200, 200, false);
 	}
 	if (AS3_NN(gameclass *, param4)->menumode == 0) {
 		if (AS3_NN(gameclass *, param4)->newgameplusunlocked == 1) {
 			if (AS3_NN(gameclass *, param4)->menuselection == 0) {
 				if (as3_mod(as3_floor(((Number)(AS3_NN(gameclass *, param4)->menuslectiontimer) / 4)), 2) == 0) {
-					graphicsclass_print((graphicsclass *)param2, 180, 60, "NEW GAME+", 255, 100, 100, false);
+					_t3 = NativeText_lang("Main.titlerender#3", "NEW GAME+"), graphicsclass_print((graphicsclass *)param2, 180, 60, _t3, 255, 100, 100, false);
 				} else {
-					graphicsclass_print((graphicsclass *)param2, 180, 60, "NEW GAME+", 100, 100, 100, false);
+					_t4 = NativeText_lang("Main.titlerender#4", "NEW GAME+"), graphicsclass_print((graphicsclass *)param2, 180, 60, _t4, 100, 100, 100, false);
 				}
-				graphicsclass_print((graphicsclass *)param2, 180, 75, "NORMAL GAME", 100, 100, 100, false);
-				graphicsclass_print((graphicsclass *)param2, 180, 90, "RESTORE GAME", 100, 100, 100, false);
+				_t5 = NativeText_lang("Main.titlerender#5", "NORMAL GAME"), graphicsclass_print((graphicsclass *)param2, 180, 75, _t5, 100, 100, 100, false);
+				_t6 = NativeText_lang("Main.titlerender#6", "RESTORE GAME"), graphicsclass_print((graphicsclass *)param2, 180, 90, _t6, 100, 100, 100, false);
 			} else if (AS3_NN(gameclass *, param4)->menuselection == 1) {
-				graphicsclass_print((graphicsclass *)param2, 180, 60, "NEW GAME+", 170, 100, 100, false);
+				_t7 = NativeText_lang("Main.titlerender#7", "NEW GAME+"), graphicsclass_print((graphicsclass *)param2, 180, 60, _t7, 170, 100, 100, false);
 				if (as3_mod(as3_floor(((Number)(AS3_NN(gameclass *, param4)->menuslectiontimer) / 4)), 2) == 0) {
-					graphicsclass_print((graphicsclass *)param2, 180, 75, "NORMAL GAME", 200, 200, 200, false);
+					_t8 = NativeText_lang("Main.titlerender#8", "NORMAL GAME"), graphicsclass_print((graphicsclass *)param2, 180, 75, _t8, 200, 200, 200, false);
 				} else {
-					graphicsclass_print((graphicsclass *)param2, 180, 75, "NORMAL GAME", 100, 100, 100, false);
+					_t9 = NativeText_lang("Main.titlerender#9", "NORMAL GAME"), graphicsclass_print((graphicsclass *)param2, 180, 75, _t9, 100, 100, 100, false);
 				}
-				graphicsclass_print((graphicsclass *)param2, 180, 90, "RESTORE GAME", 100, 100, 100, false);
+				_t10 = NativeText_lang("Main.titlerender#10", "RESTORE GAME"), graphicsclass_print((graphicsclass *)param2, 180, 90, _t10, 100, 100, 100, false);
 			} else {
-				graphicsclass_print((graphicsclass *)param2, 180, 60, "NEW GAME+", 170, 100, 100, false);
-				graphicsclass_print((graphicsclass *)param2, 180, 75, "NORMAL GAME", 100, 100, 100, false);
+				_t11 = NativeText_lang("Main.titlerender#11", "NEW GAME+"), graphicsclass_print((graphicsclass *)param2, 180, 60, _t11, 170, 100, 100, false);
+				_t12 = NativeText_lang("Main.titlerender#12", "NORMAL GAME"), graphicsclass_print((graphicsclass *)param2, 180, 75, _t12, 100, 100, 100, false);
 				if (as3_mod(as3_floor(((Number)(AS3_NN(gameclass *, param4)->menuslectiontimer) / 4)), 2) == 0) {
-					graphicsclass_print((graphicsclass *)param2, 180, 90, "RESTORE GAME", 200, 200, 200, false);
+					_t13 = NativeText_lang("Main.titlerender#13", "RESTORE GAME"), graphicsclass_print((graphicsclass *)param2, 180, 90, _t13, 200, 200, 200, false);
 				} else {
-					graphicsclass_print((graphicsclass *)param2, 180, 90, "RESTORE GAME", 100, 100, 100, false);
+					_t14 = NativeText_lang("Main.titlerender#14", "RESTORE GAME"), graphicsclass_print((graphicsclass *)param2, 180, 90, _t14, 100, 100, 100, false);
 				}
 			}
 		} else if (AS3_NN(gameclass *, param4)->menuselection == 0) {
 			if (as3_mod(as3_floor(((Number)(AS3_NN(gameclass *, param4)->menuslectiontimer) / 4)), 2) == 0) {
-				graphicsclass_print((graphicsclass *)param2, 180, 60, "NEW GAME", 200, 200, 200, false);
+				_t15 = NativeText_lang("Main.titlerender#15", "NEW GAME"), graphicsclass_print((graphicsclass *)param2, 180, 60, _t15, 200, 200, 200, false);
 			} else {
-				graphicsclass_print((graphicsclass *)param2, 180, 60, "NEW GAME", 100, 100, 100, false);
+				_t16 = NativeText_lang("Main.titlerender#16", "NEW GAME"), graphicsclass_print((graphicsclass *)param2, 180, 60, _t16, 100, 100, 100, false);
 			}
 			if (AS3_NN(gameclass *, param4)->saveprogression > 0) {
-				graphicsclass_print((graphicsclass *)param2, 180, 75, "RESTORE GAME", 100, 100, 100, false);
+				_t17 = NativeText_lang("Main.titlerender#17", "RESTORE GAME"), graphicsclass_print((graphicsclass *)param2, 180, 75, _t17, 100, 100, 100, false);
 			} else {
-				graphicsclass_print((graphicsclass *)param2, 180, 75, "[PRESS Z OR SPACE]", 100, 100, 100, false);
+				_t18 = NativeText_lang("Main.titlerender#18", "[PRESS Z OR SPACE]"), graphicsclass_print((graphicsclass *)param2, 180, 75, _t18, 100, 100, 100, false);
 			}
 		} else {
-			graphicsclass_print((graphicsclass *)param2, 180, 60, "NEW GAME", 100, 100, 100, false);
+			_t19 = NativeText_lang("Main.titlerender#19", "NEW GAME"), graphicsclass_print((graphicsclass *)param2, 180, 60, _t19, 100, 100, 100, false);
 			if (as3_mod(as3_floor(((Number)(AS3_NN(gameclass *, param4)->menuslectiontimer) / 4)), 2) == 0) {
-				graphicsclass_print((graphicsclass *)param2, 180, 75, "RESTORE GAME", 200, 200, 200, false);
+				_t20 = NativeText_lang("Main.titlerender#20", "RESTORE GAME"), graphicsclass_print((graphicsclass *)param2, 180, 75, _t20, 200, 200, 200, false);
 			} else {
-				graphicsclass_print((graphicsclass *)param2, 180, 75, "RESTORE GAME", 100, 100, 100, false);
+				_t21 = NativeText_lang("Main.titlerender#21", "RESTORE GAME"), graphicsclass_print((graphicsclass *)param2, 180, 75, _t21, 100, 100, 100, false);
 			}
 		}
 	} else if (AS3_NN(gameclass *, param4)->menumode == 1) {
 		if (AS3_NN(gameclass *, param4)->saveprogression >= 1) {
-			graphicsclass_print((graphicsclass *)param2, (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), 60, "FIRST SAVE POINT", 100, 100, 100, false);
+			_t22 = (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), _t23 = NativeText_lang("Main.titlerender#22", "FIRST SAVE POINT"), graphicsclass_print((graphicsclass *)param2, _t22, 60, _t23, 100, 100, 100, false);
 		}
 		if (AS3_NN(gameclass *, param4)->saveprogression >= 2) {
-			graphicsclass_print((graphicsclass *)param2, (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), 75, "SECOND SAVE POINT", 100, 100, 100, false);
+			_t24 = (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), _t25 = NativeText_lang("Main.titlerender#23", "SECOND SAVE POINT"), graphicsclass_print((graphicsclass *)param2, _t24, 75, _t25, 100, 100, 100, false);
 		}
 		if (AS3_NN(gameclass *, param4)->saveprogression >= 3) {
-			graphicsclass_print((graphicsclass *)param2, (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), 90, "THIRD SAVE POINT", 100, 100, 100, false);
+			_t26 = (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), _t27 = NativeText_lang("Main.titlerender#24", "THIRD SAVE POINT"), graphicsclass_print((graphicsclass *)param2, _t26, 90, _t27, 100, 100, 100, false);
 		}
 		if (AS3_NN(gameclass *, param4)->saveprogression >= 4) {
-			graphicsclass_print((graphicsclass *)param2, (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), 105, "FOURTH SAVE POINT", 100, 100, 100, false);
+			_t28 = (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), _t29 = NativeText_lang("Main.titlerender#25", "FOURTH SAVE POINT"), graphicsclass_print((graphicsclass *)param2, _t28, 105, _t29, 100, 100, 100, false);
 		}
 		if (AS3_NN(gameclass *, param4)->saveprogression >= 5) {
-			graphicsclass_print((graphicsclass *)param2, (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), 120, "FINAL SAVE POINT", 100, 100, 100, false);
+			_t30 = (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), _t31 = NativeText_lang("Main.titlerender#26", "FINAL SAVE POINT"), graphicsclass_print((graphicsclass *)param2, _t30, 120, _t31, 100, 100, 100, false);
 		}
 		if (AS3_NN(gameclass *, param4)->menuselection == 0) {
 			if (as3_mod(as3_floor(((Number)(AS3_NN(gameclass *, param4)->menuslectiontimer) / 4)), 2) == 0) {
-				graphicsclass_print((graphicsclass *)param2, (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), 60, "FIRST SAVE POINT", 200, 200, 200, false);
+				_t32 = (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), _t33 = NativeText_lang("Main.titlerender#27", "FIRST SAVE POINT"), graphicsclass_print((graphicsclass *)param2, _t32, 60, _t33, 200, 200, 200, false);
 			} else {
-				graphicsclass_print((graphicsclass *)param2, (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), 60, "FIRST SAVE POINT", 100, 100, 100, false);
+				_t34 = (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), _t35 = NativeText_lang("Main.titlerender#28", "FIRST SAVE POINT"), graphicsclass_print((graphicsclass *)param2, _t34, 60, _t35, 100, 100, 100, false);
 			}
 		} else if (AS3_NN(gameclass *, param4)->menuselection == 1) {
 			if (as3_mod(as3_floor(((Number)(AS3_NN(gameclass *, param4)->menuslectiontimer) / 4)), 2) == 0) {
-				graphicsclass_print((graphicsclass *)param2, (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), 75, "SECOND SAVE POINT", 200, 200, 200, false);
+				_t36 = (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), _t37 = NativeText_lang("Main.titlerender#29", "SECOND SAVE POINT"), graphicsclass_print((graphicsclass *)param2, _t36, 75, _t37, 200, 200, 200, false);
 			} else {
-				graphicsclass_print((graphicsclass *)param2, (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), 75, "SECOND SAVE POINT", 100, 100, 100, false);
+				_t38 = (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), _t39 = NativeText_lang("Main.titlerender#30", "SECOND SAVE POINT"), graphicsclass_print((graphicsclass *)param2, _t38, 75, _t39, 100, 100, 100, false);
 			}
 		} else if (AS3_NN(gameclass *, param4)->menuselection == 2) {
 			if (as3_mod(as3_floor(((Number)(AS3_NN(gameclass *, param4)->menuslectiontimer) / 4)), 2) == 0) {
-				graphicsclass_print((graphicsclass *)param2, (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), 90, "THIRD SAVE POINT", 200, 200, 200, false);
+				_t40 = (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), _t41 = NativeText_lang("Main.titlerender#31", "THIRD SAVE POINT"), graphicsclass_print((graphicsclass *)param2, _t40, 90, _t41, 200, 200, 200, false);
 			} else {
-				graphicsclass_print((graphicsclass *)param2, (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), 90, "THIRD SAVE POINT", 100, 100, 100, false);
+				_t42 = (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), _t43 = NativeText_lang("Main.titlerender#32", "THIRD SAVE POINT"), graphicsclass_print((graphicsclass *)param2, _t42, 90, _t43, 100, 100, 100, false);
 			}
 		} else if (AS3_NN(gameclass *, param4)->menuselection == 3) {
 			if (as3_mod(as3_floor(((Number)(AS3_NN(gameclass *, param4)->menuslectiontimer) / 4)), 2) == 0) {
-				graphicsclass_print((graphicsclass *)param2, (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), 105, "FOURTH SAVE POINT", 200, 200, 200, false);
+				_t44 = (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), _t45 = NativeText_lang("Main.titlerender#33", "FOURTH SAVE POINT"), graphicsclass_print((graphicsclass *)param2, _t44, 105, _t45, 200, 200, 200, false);
 			} else {
-				graphicsclass_print((graphicsclass *)param2, (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), 105, "FOURTH SAVE POINT", 100, 100, 100, false);
+				_t46 = (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), _t47 = NativeText_lang("Main.titlerender#34", "FOURTH SAVE POINT"), graphicsclass_print((graphicsclass *)param2, _t46, 105, _t47, 100, 100, 100, false);
 			}
 		} else if (AS3_NN(gameclass *, param4)->menuselection == 4) {
 			if (as3_mod(as3_floor(((Number)(AS3_NN(gameclass *, param4)->menuslectiontimer) / 4)), 2) == 0) {
-				graphicsclass_print((graphicsclass *)param2, (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), 120, "FINAL SAVE POINT", 200, 200, 200, false);
+				_t48 = (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), _t49 = NativeText_lang("Main.titlerender#35", "FINAL SAVE POINT"), graphicsclass_print((graphicsclass *)param2, _t48, 120, _t49, 200, 200, 200, false);
 			} else {
-				graphicsclass_print((graphicsclass *)param2, (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), 120, "FINAL SAVE POINT", 100, 100, 100, false);
+				_t50 = (int32_t)(uint32_t)(((int64_t)180 + (AS3_NN(gameclass *, param4)->menulerp))), _t51 = NativeText_lang("Main.titlerender#36", "FINAL SAVE POINT"), graphicsclass_print((graphicsclass *)param2, _t50, 120, _t51, 100, 100, 100, false);
 			}
 		}
 	} else if ((AS3_NN(gameclass *, param4)->menumode == 2) || (AS3_NN(gameclass *, param4)->menumode == 3)) {
 		if ((AS3_NN(gameclass *, param4)->menuslectiontimer == 0) || (AS3_NN(gameclass *, param4)->menuselection == 1)) {
 			if (as3_mod(as3_floor(((Number)(AS3_NN(gameclass *, param4)->menuslectiontimer) / 8)), 2) == 0) {
-				graphicsclass_print((graphicsclass *)param2, (int32_t)(uint32_t)(((int64_t)20 - (AS3_NN(gameclass *, param4)->menulerp))), 100, "UP IS", 200, 200, 200, false);
-				graphicsclass_print((graphicsclass *)param2, (int32_t)(uint32_t)(((int64_t)20 - (AS3_NN(gameclass *, param4)->menulerp))), 110, "NORTHWEST", 200, 200, 200, false);
+				_t52 = (int32_t)(uint32_t)(((int64_t)20 - (AS3_NN(gameclass *, param4)->menulerp))), _t53 = NativeText_lang("Main.titlerender#37", "UP IS"), graphicsclass_print((graphicsclass *)param2, _t52, 100, _t53, 200, 200, 200, false);
+				_t54 = (int32_t)(uint32_t)(((int64_t)20 - (AS3_NN(gameclass *, param4)->menulerp))), _t55 = NativeText_lang("Main.titlerender#38", "NORTHWEST"), graphicsclass_print((graphicsclass *)param2, _t54, 110, _t55, 200, 200, 200, false);
 			}
 		}
 		if ((AS3_NN(gameclass *, param4)->menuslectiontimer == 0) || (AS3_NN(gameclass *, param4)->menuselection == 0)) {
 			if (as3_mod(as3_floor(((Number)(AS3_NN(gameclass *, param4)->menuslectiontimer) / 8)), 2) == 0) {
-				graphicsclass_print2((graphicsclass *)param2, (int32_t)(uint32_t)(((int64_t)250 + (AS3_NN(gameclass *, param4)->menulerp))), 77, "    UP IS", 200, 200, 200, false);
-				graphicsclass_print2((graphicsclass *)param2, (int32_t)(uint32_t)(((int64_t)250 + (AS3_NN(gameclass *, param4)->menulerp))), 87, "NORTHEAST", 200, 200, 200, false);
-				graphicsclass_print2((graphicsclass *)param2, (int32_t)(uint32_t)(((int64_t)250 + (AS3_NN(gameclass *, param4)->menulerp))), 97, "(DEFAULT)", 200, 200, 200, false);
+				_t56 = (int32_t)(uint32_t)(((int64_t)250 + (AS3_NN(gameclass *, param4)->menulerp))), _t57 = NativeText_lang("Main.titlerender#39", "    UP IS"), graphicsclass_print2((graphicsclass *)param2, _t56, 77, _t57, 200, 200, 200, false);
+				_t58 = (int32_t)(uint32_t)(((int64_t)250 + (AS3_NN(gameclass *, param4)->menulerp))), _t59 = NativeText_lang("Main.titlerender#40", "NORTHEAST"), graphicsclass_print2((graphicsclass *)param2, _t58, 87, _t59, 200, 200, 200, false);
+				_t60 = (int32_t)(uint32_t)(((int64_t)250 + (AS3_NN(gameclass *, param4)->menulerp))), _t61 = NativeText_lang("Main.titlerender#41", "(DEFAULT)"), graphicsclass_print2((graphicsclass *)param2, _t60, 97, _t61, 200, 200, 200, false);
 			}
 		}
 	} else if (AS3_NN(gameclass *, param4)->menumode == 4) {
 		if (as3_mod(as3_floor(((Number)(AS3_NN(gameclass *, param4)->menuslectiontimer) / 8)), 2) == 0) {
 			if (AS3_NN(gameclass *, param4)->endingmenubutton <= 0) {
-				graphicsclass_print2((graphicsclass *)param2, 5, 200, "[Z - MENU]", 196, 196, 196, false);
+				_t62 = NativeText_lang("Main.titlerender#42", "[Z - MENU]"), graphicsclass_print2((graphicsclass *)param2, 5, 200, _t62, 196, 196, 196, false);
 			}
 		}
-		graphicsclass_print((graphicsclass *)param2, 270, 225, "THE END", 0, 0, 0, false);
+		_t63 = NativeText_lang("Main.titlerender#43", "THE END"), graphicsclass_print((graphicsclass *)param2, 270, 225, _t63, 0, 0, 0, false);
 	} else if (AS3_NN(gameclass *, param4)->menumode == 5) {
-		graphicsclass_print4((graphicsclass *)param2, 20, 36, "GAME OVER", 200, 200, 200, false);
+		_t64 = NativeText_lang("Main.titlerender#44", "GAME OVER"), graphicsclass_print4((graphicsclass *)param2, 20, 36, _t64, 200, 200, 200, false);
 		if (AS3_NN(graphicsclass *, param2)->background >= 3) {
 			if (as3_mod(as3_floor(((Number)(AS3_NN(gameclass *, param4)->menuslectiontimer) / 4)), 2) == 0) {
-				graphicsclass_print2((graphicsclass *)param2, 150, 102, "RETRY FROM SAVEPOINT", 200, 200, 200, false);
+				_t65 = NativeText_lang("Main.titlerender#45", "RETRY FROM SAVEPOINT"), graphicsclass_print2((graphicsclass *)param2, 150, 102, _t65, 200, 200, 200, false);
 			} else {
-				graphicsclass_print2((graphicsclass *)param2, 150, 102, "RETRY FROM SAVEPOINT", 100, 100, 100, false);
+				_t66 = NativeText_lang("Main.titlerender#46", "RETRY FROM SAVEPOINT"), graphicsclass_print2((graphicsclass *)param2, 150, 102, _t66, 100, 100, 100, false);
 			}
 		} else if (AS3_NN(gameclass *, param4)->menuselection == 0) {
 			if (as3_mod(as3_floor(((Number)(AS3_NN(gameclass *, param4)->menuslectiontimer) / 4)), 2) == 0) {
 				if (AS3_NN(mapclass *, param3)->previousdoor == AS3_NN(gameclass *, param4)->enterlevel) {
-					graphicsclass_print2((graphicsclass *)param2, 150, 97, "RETRY FROM CURRENT ROOM", 200, 200, 200, false);
+					_t67 = NativeText_lang("Main.titlerender#47", "RETRY FROM CURRENT ROOM"), graphicsclass_print2((graphicsclass *)param2, 150, 97, _t67, 200, 200, 200, false);
 				} else {
-					graphicsclass_print2((graphicsclass *)param2, 150, 97, "RETRY FROM PREVIOUS ROOM", 200, 200, 200, false);
+					_t68 = NativeText_lang("Main.titlerender#48", "RETRY FROM PREVIOUS ROOM"), graphicsclass_print2((graphicsclass *)param2, 150, 97, _t68, 200, 200, 200, false);
 				}
 			} else if (AS3_NN(mapclass *, param3)->previousdoor == AS3_NN(gameclass *, param4)->enterlevel) {
-				graphicsclass_print2((graphicsclass *)param2, 150, 97, "RETRY FROM CURRENT ROOM", 100, 100, 100, false);
+				_t69 = NativeText_lang("Main.titlerender#49", "RETRY FROM CURRENT ROOM"), graphicsclass_print2((graphicsclass *)param2, 150, 97, _t69, 100, 100, 100, false);
 			} else {
-				graphicsclass_print2((graphicsclass *)param2, 150, 97, "RETRY FROM PREVIOUS ROOM", 100, 100, 100, false);
+				_t70 = NativeText_lang("Main.titlerender#50", "RETRY FROM PREVIOUS ROOM"), graphicsclass_print2((graphicsclass *)param2, 150, 97, _t70, 100, 100, 100, false);
 			}
-			graphicsclass_print2((graphicsclass *)param2, 150, 107, "RETRY FROM SAVEPOINT", 100, 100, 100, false);
+			_t71 = NativeText_lang("Main.titlerender#51", "RETRY FROM SAVEPOINT"), graphicsclass_print2((graphicsclass *)param2, 150, 107, _t71, 100, 100, 100, false);
 		} else {
 			if (AS3_NN(mapclass *, param3)->previousdoor == AS3_NN(gameclass *, param4)->enterlevel) {
-				graphicsclass_print2((graphicsclass *)param2, 150, 97, "RETRY FROM CURRENT ROOM", 100, 100, 100, false);
+				_t72 = NativeText_lang("Main.titlerender#52", "RETRY FROM CURRENT ROOM"), graphicsclass_print2((graphicsclass *)param2, 150, 97, _t72, 100, 100, 100, false);
 			} else {
-				graphicsclass_print2((graphicsclass *)param2, 150, 97, "RETRY FROM PREVIOUS ROOM", 100, 100, 100, false);
+				_t73 = NativeText_lang("Main.titlerender#53", "RETRY FROM PREVIOUS ROOM"), graphicsclass_print2((graphicsclass *)param2, 150, 97, _t73, 100, 100, 100, false);
 			}
 			if (as3_mod(as3_floor(((Number)(AS3_NN(gameclass *, param4)->menuslectiontimer) / 4)), 2) == 0) {
-				graphicsclass_print2((graphicsclass *)param2, 150, 107, "RETRY FROM SAVEPOINT", 200, 200, 200, false);
+				_t74 = NativeText_lang("Main.titlerender#54", "RETRY FROM SAVEPOINT"), graphicsclass_print2((graphicsclass *)param2, 150, 107, _t74, 200, 200, 200, false);
 			} else {
-				graphicsclass_print2((graphicsclass *)param2, 150, 107, "RETRY FROM SAVEPOINT", 100, 100, 100, false);
+				_t75 = NativeText_lang("Main.titlerender#55", "RETRY FROM SAVEPOINT"), graphicsclass_print2((graphicsclass *)param2, 150, 107, _t75, 100, 100, 100, false);
 			}
 		}
 	}
@@ -2404,6 +2479,15 @@ void Main_gamerender(Main *self, KeyPoll *param1, graphicsclass *param2, mapclas
 	int32_t _t1;
 	Number _t2;
 	int32_t _t3;
+	const char *_t4;
+	int32_t _t5;
+	const char *_t6;
+	int32_t _t7;
+	const char *_t8;
+	int32_t _t9;
+	const char *_t10;
+	int32_t _t11;
+	const char *_t12;
 	AS3_SELF(self);
 	if (AS3_NN(graphicsclass *, param2)->background == 3) {
 		graphicsclass_fillrect((graphicsclass *)param2, 0, 0, 320, 240, 0, 0, 0);
@@ -2517,7 +2601,7 @@ void Main_gamerender(Main *self, KeyPoll *param1, graphicsclass *param2, mapclas
 				self->j = 0;
 			}
 			if (self->j == 0) {
-				_t1 = AS3_INT((((((((Number)(AS3_NN(mapclass *, param3)->savex) * 16) - ((Number)(AS3_NN(mapclass *, param3)->savey) * 16)) + 160) - 32) + AS3_NN(mapclass *, param3)->xoffset) - 4)), _t3 = AS3_INT(((((((((_t2 = (((Number)(AS3_NN(mapclass *, param3)->savex) * 8) + ((Number)(AS3_NN(mapclass *, param3)->savey) * 8)), (_t2 - ((Number)(mapclass_height((mapclass *)param3, AS3_NN(mapclass *, param3)->savex, AS3_NN(mapclass *, param3)->savey)) * 8))) + 72) - 32) - 4) - 8) + AS3_NN(mapclass *, param3)->yoffset) - self->i) + 2)), graphicsclass_print((graphicsclass *)param2, _t1, _t3, "GAME SAVED", 255, 255, 255, false);
+				_t1 = AS3_INT((((((((Number)(AS3_NN(mapclass *, param3)->savex) * 16) - ((Number)(AS3_NN(mapclass *, param3)->savey) * 16)) + 160) - 32) + AS3_NN(mapclass *, param3)->xoffset) - 4)), _t3 = AS3_INT(((((((((_t2 = (((Number)(AS3_NN(mapclass *, param3)->savex) * 8) + ((Number)(AS3_NN(mapclass *, param3)->savey) * 8)), (_t2 - ((Number)(mapclass_height((mapclass *)param3, AS3_NN(mapclass *, param3)->savex, AS3_NN(mapclass *, param3)->savey)) * 8))) + 72) - 32) - 4) - 8) + AS3_NN(mapclass *, param3)->yoffset) - self->i) + 2)), _t4 = NativeText_lang("Main.gamerender#2", "GAME SAVED"), graphicsclass_print((graphicsclass *)param2, _t1, _t3, _t4, 255, 255, 255, false);
 			}
 		}
 		if (AS3_NN(gameclass *, param4)->interferemessage > 0) {
@@ -2530,11 +2614,11 @@ void Main_gamerender(Main *self, KeyPoll *param1, graphicsclass *param2, mapclas
 				self->j = 0;
 			}
 			if (self->j == 0) {
-				graphicsclass_print2((graphicsclass *)param2, 5, AS3_INT((170 + ((Number)help_glow / 16))), "ERROR: TOO MUCH", 128, 128, 128, false);
-				graphicsclass_print2((graphicsclass *)param2, 5, AS3_INT((180 + ((Number)help_glow / 16))), "INTERFERENCE", 128, 128, 128, false);
+				_t5 = AS3_INT((170 + ((Number)help_glow / 16))), _t6 = NativeText_lang("Main.gamerender#3", "ERROR: TOO MUCH"), graphicsclass_print2((graphicsclass *)param2, 5, _t5, _t6, 128, 128, 128, false);
+				_t7 = AS3_INT((180 + ((Number)help_glow / 16))), _t8 = NativeText_lang("Main.gamerender#4", "INTERFERENCE"), graphicsclass_print2((graphicsclass *)param2, 5, _t7, _t8, 128, 128, 128, false);
 			} else {
-				graphicsclass_print2((graphicsclass *)param2, 5, AS3_INT((170 + ((Number)help_glow / 16))), "ERROR: TOO MUCH", 200, 200, 200, false);
-				graphicsclass_print2((graphicsclass *)param2, 5, AS3_INT((180 + ((Number)help_glow / 16))), "INTERFERENCE", 200, 200, 200, false);
+				_t9 = AS3_INT((170 + ((Number)help_glow / 16))), _t10 = NativeText_lang("Main.gamerender#5", "ERROR: TOO MUCH"), graphicsclass_print2((graphicsclass *)param2, 5, _t9, _t10, 200, 200, 200, false);
+				_t11 = AS3_INT((180 + ((Number)help_glow / 16))), _t12 = NativeText_lang("Main.gamerender#6", "INTERFERENCE"), graphicsclass_print2((graphicsclass *)param2, 5, _t11, _t12, 200, 200, 200, false);
 			}
 		}
 		graphicsclass_drawgui((graphicsclass *)param2);
@@ -2881,6 +2965,7 @@ void Main_render(Main *self)
 {
 	int _s1;
 	int32_t _t2;
+	const char *_t3;
 	AS3_SELF(self);
 	BitmapData_lock((BitmapData *)(AS3_NN(graphicsclass *, self->gfx)->backbuffer));
 	if (!(AS3_NN(gameclass *, self->game)->infocus)) {
@@ -2899,7 +2984,7 @@ void Main_render(Main *self)
 			Main_editorrender((Main *)self, self->key, self->gfx, self->map, self->game, self->obj);
 			break;
 		case 3:
-			graphicsclass_print((graphicsclass *)self->gfx, 5, 115, "[Click to start]", AS3_INT((255 - ((Number)help_glow / 2))), AS3_INT((255 - ((Number)help_glow / 2))), AS3_INT((255 - ((Number)help_glow / 2))), true);
+			_t3 = NativeText_lang("Main.render#1", "[Click to start]"), graphicsclass_print((graphicsclass *)self->gfx, 5, 115, _t3, AS3_INT((255 - ((Number)help_glow / 2))), AS3_INT((255 - ((Number)help_glow / 2))), AS3_INT((255 - ((Number)help_glow / 2))), true);
 			graphicsclass_normalrender((graphicsclass *)self->gfx);
 			;
 		}

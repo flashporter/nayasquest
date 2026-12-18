@@ -1,0 +1,29 @@
+Main.titlerender#18	[PRESS A]
+Main.titlerender#42	[A - MENU]
+gameclass.drawgui#100	B - SPIN
+gameclass.drawgui#101	B - SCAN
+gameclass.drawgui#11	A - JUMP
+gameclass.drawgui#12	B - SPIN
+gameclass.drawgui#13	B - SCAN
+gameclass.drawgui#14	B - ???
+gameclass.drawgui#25	A - JUMP
+gameclass.drawgui#26	B - ???
+gameclass.drawgui#27	B - SPIN
+gameclass.drawgui#28	B - SCAN
+gameclass.drawgui#39	A - JUMP
+gameclass.drawgui#40	B - SPIN
+gameclass.drawgui#41	B - SCAN
+gameclass.drawgui#62	A - JUMP
+gameclass.drawgui#63	B - ???
+gameclass.drawgui#64	B - SPIN
+gameclass.drawgui#65	B - SCAN
+gameclass.drawgui#76	A - JUMP
+gameclass.drawgui#77	B - SPIN
+gameclass.drawgui#78	B - SCAN
+gameclass.drawgui#79	
+gameclass.drawgui#88	A - JUMP
+gameclass.drawgui#89	B - SPIN
+gameclass.drawgui#90	B - SCAN
+gameclass.drawgui#99	A - JUMP
+scriptclass.load#100	talkr(Found cross section scanner! Press B to use.)
+scriptclass.load#99	talkr(Found mysterious device...   Press B to use.)

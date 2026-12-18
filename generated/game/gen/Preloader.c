@@ -263,7 +263,7 @@ void Preloader_checkFrame(Preloader *self, Event *param1)
 	Preloader_fillrect((Preloader *)self, 55, AS3_INT((((Number)self->screenheight / 2) - 13)), (int32_t)(uint32_t)(((int64_t)self->screenwidth - 110)), 12, self->frontcol);
 	Preloader_fillrect((Preloader *)self, 57, AS3_INT((((Number)self->screenheight / 2) - 11)), (int32_t)(uint32_t)(((int64_t)self->screenwidth - 114)), 8, self->backcol);
 	Preloader_fillrect((Preloader *)self, 57, AS3_INT((((Number)self->screenheight / 2) - 11)), self->temp, 8, self->loadercol);
-	AS3_STORE_FIELD(const char *, self, self->tempstring, "LOADING...");
+	AS3_STORE_FIELD(const char *, self, self->tempstring, NativeText_lang("Preloader.checkFrame#1", "LOADING..."));
 	Preloader_printcol((Preloader *)self, 70, AS3_INT((((Number)self->screenheight / 2) + 7)), self->tempstring, self->frontcol, false);
 	AS3_STORE_FIELD(const char *, self, self->tempstring, AS3_CAT(as3_num_str(AS3_INT((_loc2_ * 100))), "%"));
 	Preloader_rprintcol((Preloader *)self, (int32_t)(uint32_t)(((int64_t)self->screenwidth - 70)), AS3_INT((((Number)self->screenheight / 2) + 7)), self->tempstring, self->frontcol, false);

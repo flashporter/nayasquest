@@ -1372,31 +1372,128 @@ void gameclass_updateguianimations(gameclass *self)
 
 void gameclass_drawgui(gameclass *self, mapclass *param1, graphicsclass *param2)
 {
-	int32_t _t1;
-	int32_t _t2;
-	const char *_t3;
-	int32_t _t4;
+	const char *_t1;
+	const char *_t2;
+	int32_t _t3;
+	const char *_t4;
 	const char *_t5;
-	int32_t _t6;
+	const char *_t6;
 	const char *_t7;
-	int32_t _t8;
-	int32_t _t9;
-	int32_t _t10;
+	const char *_t8;
+	const char *_t9;
+	const char *_t10;
 	const char *_t11;
 	int32_t _t12;
-	int32_t _t13;
-	int32_t _t14;
+	const char *_t13;
+	const char *_t14;
+	const char *_t15;
+	const char *_t16;
+	const char *_t17;
+	const char *_t18;
+	const char *_t19;
+	const char *_t20;
+	const char *_t21;
+	const char *_t22;
+	const char *_t23;
+	const char *_t24;
+	const char *_t25;
+	const char *_t26;
+	int32_t _t27;
+	const char *_t28;
+	const char *_t29;
+	const char *_t30;
+	const char *_t31;
+	const char *_t32;
+	const char *_t33;
+	const char *_t34;
+	const char *_t35;
+	const char *_t36;
+	const char *_t37;
+	const char *_t38;
+	const char *_t39;
+	const char *_t40;
+	const char *_t41;
+	int32_t _t42;
+	const char *_t43;
+	const char *_t44;
+	const char *_t45;
+	const char *_t46;
+	const char *_t47;
+	const char *_t48;
+	const char *_t49;
+	int32_t _t50;
+	const char *_t51;
+	const char *_t52;
+	const char *_t53;
+	const char *_t54;
+	const char *_t55;
+	const char *_t56;
+	const char *_t57;
+	const char *_t58;
+	int32_t _t59;
+	const char *_t60;
+	const char *_t61;
+	const char *_t62;
+	const char *_t63;
+	const char *_t64;
+	const char *_t65;
+	const char *_t66;
+	const char *_t67;
+	int32_t _t68;
+	const char *_t69;
+	const char *_t70;
+	const char *_t71;
+	const char *_t72;
+	const char *_t73;
+	const char *_t74;
+	const char *_t75;
+	const char *_t76;
+	const char *_t77;
+	const char *_t78;
+	const char *_t79;
+	const char *_t80;
+	const char *_t81;
+	const char *_t82;
+	int32_t _t83;
+	const char *_t84;
+	const char *_t85;
+	const char *_t86;
+	const char *_t87;
+	const char *_t88;
+	const char *_t89;
+	const char *_t90;
+	const char *_t91;
+	const char *_t92;
+	const char *_t93;
+	const char *_t94;
+	const char *_t95;
+	int32_t _t96;
+	const char *_t97;
+	const char *_t98;
+	const char *_t99;
+	const char *_t100;
+	const char *_t101;
+	const char *_t102;
+	const char *_t103;
+	const char *_t104;
+	const char *_t105;
+	const char *_t106;
+	const char *_t107;
+	int32_t _t108;
+	const char *_t109;
+	const char *_t110;
+	const char *_t111;
 	AS3_SELF(self);
 	if (!(((self->gameoverdelay > 0) || (self->endingfade > 128)))) {
 		if (self->infrared == 1) {
 			if (AS3_NN(mapclass *, param1)->hexmode) {
 				graphicsclass_drawtbimage((graphicsclass *)param2, 9, 265, 205, AS3_INT((200 + ((Number)help_glow / 4))), 100, 0, false);
 				graphicsclass_drawtbimage((graphicsclass *)param2, 10, 257, 197, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), AS3_INT((100 + ((Number)self->guiupglow * 2))), 0, false);
-				graphicsclass_print2((graphicsclass *)param2, 252, 216, "LEFT", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), AS3_INT((100 + ((Number)self->guileftglow * 2))), 0, false);
-				graphicsclass_print((graphicsclass *)param2, 285, 225, "RIGHT", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), AS3_INT((100 + ((Number)self->guirightglow * 2))), 0, false);
+				_t1 = NativeText_lang("gameclass.drawgui#1", "LEFT"), graphicsclass_print2((graphicsclass *)param2, 252, 216, _t1, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), AS3_INT((100 + ((Number)self->guileftglow * 2))), 0, false);
+				_t2 = NativeText_lang("gameclass.drawgui#2", "RIGHT"), graphicsclass_print((graphicsclass *)param2, 285, 225, _t2, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), AS3_INT((100 + ((Number)self->guirightglow * 2))), 0, false);
 			} else if (self->diagonalmovement) {
 				if (self->orientation == 2) {
-					_t1 = gameclass_getcompassframe_diag((gameclass *)self), graphicsclass_drawtbimage((graphicsclass *)param2, _t1, 265, 191, AS3_INT((200 + ((Number)help_glow / 4))), 100, 0, false);
+					_t3 = gameclass_getcompassframe_diag((gameclass *)self), graphicsclass_drawtbimage((graphicsclass *)param2, _t3, 265, 191, AS3_INT((200 + ((Number)help_glow / 4))), 100, 0, false);
 				} else {
 					graphicsclass_drawtbimage((graphicsclass *)param2, 0, 270, 193, AS3_INT((200 + ((Number)help_glow / 4))), 100, 0, false);
 					graphicsclass_drawtbimage((graphicsclass *)param2, 5, 279, 183, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), AS3_INT((100 + ((Number)self->guileftglow * 2))), 0, false);
@@ -1406,92 +1503,92 @@ void gameclass_drawgui(gameclass *self, mapclass *param1, graphicsclass *param2)
 				}
 			} else if (self->orientation == 0) {
 				graphicsclass_drawtbimage((graphicsclass *)param2, 0, 255, 211, AS3_INT((200 + ((Number)help_glow / 4))), 100, 0, true);
-				graphicsclass_print((graphicsclass *)param2, 255, 199, "LEFT", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), AS3_INT((100 + ((Number)self->guileftglow * 2))), 0, false);
-				graphicsclass_print((graphicsclass *)param2, 285, 227, "RIGHT", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), AS3_INT((100 + ((Number)self->guirightglow * 2))), 0, false);
-				graphicsclass_print2((graphicsclass *)param2, 294, 193, "UP", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), AS3_INT((100 + ((Number)self->guiupglow * 2))), 0, false);
-				graphicsclass_print2((graphicsclass *)param2, 255, 217, "DOWN", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guidownglow)), AS3_INT((100 + ((Number)self->guidownglow * 2))), 0, false);
+				_t4 = NativeText_lang("gameclass.drawgui#3", "LEFT"), graphicsclass_print((graphicsclass *)param2, 255, 199, _t4, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), AS3_INT((100 + ((Number)self->guileftglow * 2))), 0, false);
+				_t5 = NativeText_lang("gameclass.drawgui#4", "RIGHT"), graphicsclass_print((graphicsclass *)param2, 285, 227, _t5, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), AS3_INT((100 + ((Number)self->guirightglow * 2))), 0, false);
+				_t6 = NativeText_lang("gameclass.drawgui#5", "UP"), graphicsclass_print2((graphicsclass *)param2, 294, 193, _t6, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), AS3_INT((100 + ((Number)self->guiupglow * 2))), 0, false);
+				_t7 = NativeText_lang("gameclass.drawgui#6", "DOWN"), graphicsclass_print2((graphicsclass *)param2, 255, 217, _t7, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guidownglow)), AS3_INT((100 + ((Number)self->guidownglow * 2))), 0, false);
 			} else if (self->orientation == 1) {
 				graphicsclass_drawtbimage((graphicsclass *)param2, 0, 255, 211, AS3_INT((200 + ((Number)help_glow / 4))), 100, 0, true);
-				graphicsclass_print((graphicsclass *)param2, 259, 197, "UP", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), AS3_INT((100 + ((Number)self->guileftglow * 2))), 0, false);
-				graphicsclass_print((graphicsclass *)param2, 289, 225, "DOWN", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), AS3_INT((100 + ((Number)self->guirightglow * 2))), 0, false);
-				graphicsclass_print2((graphicsclass *)param2, 284, 188, "RIGHT", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), AS3_INT((100 + ((Number)self->guiupglow * 2))), 0, false);
-				graphicsclass_print2((graphicsclass *)param2, 255, 217, "LEFT", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guidownglow)), AS3_INT((100 + ((Number)self->guidownglow * 2))), 0, false);
+				_t8 = NativeText_lang("gameclass.drawgui#7", "UP"), graphicsclass_print((graphicsclass *)param2, 259, 197, _t8, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), AS3_INT((100 + ((Number)self->guileftglow * 2))), 0, false);
+				_t9 = NativeText_lang("gameclass.drawgui#8", "DOWN"), graphicsclass_print((graphicsclass *)param2, 289, 225, _t9, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), AS3_INT((100 + ((Number)self->guirightglow * 2))), 0, false);
+				_t10 = NativeText_lang("gameclass.drawgui#9", "RIGHT"), graphicsclass_print2((graphicsclass *)param2, 284, 188, _t10, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), AS3_INT((100 + ((Number)self->guiupglow * 2))), 0, false);
+				_t11 = NativeText_lang("gameclass.drawgui#10", "LEFT"), graphicsclass_print2((graphicsclass *)param2, 255, 217, _t11, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guidownglow)), AS3_INT((100 + ((Number)self->guidownglow * 2))), 0, false);
 			} else if (self->orientation == 2) {
-				_t2 = gameclass_getcompassframe((gameclass *)self), graphicsclass_drawtbimage((graphicsclass *)param2, _t2, 255, 211, AS3_INT((200 + ((Number)help_glow / 4))), 100, 0, true);
+				_t12 = gameclass_getcompassframe((gameclass *)self), graphicsclass_drawtbimage((graphicsclass *)param2, _t12, 255, 211, AS3_INT((200 + ((Number)help_glow / 4))), 100, 0, true);
 			}
-			graphicsclass_print2((graphicsclass *)param2, 5, 194, "Z - JUMP", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guizglow)), AS3_INT((100 + ((Number)self->guizglow * 2))), 0, false);
+			_t13 = NativeText_lang("gameclass.drawgui#11", "Z - JUMP"), graphicsclass_print2((graphicsclass *)param2, 5, 194, _t13, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guizglow)), AS3_INT((100 + ((Number)self->guizglow * 2))), 0, false);
 			if (self->scantype < 2) {
 				if (self->newgameplusmode == 1) {
-					graphicsclass_print2((graphicsclass *)param2, 5, 205, "X - SPIN", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guixglow)), AS3_INT((100 + ((Number)self->guixglow * 2))), 0, false);
+					_t14 = NativeText_lang("gameclass.drawgui#12", "X - SPIN"), graphicsclass_print2((graphicsclass *)param2, 5, 205, _t14, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guixglow)), AS3_INT((100 + ((Number)self->guixglow * 2))), 0, false);
 				} else {
-					graphicsclass_print2((graphicsclass *)param2, 5, 205, "X - SCAN", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guixglow)), AS3_INT((100 + ((Number)self->guixglow * 2))), 0, false);
+					_t15 = NativeText_lang("gameclass.drawgui#13", "X - SCAN"), graphicsclass_print2((graphicsclass *)param2, 5, 205, _t15, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guixglow)), AS3_INT((100 + ((Number)self->guixglow * 2))), 0, false);
 				}
 			} else {
-				graphicsclass_print2((graphicsclass *)param2, 5, 205, "X - ?\?\?", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guixglow)), AS3_INT((100 + ((Number)self->guixglow * 2))), 0, false);
+				_t16 = NativeText_lang("gameclass.drawgui#14", "X - ?\?\?"), graphicsclass_print2((graphicsclass *)param2, 5, 205, _t16, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guixglow)), AS3_INT((100 + ((Number)self->guixglow * 2))), 0, false);
 			}
 			if (AS3_NN(graphicsclass *, param2)->background < 3) {
-				_t3 = AS3_CAT(" ", as3_num_str(self->lives)), graphicsclass_print3((graphicsclass *)param2, 5, 12, _t3, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guitrinketglow)), AS3_INT((100 + ((Number)self->guitrinketglow * 2))), 0, false);
-				graphicsclass_print((graphicsclass *)param2, 11, 30, "LIVES", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guitrinketglow)), AS3_INT((100 + ((Number)self->guitrinketglow * 2))), 0, false);
+				_t17 = AS3_CAT(" ", as3_num_str(self->lives)), graphicsclass_print3((graphicsclass *)param2, 5, 12, _t17, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guitrinketglow)), AS3_INT((100 + ((Number)self->guitrinketglow * 2))), 0, false);
+				_t18 = NativeText_lang("gameclass.drawgui#16", "LIVES"), graphicsclass_print((graphicsclass *)param2, 11, 30, _t18, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guitrinketglow)), AS3_INT((100 + ((Number)self->guitrinketglow * 2))), 0, false);
 			}
 		} else if (AS3_NN(graphicsclass *, param2)->background == 0) {
 			if (self->orientation == 0) {
 				graphicsclass_drawtbimage((graphicsclass *)param2, 0, 255, 211, 0, 100, AS3_INT((200 + ((Number)help_glow / 4))), true);
-				graphicsclass_print((graphicsclass *)param2, 255, 199, "LEFT", 0, AS3_INT((100 + ((Number)self->guileftglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), false);
-				graphicsclass_print((graphicsclass *)param2, 285, 227, "RIGHT", 0, AS3_INT((100 + ((Number)self->guirightglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), false);
-				graphicsclass_print2((graphicsclass *)param2, 294, 193, "UP", 0, AS3_INT((100 + ((Number)self->guiupglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), false);
-				graphicsclass_print2((graphicsclass *)param2, 255, 217, "DOWN", 0, AS3_INT((100 + ((Number)self->guidownglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guidownglow)), false);
+				_t19 = NativeText_lang("gameclass.drawgui#17", "LEFT"), graphicsclass_print((graphicsclass *)param2, 255, 199, _t19, 0, AS3_INT((100 + ((Number)self->guileftglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), false);
+				_t20 = NativeText_lang("gameclass.drawgui#18", "RIGHT"), graphicsclass_print((graphicsclass *)param2, 285, 227, _t20, 0, AS3_INT((100 + ((Number)self->guirightglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), false);
+				_t21 = NativeText_lang("gameclass.drawgui#19", "UP"), graphicsclass_print2((graphicsclass *)param2, 294, 193, _t21, 0, AS3_INT((100 + ((Number)self->guiupglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), false);
+				_t22 = NativeText_lang("gameclass.drawgui#20", "DOWN"), graphicsclass_print2((graphicsclass *)param2, 255, 217, _t22, 0, AS3_INT((100 + ((Number)self->guidownglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guidownglow)), false);
 			} else if (self->orientation == 1) {
 				graphicsclass_drawtbimage((graphicsclass *)param2, 0, 255, 211, 0, 100, AS3_INT((200 + ((Number)help_glow / 4))), true);
-				graphicsclass_print((graphicsclass *)param2, 259, 197, "UP", 0, AS3_INT((100 + ((Number)self->guileftglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), false);
-				graphicsclass_print((graphicsclass *)param2, 289, 225, "DOWN", 0, AS3_INT((100 + ((Number)self->guirightglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), false);
-				graphicsclass_print2((graphicsclass *)param2, 284, 188, "RIGHT", 0, AS3_INT((100 + ((Number)self->guiupglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), false);
-				graphicsclass_print2((graphicsclass *)param2, 255, 217, "LEFT", 0, AS3_INT((100 + ((Number)self->guidownglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guidownglow)), false);
+				_t23 = NativeText_lang("gameclass.drawgui#21", "UP"), graphicsclass_print((graphicsclass *)param2, 259, 197, _t23, 0, AS3_INT((100 + ((Number)self->guileftglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), false);
+				_t24 = NativeText_lang("gameclass.drawgui#22", "DOWN"), graphicsclass_print((graphicsclass *)param2, 289, 225, _t24, 0, AS3_INT((100 + ((Number)self->guirightglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), false);
+				_t25 = NativeText_lang("gameclass.drawgui#23", "RIGHT"), graphicsclass_print2((graphicsclass *)param2, 284, 188, _t25, 0, AS3_INT((100 + ((Number)self->guiupglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), false);
+				_t26 = NativeText_lang("gameclass.drawgui#24", "LEFT"), graphicsclass_print2((graphicsclass *)param2, 255, 217, _t26, 0, AS3_INT((100 + ((Number)self->guidownglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guidownglow)), false);
 			} else if (self->orientation == 2) {
-				_t4 = gameclass_getcompassframe((gameclass *)self), graphicsclass_drawtbimage((graphicsclass *)param2, _t4, 255, 211, 0, 100, AS3_INT((200 + ((Number)help_glow / 4))), true);
+				_t27 = gameclass_getcompassframe((gameclass *)self), graphicsclass_drawtbimage((graphicsclass *)param2, _t27, 255, 211, 0, 100, AS3_INT((200 + ((Number)help_glow / 4))), true);
 			}
-			graphicsclass_print2((graphicsclass *)param2, 5, 194, "Z - JUMP", 0, AS3_INT((100 + ((Number)self->guizglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guizglow)), false);
+			_t28 = NativeText_lang("gameclass.drawgui#25", "Z - JUMP"), graphicsclass_print2((graphicsclass *)param2, 5, 194, _t28, 0, AS3_INT((100 + ((Number)self->guizglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guizglow)), false);
 			if (self->scantype > 0) {
-				graphicsclass_print2((graphicsclass *)param2, 5, 205, "X - ?\?\?", 0, AS3_INT((100 + ((Number)self->guixglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guixglow)), false);
+				_t29 = NativeText_lang("gameclass.drawgui#26", "X - ?\?\?"), graphicsclass_print2((graphicsclass *)param2, 5, 205, _t29, 0, AS3_INT((100 + ((Number)self->guixglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guixglow)), false);
 			} else if (self->newgameplusmode == 1) {
-				graphicsclass_print2((graphicsclass *)param2, 5, 205, "X - SPIN", 0, AS3_INT((100 + ((Number)self->guixglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guixglow)), false);
+				_t30 = NativeText_lang("gameclass.drawgui#27", "X - SPIN"), graphicsclass_print2((graphicsclass *)param2, 5, 205, _t30, 0, AS3_INT((100 + ((Number)self->guixglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guixglow)), false);
 			} else {
-				graphicsclass_print2((graphicsclass *)param2, 5, 205, "X - SCAN", 0, AS3_INT((100 + ((Number)self->guixglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guixglow)), false);
+				_t31 = NativeText_lang("gameclass.drawgui#28", "X - SCAN"), graphicsclass_print2((graphicsclass *)param2, 5, 205, _t31, 0, AS3_INT((100 + ((Number)self->guixglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guixglow)), false);
 			}
-			_t5 = AS3_CAT(" ", as3_num_str(self->lives)), graphicsclass_print3((graphicsclass *)param2, 5, 12, _t5, 0, AS3_INT((100 + ((Number)self->guitrinketglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guitrinketglow)), false);
-			graphicsclass_print((graphicsclass *)param2, 11, 30, "LIVES", 0, AS3_INT((100 + ((Number)self->guitrinketglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guitrinketglow)), false);
+			_t32 = AS3_CAT(" ", as3_num_str(self->lives)), graphicsclass_print3((graphicsclass *)param2, 5, 12, _t32, 0, AS3_INT((100 + ((Number)self->guitrinketglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guitrinketglow)), false);
+			_t33 = NativeText_lang("gameclass.drawgui#30", "LIVES"), graphicsclass_print((graphicsclass *)param2, 11, 30, _t33, 0, AS3_INT((100 + ((Number)self->guitrinketglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guitrinketglow)), false);
 		} else if (AS3_NN(graphicsclass *, param2)->background == 1) {
 			if (self->orientation == 0) {
 				graphicsclass_drawtbimage((graphicsclass *)param2, 0, 255, 211, AS3_INT((20 + ((Number)self->guilevelglow * 2))), AS3_INT((200 + ((Number)help_glow / 4))), 0, true);
-				graphicsclass_print((graphicsclass *)param2, 255, 199, "LEFT", AS3_INT((20 + ((Number)self->guileftglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), 0, false);
-				graphicsclass_print((graphicsclass *)param2, 285, 227, "RIGHT", AS3_INT((20 + ((Number)self->guirightglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), 0, false);
-				graphicsclass_print2((graphicsclass *)param2, 294, 193, "UP", AS3_INT((20 + ((Number)self->guiupglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), 0, false);
-				graphicsclass_print2((graphicsclass *)param2, 255, 217, "DOWN", AS3_INT((20 + ((Number)self->guidownglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guidownglow)), 0, false);
+				_t34 = NativeText_lang("gameclass.drawgui#31", "LEFT"), graphicsclass_print((graphicsclass *)param2, 255, 199, _t34, AS3_INT((20 + ((Number)self->guileftglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), 0, false);
+				_t35 = NativeText_lang("gameclass.drawgui#32", "RIGHT"), graphicsclass_print((graphicsclass *)param2, 285, 227, _t35, AS3_INT((20 + ((Number)self->guirightglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), 0, false);
+				_t36 = NativeText_lang("gameclass.drawgui#33", "UP"), graphicsclass_print2((graphicsclass *)param2, 294, 193, _t36, AS3_INT((20 + ((Number)self->guiupglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), 0, false);
+				_t37 = NativeText_lang("gameclass.drawgui#34", "DOWN"), graphicsclass_print2((graphicsclass *)param2, 255, 217, _t37, AS3_INT((20 + ((Number)self->guidownglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guidownglow)), 0, false);
 			} else if (self->orientation == 1) {
 				graphicsclass_drawtbimage((graphicsclass *)param2, 0, 255, 211, AS3_INT((20 + ((Number)self->guilevelglow * 2))), AS3_INT((200 + ((Number)help_glow / 4))), 0, true);
-				graphicsclass_print((graphicsclass *)param2, 259, 197, "UP", AS3_INT((20 + ((Number)self->guileftglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), 0, false);
-				graphicsclass_print((graphicsclass *)param2, 289, 225, "DOWN", AS3_INT((20 + ((Number)self->guirightglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), 0, false);
-				graphicsclass_print2((graphicsclass *)param2, 284, 188, "RIGHT", AS3_INT((20 + ((Number)self->guiupglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), 0, false);
-				graphicsclass_print2((graphicsclass *)param2, 255, 217, "LEFT", AS3_INT((20 + ((Number)self->guidownglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guidownglow)), 0, false);
+				_t38 = NativeText_lang("gameclass.drawgui#35", "UP"), graphicsclass_print((graphicsclass *)param2, 259, 197, _t38, AS3_INT((20 + ((Number)self->guileftglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), 0, false);
+				_t39 = NativeText_lang("gameclass.drawgui#36", "DOWN"), graphicsclass_print((graphicsclass *)param2, 289, 225, _t39, AS3_INT((20 + ((Number)self->guirightglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), 0, false);
+				_t40 = NativeText_lang("gameclass.drawgui#37", "RIGHT"), graphicsclass_print2((graphicsclass *)param2, 284, 188, _t40, AS3_INT((20 + ((Number)self->guiupglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), 0, false);
+				_t41 = NativeText_lang("gameclass.drawgui#38", "LEFT"), graphicsclass_print2((graphicsclass *)param2, 255, 217, _t41, AS3_INT((20 + ((Number)self->guidownglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guidownglow)), 0, false);
 			} else if (self->orientation == 2) {
-				_t6 = gameclass_getcompassframe((gameclass *)self), graphicsclass_drawtbimage((graphicsclass *)param2, _t6, 255, 211, AS3_INT((20 + ((Number)self->guilevelglow * 2))), AS3_INT((200 + ((Number)help_glow / 4))), 0, true);
+				_t42 = gameclass_getcompassframe((gameclass *)self), graphicsclass_drawtbimage((graphicsclass *)param2, _t42, 255, 211, AS3_INT((20 + ((Number)self->guilevelglow * 2))), AS3_INT((200 + ((Number)help_glow / 4))), 0, true);
 			}
-			graphicsclass_print2((graphicsclass *)param2, 5, 194, "Z - JUMP", AS3_INT((20 + ((Number)self->guizglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guizglow)), 0, false);
+			_t43 = NativeText_lang("gameclass.drawgui#39", "Z - JUMP"), graphicsclass_print2((graphicsclass *)param2, 5, 194, _t43, AS3_INT((20 + ((Number)self->guizglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guizglow)), 0, false);
 			if (self->newgameplusmode == 1) {
-				graphicsclass_print2((graphicsclass *)param2, 5, 205, "X - SPIN", AS3_INT((20 + ((Number)self->guixglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guixglow)), 0, false);
+				_t44 = NativeText_lang("gameclass.drawgui#40", "X - SPIN"), graphicsclass_print2((graphicsclass *)param2, 5, 205, _t44, AS3_INT((20 + ((Number)self->guixglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guixglow)), 0, false);
 			} else {
-				graphicsclass_print2((graphicsclass *)param2, 5, 205, "X - SCAN", AS3_INT((20 + ((Number)self->guixglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guixglow)), 0, false);
+				_t45 = NativeText_lang("gameclass.drawgui#41", "X - SCAN"), graphicsclass_print2((graphicsclass *)param2, 5, 205, _t45, AS3_INT((20 + ((Number)self->guixglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guixglow)), 0, false);
 			}
-			_t7 = AS3_CAT(" ", as3_num_str(self->lives)), graphicsclass_print3((graphicsclass *)param2, 5, 12, _t7, AS3_INT((20 + ((Number)self->guitrinketglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guitrinketglow)), 0, false);
-			graphicsclass_print((graphicsclass *)param2, 11, 30, "LIVES", AS3_INT((20 + ((Number)self->guitrinketglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guitrinketglow)), 0, false);
+			_t46 = AS3_CAT(" ", as3_num_str(self->lives)), graphicsclass_print3((graphicsclass *)param2, 5, 12, _t46, AS3_INT((20 + ((Number)self->guitrinketglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guitrinketglow)), 0, false);
+			_t47 = NativeText_lang("gameclass.drawgui#43", "LIVES"), graphicsclass_print((graphicsclass *)param2, 11, 30, _t47, AS3_INT((20 + ((Number)self->guitrinketglow * 2))), AS3_INT(((200 + ((Number)help_glow / 4)) + self->guitrinketglow)), 0, false);
 		} else if (AS3_NN(graphicsclass *, param2)->background == 2) {
 			if (AS3_NN(mapclass *, param1)->hexmode) {
 				graphicsclass_drawtbimage((graphicsclass *)param2, 9, 265, 205, AS3_INT((200 + ((Number)help_glow / 4))), 0, 100, false);
 				graphicsclass_drawtbimage((graphicsclass *)param2, 10, 257, 197, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), 0, AS3_INT((100 + ((Number)self->guiupglow * 2))), false);
-				graphicsclass_print2((graphicsclass *)param2, 252, 216, "LEFT", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), 0, AS3_INT((100 + ((Number)self->guileftglow * 2))), false);
-				graphicsclass_print((graphicsclass *)param2, 285, 225, "RIGHT", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), 0, AS3_INT((100 + ((Number)self->guirightglow * 2))), false);
+				_t48 = NativeText_lang("gameclass.drawgui#44", "LEFT"), graphicsclass_print2((graphicsclass *)param2, 252, 216, _t48, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), 0, AS3_INT((100 + ((Number)self->guileftglow * 2))), false);
+				_t49 = NativeText_lang("gameclass.drawgui#45", "RIGHT"), graphicsclass_print((graphicsclass *)param2, 285, 225, _t49, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), 0, AS3_INT((100 + ((Number)self->guirightglow * 2))), false);
 			} else if (self->diagonalmovement) {
 				if (self->orientation == 2) {
-					_t8 = gameclass_getcompassframe_diag((gameclass *)self), graphicsclass_drawtbimage((graphicsclass *)param2, _t8, 265, 191, AS3_INT((200 + ((Number)help_glow / 4))), 0, 100, false);
+					_t50 = gameclass_getcompassframe_diag((gameclass *)self), graphicsclass_drawtbimage((graphicsclass *)param2, _t50, 265, 191, AS3_INT((200 + ((Number)help_glow / 4))), 0, 100, false);
 				} else {
 					graphicsclass_drawtbimage((graphicsclass *)param2, 0, 270, 193, AS3_INT((200 + ((Number)help_glow / 4))), 0, 100, false);
 					graphicsclass_drawtbimage((graphicsclass *)param2, 5, 279, 183, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), 0, AS3_INT((100 + ((Number)self->guiupglow * 2))), false);
@@ -1503,116 +1600,116 @@ void gameclass_drawgui(gameclass *self, mapclass *param1, graphicsclass *param2)
 				if (self->squishstate == 0) {
 					if (self->orientation == 0) {
 						graphicsclass_drawtbimage((graphicsclass *)param2, 0, 255, 211, AS3_INT((200 + ((Number)help_glow / 4))), 0, 100, true);
-						graphicsclass_print((graphicsclass *)param2, 255, 199, "LEFT", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), 0, AS3_INT((100 + ((Number)self->guileftglow * 2))), false);
-						graphicsclass_print((graphicsclass *)param2, 285, 227, "RIGHT", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), 0, AS3_INT((100 + ((Number)self->guirightglow * 2))), false);
-						graphicsclass_print2((graphicsclass *)param2, 294, 193, "UP", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), 0, AS3_INT((100 + ((Number)self->guiupglow * 2))), false);
-						graphicsclass_print2((graphicsclass *)param2, 255, 217, "DOWN", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guidownglow)), 0, AS3_INT((100 + ((Number)self->guidownglow * 2))), false);
+						_t51 = NativeText_lang("gameclass.drawgui#46", "LEFT"), graphicsclass_print((graphicsclass *)param2, 255, 199, _t51, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), 0, AS3_INT((100 + ((Number)self->guileftglow * 2))), false);
+						_t52 = NativeText_lang("gameclass.drawgui#47", "RIGHT"), graphicsclass_print((graphicsclass *)param2, 285, 227, _t52, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), 0, AS3_INT((100 + ((Number)self->guirightglow * 2))), false);
+						_t53 = NativeText_lang("gameclass.drawgui#48", "UP"), graphicsclass_print2((graphicsclass *)param2, 294, 193, _t53, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), 0, AS3_INT((100 + ((Number)self->guiupglow * 2))), false);
+						_t54 = NativeText_lang("gameclass.drawgui#49", "DOWN"), graphicsclass_print2((graphicsclass *)param2, 255, 217, _t54, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guidownglow)), 0, AS3_INT((100 + ((Number)self->guidownglow * 2))), false);
 					} else if (self->orientation == 1) {
 						graphicsclass_drawtbimage((graphicsclass *)param2, 0, 255, 211, AS3_INT((200 + ((Number)help_glow / 4))), 0, 100, true);
-						graphicsclass_print((graphicsclass *)param2, 259, 197, "UP", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), 0, AS3_INT((100 + ((Number)self->guileftglow * 2))), false);
-						graphicsclass_print((graphicsclass *)param2, 289, 225, "DOWN", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), 0, AS3_INT((100 + ((Number)self->guirightglow * 2))), false);
-						graphicsclass_print2((graphicsclass *)param2, 284, 188, "RIGHT", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), 0, AS3_INT((100 + ((Number)self->guiupglow * 2))), false);
-						graphicsclass_print2((graphicsclass *)param2, 255, 217, "LEFT", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guidownglow)), 0, AS3_INT((100 + ((Number)self->guidownglow * 2))), false);
+						_t55 = NativeText_lang("gameclass.drawgui#50", "UP"), graphicsclass_print((graphicsclass *)param2, 259, 197, _t55, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), 0, AS3_INT((100 + ((Number)self->guileftglow * 2))), false);
+						_t56 = NativeText_lang("gameclass.drawgui#51", "DOWN"), graphicsclass_print((graphicsclass *)param2, 289, 225, _t56, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), 0, AS3_INT((100 + ((Number)self->guirightglow * 2))), false);
+						_t57 = NativeText_lang("gameclass.drawgui#52", "RIGHT"), graphicsclass_print2((graphicsclass *)param2, 284, 188, _t57, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), 0, AS3_INT((100 + ((Number)self->guiupglow * 2))), false);
+						_t58 = NativeText_lang("gameclass.drawgui#53", "LEFT"), graphicsclass_print2((graphicsclass *)param2, 255, 217, _t58, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guidownglow)), 0, AS3_INT((100 + ((Number)self->guidownglow * 2))), false);
 					} else if (self->orientation == 2) {
-						_t9 = gameclass_getcompassframe((gameclass *)self), graphicsclass_drawtbimage((graphicsclass *)param2, _t9, 255, 211, AS3_INT((200 + ((Number)help_glow / 4))), 0, 100, true);
+						_t59 = gameclass_getcompassframe((gameclass *)self), graphicsclass_drawtbimage((graphicsclass *)param2, _t59, 255, 211, AS3_INT((200 + ((Number)help_glow / 4))), 0, 100, true);
 					}
 				} else {
 					graphicsclass_drawtbimage((graphicsclass *)param2, 18, 255, 211, AS3_INT((200 + ((Number)help_glow / 4))), 0, 100, true);
 				}
 			} else if (self->orientation == 0) {
 				graphicsclass_drawtbimage((graphicsclass *)param2, 0, 255, 211, AS3_INT((200 + ((Number)help_glow / 4))), 0, 100, true);
-				graphicsclass_print((graphicsclass *)param2, 255, 199, "LEFT", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), 0, AS3_INT((100 + ((Number)self->guileftglow * 2))), false);
-				graphicsclass_print((graphicsclass *)param2, 285, 227, "RIGHT", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), 0, AS3_INT((100 + ((Number)self->guirightglow * 2))), false);
-				graphicsclass_print2((graphicsclass *)param2, 294, 193, "UP", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), 0, AS3_INT((100 + ((Number)self->guiupglow * 2))), false);
-				graphicsclass_print2((graphicsclass *)param2, 255, 217, "DOWN", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guidownglow)), 0, AS3_INT((100 + ((Number)self->guidownglow * 2))), false);
+				_t60 = NativeText_lang("gameclass.drawgui#54", "LEFT"), graphicsclass_print((graphicsclass *)param2, 255, 199, _t60, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), 0, AS3_INT((100 + ((Number)self->guileftglow * 2))), false);
+				_t61 = NativeText_lang("gameclass.drawgui#55", "RIGHT"), graphicsclass_print((graphicsclass *)param2, 285, 227, _t61, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), 0, AS3_INT((100 + ((Number)self->guirightglow * 2))), false);
+				_t62 = NativeText_lang("gameclass.drawgui#56", "UP"), graphicsclass_print2((graphicsclass *)param2, 294, 193, _t62, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), 0, AS3_INT((100 + ((Number)self->guiupglow * 2))), false);
+				_t63 = NativeText_lang("gameclass.drawgui#57", "DOWN"), graphicsclass_print2((graphicsclass *)param2, 255, 217, _t63, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guidownglow)), 0, AS3_INT((100 + ((Number)self->guidownglow * 2))), false);
 			} else if (self->orientation == 1) {
 				graphicsclass_drawtbimage((graphicsclass *)param2, 0, 255, 211, AS3_INT((200 + ((Number)help_glow / 4))), 0, 100, true);
-				graphicsclass_print((graphicsclass *)param2, 259, 197, "UP", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), 0, AS3_INT((100 + ((Number)self->guileftglow * 2))), false);
-				graphicsclass_print((graphicsclass *)param2, 289, 225, "DOWN", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), 0, AS3_INT((100 + ((Number)self->guirightglow * 2))), false);
-				graphicsclass_print2((graphicsclass *)param2, 284, 188, "RIGHT", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), 0, AS3_INT((100 + ((Number)self->guiupglow * 2))), false);
-				graphicsclass_print2((graphicsclass *)param2, 255, 217, "LEFT", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guidownglow)), 0, AS3_INT((100 + ((Number)self->guidownglow * 2))), false);
+				_t64 = NativeText_lang("gameclass.drawgui#58", "UP"), graphicsclass_print((graphicsclass *)param2, 259, 197, _t64, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), 0, AS3_INT((100 + ((Number)self->guileftglow * 2))), false);
+				_t65 = NativeText_lang("gameclass.drawgui#59", "DOWN"), graphicsclass_print((graphicsclass *)param2, 289, 225, _t65, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), 0, AS3_INT((100 + ((Number)self->guirightglow * 2))), false);
+				_t66 = NativeText_lang("gameclass.drawgui#60", "RIGHT"), graphicsclass_print2((graphicsclass *)param2, 284, 188, _t66, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), 0, AS3_INT((100 + ((Number)self->guiupglow * 2))), false);
+				_t67 = NativeText_lang("gameclass.drawgui#61", "LEFT"), graphicsclass_print2((graphicsclass *)param2, 255, 217, _t67, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guidownglow)), 0, AS3_INT((100 + ((Number)self->guidownglow * 2))), false);
 			} else if (self->orientation == 2) {
-				_t10 = gameclass_getcompassframe((gameclass *)self), graphicsclass_drawtbimage((graphicsclass *)param2, _t10, 255, 211, AS3_INT((200 + ((Number)help_glow / 4))), 0, 100, true);
+				_t68 = gameclass_getcompassframe((gameclass *)self), graphicsclass_drawtbimage((graphicsclass *)param2, _t68, 255, 211, AS3_INT((200 + ((Number)help_glow / 4))), 0, 100, true);
 			}
-			graphicsclass_print2((graphicsclass *)param2, 5, 194, "Z - JUMP", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guizglow)), 0, AS3_INT((100 + ((Number)self->guizglow * 2))), false);
+			_t69 = NativeText_lang("gameclass.drawgui#62", "Z - JUMP"), graphicsclass_print2((graphicsclass *)param2, 5, 194, _t69, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guizglow)), 0, AS3_INT((100 + ((Number)self->guizglow * 2))), false);
 			if (self->scantype > 0) {
-				graphicsclass_print2((graphicsclass *)param2, 5, 205, "X - ?\?\?", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guixglow)), 0, AS3_INT((100 + ((Number)self->guixglow * 2))), false);
+				_t70 = NativeText_lang("gameclass.drawgui#63", "X - ?\?\?"), graphicsclass_print2((graphicsclass *)param2, 5, 205, _t70, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guixglow)), 0, AS3_INT((100 + ((Number)self->guixglow * 2))), false);
 			} else if (self->newgameplusmode == 1) {
-				graphicsclass_print2((graphicsclass *)param2, 5, 205, "X - SPIN", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guixglow)), 0, AS3_INT((100 + ((Number)self->guixglow * 2))), false);
+				_t71 = NativeText_lang("gameclass.drawgui#64", "X - SPIN"), graphicsclass_print2((graphicsclass *)param2, 5, 205, _t71, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guixglow)), 0, AS3_INT((100 + ((Number)self->guixglow * 2))), false);
 			} else {
-				graphicsclass_print2((graphicsclass *)param2, 5, 205, "X - SCAN", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guixglow)), 0, AS3_INT((100 + ((Number)self->guixglow * 2))), false);
+				_t72 = NativeText_lang("gameclass.drawgui#65", "X - SCAN"), graphicsclass_print2((graphicsclass *)param2, 5, 205, _t72, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guixglow)), 0, AS3_INT((100 + ((Number)self->guixglow * 2))), false);
 			}
-			_t11 = AS3_CAT(" ", as3_num_str(self->lives)), graphicsclass_print3((graphicsclass *)param2, 5, 12, _t11, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guitrinketglow)), 0, AS3_INT((100 + ((Number)self->guitrinketglow * 2))), false);
-			graphicsclass_print((graphicsclass *)param2, 11, 30, "LIVES", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guitrinketglow)), 0, AS3_INT((100 + ((Number)self->guitrinketglow * 2))), false);
+			_t73 = AS3_CAT(" ", as3_num_str(self->lives)), graphicsclass_print3((graphicsclass *)param2, 5, 12, _t73, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guitrinketglow)), 0, AS3_INT((100 + ((Number)self->guitrinketglow * 2))), false);
+			_t74 = NativeText_lang("gameclass.drawgui#67", "LIVES"), graphicsclass_print((graphicsclass *)param2, 11, 30, _t74, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guitrinketglow)), 0, AS3_INT((100 + ((Number)self->guitrinketglow * 2))), false);
 		} else if (AS3_NN(graphicsclass *, param2)->background == 3) {
 			if (self->orientation == 0) {
 				graphicsclass_drawtbimage((graphicsclass *)param2, 0, 255, 211, AS3_INT((160 + ((Number)help_glow / 4))), AS3_INT((160 + ((Number)help_glow / 4))), AS3_INT((160 + ((Number)help_glow / 4))), true);
-				graphicsclass_print((graphicsclass *)param2, 255, 199, "LEFT", AS3_INT(((160 + ((Number)help_glow / 4)) + self->guileftglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guileftglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guileftglow)), false);
-				graphicsclass_print((graphicsclass *)param2, 285, 227, "RIGHT", AS3_INT(((160 + ((Number)help_glow / 4)) + self->guirightglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guirightglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guirightglow)), false);
-				graphicsclass_print2((graphicsclass *)param2, 294, 193, "UP", AS3_INT(((160 + ((Number)help_glow / 4)) + self->guiupglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guiupglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guiupglow)), false);
-				graphicsclass_print2((graphicsclass *)param2, 255, 217, "DOWN", AS3_INT(((160 + ((Number)help_glow / 4)) + self->guidownglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guidownglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guidownglow)), false);
+				_t75 = NativeText_lang("gameclass.drawgui#68", "LEFT"), graphicsclass_print((graphicsclass *)param2, 255, 199, _t75, AS3_INT(((160 + ((Number)help_glow / 4)) + self->guileftglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guileftglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guileftglow)), false);
+				_t76 = NativeText_lang("gameclass.drawgui#69", "RIGHT"), graphicsclass_print((graphicsclass *)param2, 285, 227, _t76, AS3_INT(((160 + ((Number)help_glow / 4)) + self->guirightglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guirightglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guirightglow)), false);
+				_t77 = NativeText_lang("gameclass.drawgui#70", "UP"), graphicsclass_print2((graphicsclass *)param2, 294, 193, _t77, AS3_INT(((160 + ((Number)help_glow / 4)) + self->guiupglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guiupglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guiupglow)), false);
+				_t78 = NativeText_lang("gameclass.drawgui#71", "DOWN"), graphicsclass_print2((graphicsclass *)param2, 255, 217, _t78, AS3_INT(((160 + ((Number)help_glow / 4)) + self->guidownglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guidownglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guidownglow)), false);
 			} else if (self->orientation == 1) {
 				graphicsclass_drawtbimage((graphicsclass *)param2, 0, 255, 211, AS3_INT((160 + ((Number)help_glow / 4))), AS3_INT((160 + ((Number)help_glow / 4))), AS3_INT((160 + ((Number)help_glow / 4))), true);
-				graphicsclass_print((graphicsclass *)param2, 259, 197, "UP", AS3_INT(((160 + ((Number)help_glow / 4)) + self->guileftglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guileftglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guileftglow)), false);
-				graphicsclass_print((graphicsclass *)param2, 289, 225, "DOWN", AS3_INT(((160 + ((Number)help_glow / 4)) + self->guirightglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guirightglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guirightglow)), false);
-				graphicsclass_print2((graphicsclass *)param2, 284, 188, "RIGHT", AS3_INT(((160 + ((Number)help_glow / 4)) + self->guiupglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guiupglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guiupglow)), false);
-				graphicsclass_print2((graphicsclass *)param2, 255, 217, "LEFT", AS3_INT(((160 + ((Number)help_glow / 4)) + self->guidownglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guidownglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guidownglow)), false);
+				_t79 = NativeText_lang("gameclass.drawgui#72", "UP"), graphicsclass_print((graphicsclass *)param2, 259, 197, _t79, AS3_INT(((160 + ((Number)help_glow / 4)) + self->guileftglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guileftglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guileftglow)), false);
+				_t80 = NativeText_lang("gameclass.drawgui#73", "DOWN"), graphicsclass_print((graphicsclass *)param2, 289, 225, _t80, AS3_INT(((160 + ((Number)help_glow / 4)) + self->guirightglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guirightglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guirightglow)), false);
+				_t81 = NativeText_lang("gameclass.drawgui#74", "RIGHT"), graphicsclass_print2((graphicsclass *)param2, 284, 188, _t81, AS3_INT(((160 + ((Number)help_glow / 4)) + self->guiupglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guiupglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guiupglow)), false);
+				_t82 = NativeText_lang("gameclass.drawgui#75", "LEFT"), graphicsclass_print2((graphicsclass *)param2, 255, 217, _t82, AS3_INT(((160 + ((Number)help_glow / 4)) + self->guidownglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guidownglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guidownglow)), false);
 			} else if (self->orientation == 2) {
-				_t12 = gameclass_getcompassframe((gameclass *)self), graphicsclass_drawtbimage((graphicsclass *)param2, _t12, 255, 211, AS3_INT((160 + ((Number)help_glow / 4))), AS3_INT((160 + ((Number)help_glow / 4))), AS3_INT((160 + ((Number)help_glow / 4))), true);
+				_t83 = gameclass_getcompassframe((gameclass *)self), graphicsclass_drawtbimage((graphicsclass *)param2, _t83, 255, 211, AS3_INT((160 + ((Number)help_glow / 4))), AS3_INT((160 + ((Number)help_glow / 4))), AS3_INT((160 + ((Number)help_glow / 4))), true);
 			}
-			graphicsclass_print2((graphicsclass *)param2, 5, 194, "Z - JUMP", AS3_INT(((160 + ((Number)help_glow / 4)) + self->guizglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guizglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guizglow)), false);
+			_t84 = NativeText_lang("gameclass.drawgui#76", "Z - JUMP"), graphicsclass_print2((graphicsclass *)param2, 5, 194, _t84, AS3_INT(((160 + ((Number)help_glow / 4)) + self->guizglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guizglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guizglow)), false);
 			if (self->scantype > (-1)) {
 				if (self->newgameplusmode == 1) {
-					graphicsclass_print2((graphicsclass *)param2, 5, 205, "X - SPIN", AS3_INT(((160 + ((Number)help_glow / 4)) + self->guixglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guixglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guixglow)), false);
+					_t85 = NativeText_lang("gameclass.drawgui#77", "X - SPIN"), graphicsclass_print2((graphicsclass *)param2, 5, 205, _t85, AS3_INT(((160 + ((Number)help_glow / 4)) + self->guixglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guixglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guixglow)), false);
 				} else {
-					graphicsclass_print2((graphicsclass *)param2, 5, 205, "X - SCAN", AS3_INT(((160 + ((Number)help_glow / 4)) + self->guixglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guixglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guixglow)), false);
+					_t86 = NativeText_lang("gameclass.drawgui#78", "X - SCAN"), graphicsclass_print2((graphicsclass *)param2, 5, 205, _t86, AS3_INT(((160 + ((Number)help_glow / 4)) + self->guixglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guixglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guixglow)), false);
 				}
 			} else {
-				graphicsclass_print2((graphicsclass *)param2, 5, 203, "[OR SPACE]", AS3_INT(((160 + ((Number)help_glow / 4)) + self->guizglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guizglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guizglow)), false);
+				_t87 = NativeText_lang("gameclass.drawgui#79", "[OR SPACE]"), graphicsclass_print2((graphicsclass *)param2, 5, 203, _t87, AS3_INT(((160 + ((Number)help_glow / 4)) + self->guizglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guizglow)), AS3_INT(((160 + ((Number)help_glow / 4)) + self->guizglow)), false);
 			}
 		} else if (AS3_NN(graphicsclass *, param2)->background == 4) {
 			if (self->orientation == 0) {
 				graphicsclass_drawtbimage((graphicsclass *)param2, 0, 255, 211, 125, 0, AS3_INT((200 + ((Number)help_glow / 4))), true);
-				graphicsclass_print((graphicsclass *)param2, 255, 199, "LEFT", 125, 0, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), false);
-				graphicsclass_print((graphicsclass *)param2, 285, 227, "RIGHT", 125, 0, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), false);
-				graphicsclass_print2((graphicsclass *)param2, 294, 193, "UP", 125, 0, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), false);
-				graphicsclass_print2((graphicsclass *)param2, 255, 217, "DOWN", 125, 0, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guidownglow)), false);
+				_t88 = NativeText_lang("gameclass.drawgui#80", "LEFT"), graphicsclass_print((graphicsclass *)param2, 255, 199, _t88, 125, 0, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), false);
+				_t89 = NativeText_lang("gameclass.drawgui#81", "RIGHT"), graphicsclass_print((graphicsclass *)param2, 285, 227, _t89, 125, 0, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), false);
+				_t90 = NativeText_lang("gameclass.drawgui#82", "UP"), graphicsclass_print2((graphicsclass *)param2, 294, 193, _t90, 125, 0, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), false);
+				_t91 = NativeText_lang("gameclass.drawgui#83", "DOWN"), graphicsclass_print2((graphicsclass *)param2, 255, 217, _t91, 125, 0, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guidownglow)), false);
 			} else if (self->orientation == 1) {
 				graphicsclass_drawtbimage((graphicsclass *)param2, 0, 255, 211, 125, 0, AS3_INT((200 + ((Number)help_glow / 4))), true);
-				graphicsclass_print((graphicsclass *)param2, 259, 197, "UP", 125, 0, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), false);
-				graphicsclass_print((graphicsclass *)param2, 289, 225, "DOWN", 125, 0, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), false);
-				graphicsclass_print2((graphicsclass *)param2, 284, 188, "RIGHT", 125, 0, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), false);
-				graphicsclass_print2((graphicsclass *)param2, 255, 217, "LEFT", 125, 0, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guidownglow)), false);
+				_t92 = NativeText_lang("gameclass.drawgui#84", "UP"), graphicsclass_print((graphicsclass *)param2, 259, 197, _t92, 125, 0, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), false);
+				_t93 = NativeText_lang("gameclass.drawgui#85", "DOWN"), graphicsclass_print((graphicsclass *)param2, 289, 225, _t93, 125, 0, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), false);
+				_t94 = NativeText_lang("gameclass.drawgui#86", "RIGHT"), graphicsclass_print2((graphicsclass *)param2, 284, 188, _t94, 125, 0, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), false);
+				_t95 = NativeText_lang("gameclass.drawgui#87", "LEFT"), graphicsclass_print2((graphicsclass *)param2, 255, 217, _t95, 125, 0, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guidownglow)), false);
 			} else if (self->orientation == 2) {
-				_t13 = gameclass_getcompassframe((gameclass *)self), graphicsclass_drawtbimage((graphicsclass *)param2, _t13, 255, 211, 125, 0, AS3_INT((200 + ((Number)help_glow / 4))), true);
+				_t96 = gameclass_getcompassframe((gameclass *)self), graphicsclass_drawtbimage((graphicsclass *)param2, _t96, 255, 211, 125, 0, AS3_INT((200 + ((Number)help_glow / 4))), true);
 			}
-			graphicsclass_print2((graphicsclass *)param2, 5, 194, "Z - JUMP", 125, 0, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guizglow)), false);
+			_t97 = NativeText_lang("gameclass.drawgui#88", "Z - JUMP"), graphicsclass_print2((graphicsclass *)param2, 5, 194, _t97, 125, 0, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guizglow)), false);
 			if (self->newgameplusmode == 1) {
-				graphicsclass_print2((graphicsclass *)param2, 5, 205, "X - SPIN", 62, 0, 100, false);
+				_t98 = NativeText_lang("gameclass.drawgui#89", "X - SPIN"), graphicsclass_print2((graphicsclass *)param2, 5, 205, _t98, 62, 0, 100, false);
 			} else {
-				graphicsclass_print2((graphicsclass *)param2, 5, 205, "X - SCAN", 62, 0, 100, false);
+				_t99 = NativeText_lang("gameclass.drawgui#90", "X - SCAN"), graphicsclass_print2((graphicsclass *)param2, 5, 205, _t99, 62, 0, 100, false);
 			}
 		} else if (AS3_NN(graphicsclass *, param2)->background == 5) {
 			if (self->orientation == 0) {
 				graphicsclass_drawtbimage((graphicsclass *)param2, 0, 255, 211, AS3_INT((200 + ((Number)help_glow / 4))), 0, 0, true);
-				graphicsclass_print((graphicsclass *)param2, 255, 199, "LEFT", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), 0, 0, false);
-				graphicsclass_print((graphicsclass *)param2, 285, 227, "RIGHT", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), 0, 0, false);
-				graphicsclass_print2((graphicsclass *)param2, 294, 193, "UP", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), 0, 0, false);
-				graphicsclass_print2((graphicsclass *)param2, 255, 217, "DOWN", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guidownglow)), 0, 0, false);
+				_t100 = NativeText_lang("gameclass.drawgui#91", "LEFT"), graphicsclass_print((graphicsclass *)param2, 255, 199, _t100, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), 0, 0, false);
+				_t101 = NativeText_lang("gameclass.drawgui#92", "RIGHT"), graphicsclass_print((graphicsclass *)param2, 285, 227, _t101, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), 0, 0, false);
+				_t102 = NativeText_lang("gameclass.drawgui#93", "UP"), graphicsclass_print2((graphicsclass *)param2, 294, 193, _t102, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), 0, 0, false);
+				_t103 = NativeText_lang("gameclass.drawgui#94", "DOWN"), graphicsclass_print2((graphicsclass *)param2, 255, 217, _t103, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guidownglow)), 0, 0, false);
 			} else if (self->orientation == 1) {
 				graphicsclass_drawtbimage((graphicsclass *)param2, 0, 255, 211, AS3_INT((200 + ((Number)help_glow / 4))), 0, 0, true);
-				graphicsclass_print((graphicsclass *)param2, 259, 197, "UP", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), 0, 0, false);
-				graphicsclass_print((graphicsclass *)param2, 289, 225, "DOWN", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), 0, 0, false);
-				graphicsclass_print2((graphicsclass *)param2, 284, 188, "RIGHT", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), 0, 0, false);
-				graphicsclass_print2((graphicsclass *)param2, 255, 217, "LEFT", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guidownglow)), 0, 0, false);
+				_t104 = NativeText_lang("gameclass.drawgui#95", "UP"), graphicsclass_print((graphicsclass *)param2, 259, 197, _t104, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guileftglow)), 0, 0, false);
+				_t105 = NativeText_lang("gameclass.drawgui#96", "DOWN"), graphicsclass_print((graphicsclass *)param2, 289, 225, _t105, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guirightglow)), 0, 0, false);
+				_t106 = NativeText_lang("gameclass.drawgui#97", "RIGHT"), graphicsclass_print2((graphicsclass *)param2, 284, 188, _t106, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guiupglow)), 0, 0, false);
+				_t107 = NativeText_lang("gameclass.drawgui#98", "LEFT"), graphicsclass_print2((graphicsclass *)param2, 255, 217, _t107, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guidownglow)), 0, 0, false);
 			} else if (self->orientation == 2) {
-				_t14 = gameclass_getcompassframe((gameclass *)self), graphicsclass_drawtbimage((graphicsclass *)param2, _t14, 255, 211, AS3_INT((200 + ((Number)help_glow / 4))), 0, 0, true);
+				_t108 = gameclass_getcompassframe((gameclass *)self), graphicsclass_drawtbimage((graphicsclass *)param2, _t108, 255, 211, AS3_INT((200 + ((Number)help_glow / 4))), 0, 0, true);
 			}
-			graphicsclass_print2((graphicsclass *)param2, 5, 194, "Z - JUMP", AS3_INT(((200 + ((Number)help_glow / 4)) + self->guizglow)), 0, 0, false);
+			_t109 = NativeText_lang("gameclass.drawgui#99", "Z - JUMP"), graphicsclass_print2((graphicsclass *)param2, 5, 194, _t109, AS3_INT(((200 + ((Number)help_glow / 4)) + self->guizglow)), 0, 0, false);
 			if (self->newgameplusmode == 1) {
-				graphicsclass_print2((graphicsclass *)param2, 5, 205, "X - SPIN", 100, 0, 0, false);
+				_t110 = NativeText_lang("gameclass.drawgui#100", "X - SPIN"), graphicsclass_print2((graphicsclass *)param2, 5, 205, _t110, 100, 0, 0, false);
 			} else {
-				graphicsclass_print2((graphicsclass *)param2, 5, 205, "X - SCAN", 100, 0, 0, false);
+				_t111 = NativeText_lang("gameclass.drawgui#101", "X - SCAN"), graphicsclass_print2((graphicsclass *)param2, 5, 205, _t111, 100, 0, 0, false);
 			}
 		}
 	}

@@ -1,0 +1,227 @@
+Main.gamerender#2	PARTIE SAUVEGARDÉE
+Main.gamerender#3	ERREUR : TROP
+Main.gamerender#4	D'INTERFÉRENCES
+Main.gamerender#5	ERREUR : TROP
+Main.gamerender#6	D'INTERFÉRENCES
+Main.render#1	[Cliquez pour commencer]
+Main.titlerender#10	REPRENDRE
+Main.titlerender#11	NOUVELLE PARTIE+
+Main.titlerender#12	PARTIE NORMALE
+Main.titlerender#13	REPRENDRE
+Main.titlerender#14	REPRENDRE
+Main.titlerender#15	NOUVELLE PARTIE
+Main.titlerender#16	NOUVELLE PARTIE
+Main.titlerender#17	REPRENDRE
+Main.titlerender#18	[APPUYEZ SUR A]
+Main.titlerender#19	NOUVELLE PARTIE
+Main.titlerender#2	par Terry Cavanagh
+Main.titlerender#20	REPRENDRE
+Main.titlerender#21	REPRENDRE
+Main.titlerender#22	PREMIÈRE SAUVEGARDE
+Main.titlerender#23	DEUXIÈME SAUVEGARDE
+Main.titlerender#24	TROISIÈME SAUVEGARDE
+Main.titlerender#25	QUATRIÈME SAUVEGARDE
+Main.titlerender#26	DERNIÈRE SAUVEGARDE
+Main.titlerender#27	PREMIÈRE SAUVEGARDE
+Main.titlerender#28	PREMIÈRE SAUVEGARDE
+Main.titlerender#29	DEUXIÈME SAUVEGARDE
+Main.titlerender#3	NOUVELLE PARTIE+
+Main.titlerender#30	DEUXIÈME SAUVEGARDE
+Main.titlerender#31	TROISIÈME SAUVEGARDE
+Main.titlerender#32	TROISIÈME SAUVEGARDE
+Main.titlerender#33	QUATRIÈME SAUVEGARDE
+Main.titlerender#34	QUATRIÈME SAUVEGARDE
+Main.titlerender#35	DERNIÈRE SAUVEGARDE
+Main.titlerender#36	DERNIÈRE SAUVEGARDE
+Main.titlerender#37	HAUT =
+Main.titlerender#38	NORD-OUEST
+Main.titlerender#39	    HAUT =
+Main.titlerender#4	NOUVELLE PARTIE+
+Main.titlerender#40	NORD-EST
+Main.titlerender#41	(PAR DÉFAUT)
+Main.titlerender#42	[A - MENU]
+Main.titlerender#43	FIN
+Main.titlerender#44	PARTIE TERMINÉE
+Main.titlerender#45	REPRENDRE À LA SAUVEGARDE
+Main.titlerender#46	REPRENDRE À LA SAUVEGARDE
+Main.titlerender#47	REPRENDRE DANS CETTE SALLE
+Main.titlerender#48	REPRENDRE SALLE PRÉCÉDENTE
+Main.titlerender#49	REPRENDRE DANS CETTE SALLE
+Main.titlerender#5	PARTIE NORMALE
+Main.titlerender#50	REPRENDRE SALLE PRÉCÉDENTE
+Main.titlerender#51	REPRENDRE À LA SAUVEGARDE
+Main.titlerender#52	REPRENDRE DANS CETTE SALLE
+Main.titlerender#53	REPRENDRE SALLE PRÉCÉDENTE
+Main.titlerender#54	REPRENDRE À LA SAUVEGARDE
+Main.titlerender#55	REPRENDRE À LA SAUVEGARDE
+Main.titlerender#6	REPRENDRE
+Main.titlerender#7	NOUVELLE PARTIE+
+Main.titlerender#8	PARTIE NORMALE
+Main.titlerender#9	PARTIE NORMALE
+Preloader.checkFrame#1	CHARGEMENT...
+gameclass.drawgui#1	GAUCHE
+gameclass.drawgui#10	GAUCHE
+gameclass.drawgui#100	B - TOURNER
+gameclass.drawgui#101	B - SCANNER
+gameclass.drawgui#11	A - SAUTER
+gameclass.drawgui#12	B - TOURNER
+gameclass.drawgui#13	B - SCANNER
+gameclass.drawgui#14	B - ???
+gameclass.drawgui#16	VIES
+gameclass.drawgui#17	GAUCHE
+gameclass.drawgui#18	DROITE
+gameclass.drawgui#19	HAUT
+gameclass.drawgui#2	DROITE
+gameclass.drawgui#20	BAS
+gameclass.drawgui#21	HAUT
+gameclass.drawgui#22	BAS
+gameclass.drawgui#23	DROITE
+gameclass.drawgui#24	GAUCHE
+gameclass.drawgui#25	A - SAUTER
+gameclass.drawgui#26	B - ???
+gameclass.drawgui#27	B - TOURNER
+gameclass.drawgui#28	B - SCANNER
+gameclass.drawgui#3	GAUCHE
+gameclass.drawgui#30	VIES
+gameclass.drawgui#31	GAUCHE
+gameclass.drawgui#32	DROITE
+gameclass.drawgui#33	HAUT
+gameclass.drawgui#34	BAS
+gameclass.drawgui#35	HAUT
+gameclass.drawgui#36	BAS
+gameclass.drawgui#37	DROITE
+gameclass.drawgui#38	GAUCHE
+gameclass.drawgui#39	A - SAUTER
+gameclass.drawgui#4	DROITE
+gameclass.drawgui#40	B - TOURNER
+gameclass.drawgui#41	B - SCANNER
+gameclass.drawgui#43	VIES
+gameclass.drawgui#44	GAUCHE
+gameclass.drawgui#45	DROITE
+gameclass.drawgui#46	GAUCHE
+gameclass.drawgui#47	DROITE
+gameclass.drawgui#48	HAUT
+gameclass.drawgui#49	BAS
+gameclass.drawgui#5	HAUT
+gameclass.drawgui#50	HAUT
+gameclass.drawgui#51	BAS
+gameclass.drawgui#52	DROITE
+gameclass.drawgui#53	GAUCHE
+gameclass.drawgui#54	GAUCHE
+gameclass.drawgui#55	DROITE
+gameclass.drawgui#56	HAUT
+gameclass.drawgui#57	BAS
+gameclass.drawgui#58	HAUT
+gameclass.drawgui#59	BAS
+gameclass.drawgui#6	BAS
+gameclass.drawgui#60	DROITE
+gameclass.drawgui#61	GAUCHE
+gameclass.drawgui#62	A - SAUTER
+gameclass.drawgui#63	B - ???
+gameclass.drawgui#64	B - TOURNER
+gameclass.drawgui#65	B - SCANNER
+gameclass.drawgui#67	VIES
+gameclass.drawgui#68	GAUCHE
+gameclass.drawgui#69	DROITE
+gameclass.drawgui#7	HAUT
+gameclass.drawgui#70	HAUT
+gameclass.drawgui#71	BAS
+gameclass.drawgui#72	HAUT
+gameclass.drawgui#73	BAS
+gameclass.drawgui#74	DROITE
+gameclass.drawgui#75	GAUCHE
+gameclass.drawgui#76	A - SAUTER
+gameclass.drawgui#77	B - TOURNER
+gameclass.drawgui#78	B - SCANNER
+gameclass.drawgui#79	
+gameclass.drawgui#8	BAS
+gameclass.drawgui#80	GAUCHE
+gameclass.drawgui#81	DROITE
+gameclass.drawgui#82	HAUT
+gameclass.drawgui#83	BAS
+gameclass.drawgui#84	HAUT
+gameclass.drawgui#85	BAS
+gameclass.drawgui#86	DROITE
+gameclass.drawgui#87	GAUCHE
+gameclass.drawgui#88	A - SAUTER
+gameclass.drawgui#89	B - TOURNER
+gameclass.drawgui#9	DROITE
+gameclass.drawgui#90	B - SCANNER
+gameclass.drawgui#91	GAUCHE
+gameclass.drawgui#92	DROITE
+gameclass.drawgui#93	HAUT
+gameclass.drawgui#94	BAS
+gameclass.drawgui#95	HAUT
+gameclass.drawgui#96	BAS
+gameclass.drawgui#97	DROITE
+gameclass.drawgui#98	GAUCHE
+gameclass.drawgui#99	A - SAUTER
+graphicsclass.drawterminal#1	   *** TERMINAL SYSTÈME ***  
+graphicsclass.drawterminal#10	PRÊT
+graphicsclass.drawterminal#11	NIVEAU = [
+graphicsclass.drawterminal#9	PRÊT_
+port.down	BAS
+port.jump	SAUT
+port.keys	SENS
+port.left	GAUCHE
+port.lives	VIES
+port.ok	OK
+port.right	DROITE
+port.scan	SCAN
+port.spin	TOUR
+port.up	HAUT
+scriptclass.load#100	talkr(SCANNER EN COUPE TROUVÉ ! APPUYEZ SUR B POUR L'UTILISER.)
+scriptclass.load#105	talk(TIENS, BIZARRE. IL NE MARCHE PAS ICI ?)
+scriptclass.load#109	talk(AH, JE VOIS ! ÇA DEVRAIT ÊTRE UTILE.)
+scriptclass.load#11	talk(ENFIN ! C'EST SÛREMENT ICI !)
+scriptclass.load#114	talk(DANS QUELQUES SEMAINES, CETTE VILLE AURA DISPARU.)
+scriptclass.load#120	talkr(LE MONDE RÉTRÉCIT. CHAQUE JOUR, LE BORD SE RAPPROCHE UN PEU PLUS.)
+scriptclass.load#126	talkr(UN JOUR, PEUT-ÊTRE, LE MONDE ENTIER NE SERA PLUS RIEN.)
+scriptclass.load#134	talkr(ALORS C'EST ÇA ?)
+scriptclass.load#139	talk(JE DOIS ÊTRE TOUT PRÈS, MAINTENANT.)
+scriptclass.load#144	talk(JE DOIS FAIRE ATTENTION OÙ JE METS LES PIEDS...)
+scriptclass.load#149	talkr(CE ROTATEUR DEVRAIT M'ÊTRE UTILE ICI.)
+scriptclass.load#150	talkr(CE SCANNER DEVRAIT M'ÊTRE UTILE ICI.)
+scriptclass.load#155	talkr(JE PEUX COMPRENDRE COMMENT ÇA MARCHE.)
+scriptclass.load#161	talk(ME REVOILÀ DEHORS ?)
+scriptclass.load#167	talk(QU'EST-CE QUE C'EST QUE CET ENDROIT ?)
+scriptclass.load#17	talkr(LA DERNIÈRE VILLE AVANT LE BORD.)
+scriptclass.load#173	talk(LE BORD DOIT ÊTRE PLUS LOIN QUE JE NE LE PENSAIS.)
+scriptclass.load#179	talk(SOIT. JE NE FERAI PAS DEMI-TOUR.)
+scriptclass.load#185	talk(J'AI ENTENDU TANT D'HISTOIRES SUR CET ENDROIT.)
+scriptclass.load#191	talk(DES HISTOIRES D'HORREURS AU BORD DU MONDE.)
+scriptclass.load#197	talk(JE NE CROIS PAS À CES HISTOIRES.)
+scriptclass.load#203	talk(JE NE CROIS QUE CE QUE JE VOIS DE MES PROPRES YEUX.)
+scriptclass.load#209	talk(JE VAIS REGARDER PAR-DELÀ LE BORD, ET VOIR LA VÉRITÉ PAR MOI-MÊME.)
+scriptclass.load#214	talkr(J'AI L'IMPRESSION DE MIEUX COMPRENDRE, À MESURE QUE J'APPROCHE.)
+scriptclass.load#219	talk(CE QU'EST LE MONDE.)
+scriptclass.load#224	talk(QUELQU'UN D'AUTRE S'EST-IL DÉJÀ APPROCHÉ AUTANT ?)
+scriptclass.load#23	talkr(ON DIRAIT QU'ELLE EST ABANDONNÉE.)
+scriptclass.load#230	talkr(ÇA DEVIENT PLUS CLAIR.)
+scriptclass.load#236	talk(JUSTE UN INSTANT, ÇÀ ET LÀ.)
+scriptclass.load#242	talk(MAIS J'AI L'IMPRESSION QUE PLUS J'APPROCHE,)
+scriptclass.load#248	talkr(PLUS JE VOIS LES FILS QUI TIENNENT LE MONDE ENSEMBLE.)
+scriptclass.load#254	talk(JE LE SENS.)
+scriptclass.load#259	talkr(ATTENDS, JE...   )
+scriptclass.load#264	talk(J'IGNORAIS QU'IL Y AVAIT TANT DE CHOSES ICI...)
+scriptclass.load#269	talkr(J'AI CRU APERCEVOIR LE BORD, À L'INSTANT.)
+scriptclass.load#274	talk(RIEN QU'UN INSTANT...)
+scriptclass.load#279	talk(NON. PAS ENCORE.)
+scriptclass.load#284	talk(JE NE L'AI PAS ATTEINT. PAS ENCORE.)
+scriptclass.load#29	talkr(COMME TOUTES LES AUTRES VILLES DU COIN.)
+scriptclass.load#290	talk(JE N'ABANDONNERAI PAS.)
+scriptclass.load#295	talk(JE VAIS TOUT VOIR.)
+scriptclass.load#300	talk(LE BORD EST EN VUE.)
+scriptclass.load#305	talk(PLUS PROCHE QUE JAMAIS.)
+scriptclass.load#35	talkr(J'AI CROISÉ UN MOINE SUR LA ROUTE. IL CHERCHAIT À FUIR.)
+scriptclass.load#41	talkr(TERRIFIÉ PAR CE QU'IL AVAIT VU ICI. IL N'ARRIVAIT PAS À L'EXPLIQUER.)
+scriptclass.load#47	talkr(IL M'A DIT AVOIR LAISSÉ QUELQUE CHOSE DERRIÈRE LUI. QUELQUE CHOSE QUI ME SERVIRAIT.)
+scriptclass.load#5	talk(JE DOIS ÊTRE PROCHE.)
+scriptclass.load#53	talkr(ÇA DOIT ÊTRE SA MAISON. JE DEVRAIS JETER UN IL.)
+scriptclass.load#58	talk(PLUS QUESTION DE FAIRE DEMI-TOUR.)
+scriptclass.load#65	talkr(IL Y A UN PAQUET ICI, ET UNE LETTRE...)
+scriptclass.load#72	talkr(UN CADEAU, POUR QUICONQUE CHERCHE À Y VOIR CLAIR.)
+scriptclass.load#77	talkr(SI VOUS ÊTES VENU VOIR LE BORD, CET APPAREIL VOUS AIDERA À TROUVER VOTRE CHEMIN.)
+scriptclass.load#82	talkr(J'ESPÈRE QUE VOUS TROUVEREZ CE QUE VOUS CHERCHEZ.)
+scriptclass.load#90	talkr(C'EST UNE SORTE DE MACHINE...)
+scriptclass.load#99	talkr(APPAREIL MYSTÉRIEUX TROUVÉ...   APPUYEZ SUR B POUR L'UTILISER.)

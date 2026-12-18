@@ -14,4 +14,5 @@ static const FlashKey keys[] = {
 	{PORT_BTN_START, 13, NULL, NULL},
 	{PORT_BTN_SELECT, 77, NULL, NULL},
 	{0, 0, NULL, NULL}};
-const FlashGame Flash_game = {"Naya's Quest", "Preloader", 640, 480, 0x000000, 60.0, keys, {NULL, NULL, 0}, NULL, false, false, NULL};
+static const char *const languages[] = {"en", "English", "fr", "Fran\303\247ais", "tr", "T\303\274rk\303\247e", NULL};
+const FlashGame Flash_game = {"Naya's Quest", "Preloader", 640, 480, 0x000000, 60.0, keys, {NULL, NULL, 0}, NULL, false, false, languages};
