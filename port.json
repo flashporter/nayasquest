@@ -1,0 +1,27 @@
+{
+  "_about": "Settings read by FlashPorter's tools/port.py (docs/PORTING_GUIDE.md).",
+  "name": "nayasquest",
+  "title": "Naya's Quest",
+  "description": "Naya's Quest for Nintendo 3DS",
+  "author": "Terry Cavanagh / FlashPorter",
+  "original_repo": "Terry Cavanagh",
+  "asset_root": "original_swf/scripts",
+  "translated": {
+    "allow_undefined": ["init"]
+  },
+  "3ds": {
+    "keys": [
+      ["UP", 38, null, null],
+      ["DOWN", 40, null, null],
+      ["LEFT", 37, null, null],
+      ["RIGHT", 39, null, null],
+      ["A", 90, null, null],
+      ["B", 88, null, null],
+      ["X", 9, null, null],
+      ["Y", 13, null, null],
+      ["L", 9, null, null],
+      ["START", 13, null, null],
+      ["SELECT", 77, null, null]
+    ]
+  }
+}

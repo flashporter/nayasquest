@@ -1,0 +1,86 @@
+/* font_png.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static const GameVT font_png_gvt = {
+	.DisplayObject_contentRect = (void *)Bitmap_contentRect,
+	.DisplayObject_contentBox = (void *)Bitmap_contentBox,
+	.DisplayObject_renderContent = (void *)Bitmap_renderContent,
+	.DisplayObject_sigOf = (void *)DisplayObject_sigOf,
+	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
+	.DisplayObject_addBounds = (void *)DisplayObject_addBounds,
+	.DisplayObject_get_width = (void *)DisplayObject_get_width,
+	.DisplayObject_set_width = (void *)DisplayObject_set_width,
+	.DisplayObject_get_height = (void *)DisplayObject_get_height,
+	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
+	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
+	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
+	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
+	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
+};
+static const As3GcRef font_png_gcRefs[] = {
+	{(uint16_t)offsetof(font_png, _listeners), 1},
+	{(uint16_t)offsetof(font_png, _dispatchTarget), 1},
+	{(uint16_t)offsetof(font_png, name), 0},
+	{(uint16_t)offsetof(font_png, _mask), 0},
+	{(uint16_t)offsetof(font_png, _maskOwner), 0},
+	{(uint16_t)offsetof(font_png, _parent), 0},
+	{(uint16_t)offsetof(font_png, loadedBy), 0},
+	{(uint16_t)offsetof(font_png, blendMode), 0},
+	{(uint16_t)offsetof(font_png, filters), 0},
+	{(uint16_t)offsetof(font_png, scrollRect), 0},
+	{(uint16_t)offsetof(font_png, opaqueBackground), 1},
+	{(uint16_t)offsetof(font_png, accessibilityProperties), 1},
+	{(uint16_t)offsetof(font_png, scale9Grid), 0},
+	{(uint16_t)offsetof(font_png, _clipBd), 0},
+	{(uint16_t)offsetof(font_png, _filterBd), 0},
+	{(uint16_t)offsetof(font_png, _cacheBd), 0},
+	{(uint16_t)offsetof(font_png, _ct), 0},
+	{(uint16_t)offsetof(font_png, bitmapData), 0},
+	{(uint16_t)offsetof(font_png, pixelSnapping), 0},
+};
+const As3Class font_png_class = {
+	"font_png", &Bitmap_class, (void *(*)(void))font_png_new,
+	.gvt = &font_png_gvt,
+	.gcRefs = font_png_gcRefs,
+	.gcRefCount = 19,
+};
+
+font_png *font_png_new(void)
+{
+	if (!font_png_inited)
+		font_png_static_init();
+	font_png *self = as3_alloc_class_obj(sizeof *self);
+	self->klass = &font_png_class;
+	EventDispatcher_fields((EventDispatcher *)self);
+	DisplayObject_fields((DisplayObject *)self);
+	Bitmap_fields((Bitmap *)self);
+	font_png_ctor(self);
+	return self;
+}
+
+void font_png_ctor(font_png *self)
+{
+	SUPER(Bitmap_ctor((Bitmap *)self, NULL, "auto", false));
+	((Bitmap *)self)->bitmapData = Embed_bitmapData("_assets/7_font_png.png");
+}
+
+bool font_png_inited;
+void font_png_static_init(void)
+{
+	if (font_png_inited)
+		return;
+	font_png_inited = true;
+	Bitmap_static_init();
+}

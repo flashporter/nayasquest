@@ -1,0 +1,20 @@
+{"frame": "#35353d",
+ "icon": [
+  {"fill": "#101010"},
+  {"pic": "original_swf/scripts/_assets/19_tiles_png.png", "crop": [32, 544, 32, 32], "at": [24, 18], "scale": 1},
+  {"pic": "original_swf/scripts/_assets/19_tiles_png.png", "crop": [0, 544, 32, 32], "at": [8, 26], "scale": 1},
+  {"pic": "original_swf/scripts/_assets/19_tiles_png.png", "crop": [32, 544, 32, 32], "at": [40, 26], "scale": 1},
+  {"pic": "original_swf/scripts/_assets/19_tiles_png.png", "crop": [0, 544, 32, 32], "at": [24, 34], "scale": 1},
+  {"pic": "original_swf/scripts/_assets/19_tiles_png.png", "crop": [0, 256, 32, 32], "at": [24, 18], "scale": 1}
+ ],
+ "banner": [
+  {"fill": "#101010"},
+  {"rects": [[0, 16, 256, 1, "#202020"], [0, 48, 256, 1, "#202020"], [0, 80, 256, 1, "#202020"], [0, 112, 256, 1, "#202020"], [16, 0, 1, 128, "#202020"], [48, 0, 1, 128, "#202020"], [80, 0, 1, 128, "#202020"], [112, 0, 1, 128, "#202020"], [144, 0, 1, 128, "#202020"], [176, 0, 1, 128, "#202020"], [208, 0, 1, 128, "#202020"], [240, 0, 1, 128, "#202020"]]},
+  {"pic": "original_swf/scripts/_assets/19_tiles_png.png", "crop": [0, 544, 32, 32], "at": [90, 56], "scale": 2},
+  {"pic": "original_swf/scripts/_assets/19_tiles_png.png", "crop": [32, 544, 32, 32], "at": [58, 72], "scale": 2},
+  {"pic": "original_swf/scripts/_assets/19_tiles_png.png", "crop": [0, 544, 32, 32], "at": [90, 88], "scale": 2},
+  {"pic": "original_swf/scripts/_assets/19_tiles_png.png", "crop": [32, 544, 32, 32], "at": [26, 88], "scale": 2},
+  {"pic": "original_swf/scripts/_assets/19_tiles_png.png", "crop": [0, 544, 32, 32], "at": [58, 104], "scale": 2},
+  {"pic": "original_swf/scripts/_assets/19_tiles_png.png", "crop": [0, 256, 32, 32], "at": [58, 40], "scale": 2},
+  {"pic": "home/3ds/title.png", "at": [184, 62], "shadow": "#5a2060", "shadow_by": [0, 3]}
+ ]}

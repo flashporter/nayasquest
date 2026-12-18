@@ -1,0 +1,203 @@
+as2c report
+classes written: 177
+parse errors: 0
+
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 183
+  Accessibility
+  AccessibilityProperties
+  AntiAliasType
+  ApplicationDomain
+  AsyncErrorEvent
+  AudioPlaybackMode
+  BevelFilter
+  BitmapDataChannel
+  BitmapFilterQuality
+  BitmapFilterType
+  BlendMode
+  BlurFilter
+  Capabilities
+  CapsStyle
+  ColorMatrixFilter
+  Context3DCompareMode
+  Context3DTextureFormat
+  ContextMenuEvent
+  ConvolutionFilter
+  DatagramSocket
+  DebugPathDisplay
+  DefinitionError
+  DisplacementMapFilter
+  DropShadowFilter
+  ElementFormat
+  Endian
+  EvalError
+  ExtensionContext
+  ExternalInterface
+  File
+  FileFilter
+  FileMode
+  FileReference
+  FileStream
+  FlxAnim
+  FlxBasic
+  FlxButton
+  FlxCamera
+  FlxDebugger
+  FlxEmitter
+  FlxG
+  FlxGame
+  FlxGroup
+  FlxList
+  FlxObject
+  FlxParticle
+  FlxPath
+  FlxPoint
+  FlxPreloader
+  FlxQuadTree
+  FlxRect
+  FlxReplay
+  FlxSave
+  FlxSound
+  FlxSprite
+  FlxState
+  FlxText
+  FlxTile
+  FlxTileblock
+  FlxTilemap
+  FlxTilemapBuffer
+  FlxTimer
+  FlxU
+  FlxWindow
+  FocusEvent
+  FontDescription
+  FontLookup
+  FontPosture
+  FontStyle
+  FontType
+  FontWeight
+  FrameRecord
+  GameInput
+  GlowFilter
+  GradientBevelFilter
+  GradientGlowFilter
+  GradientType
+  GridFitType
+  IllegalOperationError
+  Input
+  InterpolationMethod
+  InvalidSWFError
+  JSON
+  JSONParser
+  JointStyle
+  Keyboard
+  LineScaleMode
+  LoaderContext
+  LocalConnection
+  Log
+  MemoryError
+  MorphShape
+  Mouse
+  MouseCursor
+  MouseCursorData
+  MouseRecord
+  Multitouch
+  MultitouchInputMode
+  NativeApplication
+  NativeProcess
+  NativeProcessExitEvent
+  NativeProcessStartupInfo
+  NetStatusEvent
+  ObjectEncoding
+  Orientation3D
+  Perf
+  PixelSnapping
+  Proxy
+  QName
+  ScriptTimeoutError
+  SecurityDomain
+  SecurityError
+  SecurityErrorEvent
+  ShaderInput
+  ShaderJob
+  ShaderParameter
+  SimpleButton
+  SpreadMethod
+  StackOverflowError
+  StageAlign
+  StageDisplayState
+  StageOrientation
+  StageOrientationEvent
+  StageQuality
+  StageScaleMode
+  StaticText
+  StatusEvent
+  SwfCharacter
+  SwfChunk
+  SwfClip
+  SwfLive
+  SwfPlace
+  SwfShape
+  SwfTimeline
+  SyntaxError
+  System
+  SystemIdleMode
+  TextBlock
+  TextElement
+  TextFieldAutoSize
+  TextFormatAlign
+  TextLine
+  TimerManager
+  TouchEvent
+  TransformGestureEvent
+  TriangleCulling
+  URLRequestHeader
+  URLRequestMethod
+  URLStream
+  Utils3D
+  VCR
+  VerifyError
+  Video
+  Vis
+  Watch
+  WatchEntry
+  XMLNode
+  flash_ui_Keyboard
+  flash_ui_Mouse
+  pkgfn_casi32
+  pkgfn_clearInterval
+  pkgfn_clearTimeout
+  pkgfn_domain
+  pkgfn_lf32
+  pkgfn_lf64
+  pkgfn_li16
+  pkgfn_li32
+  pkgfn_li8
+  pkgfn_mfence
+  pkgfn_registerClassAlias
+  pkgfn_scratch
+  pkgfn_sendToURL
+  pkgfn_setInterval
+  pkgfn_setTimeout
+  pkgfn_sf32
+  pkgfn_sf64
+  pkgfn_si16
+  pkgfn_si32
+  pkgfn_si8
+  pkgfn_sxi1
+  pkgfn_sxi16
+  pkgfn_sxi8
+  pkgvar__scratch
+
+class lookups by a name made at run time (a class only such a name reaches is not linked above, as the Flash compiler does; one the original SWF had: port.json "translated": {"keep": [names]}): 1
+  Loader.as:130: return getDefinitionByName(name) as Class;
+
+classes that crashed the tool: 0
+
+names no source defines (ReferenceError #1065 when reached, as in Flash Player): 1
+  Main.as:208 init
+
+untranslated places (AS2C_TODO): 0
+
+engine functions that are called but not declared in the engine headers: 0
+
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 141
+  A B C D DOWN E F G LEFT RIGHT T UP UTC X Z active addEventListener addline adjust align alpha api_path apply ax ay b cancel centerx centery clear click close color colorTransform colour connect content cx cy delay dir drawframe enterFrame fadeout font g getUsername gravity h hp i id3 indent index init initcol input intersects invis isGuest isosave j jumpframe jumping keyDown l leading length line m mouseDown mouseMove mouseUp newgameplusmode newgameplusunlocked newxp newyp numlines object oldxp oldyp ondeath onscan onwall onxwall onywall open orientation pixel play r rect rectset remove removefast render resize rule saveexists saveprogression script scriptflag scroll services shader showname size soundTransform speaker split state statedelay stats submit target tbcursor tbline terminal text textboxdelay textboxstate textdelay tile timer tl toLowerCase toUpperCase trigger type unload update vx vy w width wp x xp y yp z
