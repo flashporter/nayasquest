@@ -33,7 +33,7 @@ void Date_ctor(Date *self, Any yearOrTimevalue, Number month, Number date, Numbe
 	Number _t1;
 	Number _t2;
 	/* (by isNaN(month): reading arguments.length here exposed an as3_argc */
-	/* quirk in a compound expression - see audit/reports/DATE_AUDIT_2026-12-08.md) */
+	/* quirk in a compound expression) */
 	if (any_is_null(yearOrTimevalue) && isnan((Number)month)) {
 		self->_t = NativeClock_now();
 	} else if (isnan((Number)month)) {

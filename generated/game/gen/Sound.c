@@ -168,8 +168,9 @@ SoundChannel *Sound_play(Sound *self, Number startTime, int32_t loops, SoundTran
 		return (_t1 = SoundBackend_fromBytes(self->_pcm, 0, AS3_NN(As3Bytes *, self->_pcm)->length, 16, self->_pcmChannels, self->_pcmRate), Sound_begin(_t1, startTime, loops, sndTransform));
 	}
 	if (self->_id < 0) {
-		return NULL;
+		return SoundChannel_new();
 	}
+	/* ADAPTATION: silent, not null when its file did not load */
 	return Sound_begin(self->_id, startTime, loops, sndTransform);
 	return NULL;
 }
@@ -206,15 +207,18 @@ SoundChannel *Sound_begin(int32_t id, Number startTime, int32_t loops, SoundTran
 {
 	SoundTransform *t = NULL;
 	int32_t voice = 0;
+	/* ADAPTATION: Flash returns null when there is no sound or the sound card has no free channel. A 3DS */
+	/* sound that failed to load or play (missing file, no free channel) still gives a silent channel, so */
+	/* a program that attaches its listener to what play() returns (Naya's Quest's music class: the */
+	/* console's black screen, TypeError #1009 at its first play, 2026-12-19) goes on without sound. */
 	if (id < 0) {
-		return NULL;
+		return SoundChannel_new();
 	}
 	t = ((sndTransform != NULL) ? sndTransform : SoundTransform_new(1, 0));
 	voice = SoundBackend_play(id, startTime, loops, (AS3_NN(SoundTransform *, t)->volume * AS3_NN(SoundTransform *, ((SoundMixer_inited ? (void)0 : SoundMixer_static_init()), SoundMixer_get_soundTransform()))->volume), AS3_NN(SoundTransform *, t)->pan);
 	if (voice < 0) {
-		return NULL;
+		return SoundChannel_new();
 	}
-	/* Flash: null when the sound card has no free channel */
 	return ((SoundChannel_inited ? (void)0 : SoundChannel_static_init()), SoundChannel_start(voice, t));
 	return NULL;
 }
