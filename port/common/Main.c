@@ -20,7 +20,7 @@ static int view_of_room(const graphicsclass *gfx, const mapclass *map, const gam
 	return game->scantype != 1 && !map->movingplatforms && map->hexmode ? NAYA_HEX : NAYA_ROOM;
 }
 
-/* as2c-base: 8806528b650d */
+/* as2c-base: 7e65f246c39f */
 void Main_gamerender(Main *self, KeyPoll *param1, graphicsclass *param2, mapclass *param3, gameclass *param4, entityclass *param5)
 {
 	Naya_now = (NayaParts){param2, param3, param4};

@@ -20,7 +20,7 @@ void graphicsclass_drawsprite(graphicsclass *self, int32_t param1, int32_t param
 {
 	bool deep = Depth_on();
 	if (deep) {
-		Depth_sprite(self->i, self->j, param3);
+		Depth_sprite(self->i, self->j, param2, param3);
 	}
 	graphicsclass_drawsprite__base(self, param1, param2, param3);
 	if (deep) {
