@@ -5,6 +5,7 @@ static const GameVT terminal_mp3$3ced2004cf8f3fe358f19cc1bb83a7e71554194472_gvt 
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,

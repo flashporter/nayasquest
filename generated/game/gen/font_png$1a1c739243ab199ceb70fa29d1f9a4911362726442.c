@@ -4,12 +4,16 @@
 static const GameVT font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442_gvt = {
 	.DisplayObject_contentRect = (void *)Bitmap_contentRect,
 	.DisplayObject_contentBox = (void *)Bitmap_contentBox,
+	.DisplayObject_solidRect = (void *)Bitmap_solidRect,
 	.DisplayObject_renderContent = (void *)Bitmap_renderContent,
-	.DisplayObject_sigOf = (void *)DisplayObject_sigOf,
+	.DisplayObject_sigOf = (void *)Bitmap_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObject_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_addBounds = (void *)DisplayObject_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObject_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
@@ -17,11 +21,18 @@ static const GameVT font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442_gvt = {
 	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObject_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)DisplayObject_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)DisplayObject_contentPolygons,
 	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObject_filterReach,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -38,23 +49,27 @@ static const As3GcRef font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442_gcRefs
 	{(uint16_t)offsetof(font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442, _parent), 0},
 	{(uint16_t)offsetof(font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442, loadedBy), 0},
 	{(uint16_t)offsetof(font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442, blendMode), 0},
-	{(uint16_t)offsetof(font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442, filters), 0},
+	{(uint16_t)offsetof(font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442, ownFilters), 0},
 	{(uint16_t)offsetof(font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442, scrollRect), 0},
 	{(uint16_t)offsetof(font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442, opaqueBackground), 1},
 	{(uint16_t)offsetof(font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442, accessibilityProperties), 1},
 	{(uint16_t)offsetof(font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442, scale9Grid), 0},
 	{(uint16_t)offsetof(font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442, _clipBd), 0},
 	{(uint16_t)offsetof(font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442, _filterBd), 0},
+	{(uint16_t)offsetof(font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442, _filterSrcBd), 0},
+	{(uint16_t)offsetof(font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442, _filterLocBd), 0},
 	{(uint16_t)offsetof(font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442, _cacheBd), 0},
 	{(uint16_t)offsetof(font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442, _ct), 0},
-	{(uint16_t)offsetof(font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442, bitmapData), 0},
+	{(uint16_t)offsetof(font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442, _hitBox), 0},
+	{(uint16_t)offsetof(font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442, holder), 0},
+	{(uint16_t)offsetof(font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442, _bitmapData), 0},
 	{(uint16_t)offsetof(font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442, pixelSnapping), 0},
 };
 const As3Class font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442_class = {
 	"font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442", &Bitmap_class, (void *(*)(void))font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442_new,
 	.gvt = &font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442_gvt,
 	.gcRefs = font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442_gcRefs,
-	.gcRefCount = 19,
+	.gcRefCount = 23,
 };
 
 font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442 *font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442_new(void)
@@ -73,7 +88,7 @@ font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442 *font_png$1a1c739243ab199ceb
 void font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442_ctor(font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442 *self)
 {
 	SUPER(Bitmap_ctor((Bitmap *)self, NULL, "auto", false));
-	((Bitmap *)self)->bitmapData = Embed_bitmapData("_assets/1_font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442.png");
+	Bitmap_set_bitmapData((Bitmap *)self, Embed_bitmapData("_assets/1_font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442.png"));
 }
 
 bool font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442_inited;

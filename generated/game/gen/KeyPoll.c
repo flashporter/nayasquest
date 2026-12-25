@@ -9,6 +9,7 @@ const As3Class KeyPoll_class = {
 	"KeyPoll", NULL, NULL,
 	.gcRefs = KeyPoll_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "bigroom.input::KeyPoll",
 };
 
 KeyPoll *KeyPoll_new(DisplayObject *param1)

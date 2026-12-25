@@ -1,41 +1,60 @@
 as2c report
-classes written: 177
+classes written: 242
 parse errors: 0
 
-classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 183
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 259
   Accessibility
   AccessibilityProperties
+  ActivityEvent
   AntiAliasType
-  ApplicationDomain
   AsyncErrorEvent
   AudioPlaybackMode
-  BevelFilter
+  Avm1Flash
   BitmapDataChannel
   BitmapFilterQuality
   BitmapFilterType
   BlendMode
-  BlurFilter
+  BreakOpportunity
+  CFFHinting
+  CSMSettings
+  Camera
   Capabilities
   CapsStyle
-  ColorMatrixFilter
-  Context3DCompareMode
-  Context3DTextureFormat
+  Clipboard
+  ClipboardFormats
+  Collator
+  CollatorMode
+  ContentElement
+  Context3DBufferUsage
+  Context3DClearMask
+  Context3DFillMode
+  Context3DRenderMode
   ContextMenuEvent
-  ConvolutionFilter
+  CurrencyFormatter
+  CurrencyParseResult
+  DataEvent
   DatagramSocket
+  DateTimeFormatter
+  DateTimeNameContext
+  DateTimeNameStyle
+  DateTimeStyle
   DebugPathDisplay
   DefinitionError
+  DeleteObjectSample
+  DigitCase
+  DigitWidth
   DisplacementMapFilter
-  DropShadowFilter
+  EastAsianJustifier
   ElementFormat
-  Endian
   EvalError
   ExtensionContext
   ExternalInterface
   File
   FileFilter
+  FileListEvent
   FileMode
   FileReference
+  FileReferenceList
   FileStream
   FlxAnim
   FlxBasic
@@ -67,60 +86,84 @@ classes not linked (nothing the document classes reach names them; the Flash com
   FlxTimer
   FlxU
   FlxWindow
-  FocusEvent
   FontDescription
   FontLookup
+  FontMetrics
   FontPosture
   FontStyle
   FontType
   FontWeight
   FrameRecord
+  FullScreenEvent
   GameInput
-  GlowFilter
-  GradientBevelFilter
-  GradientGlowFilter
-  GradientType
+  GraphicElement
   GridFitType
-  IllegalOperationError
+  GroupElement
+  IME
+  IMEConversionMode
+  ISearchableText
+  ISimpleTextSelection
   Input
-  InterpolationMethod
   InvalidSWFError
+  JPEGLoaderContext
   JSON
   JSONParser
   JointStyle
+  JustificationStyle
+  Kerning
   Keyboard
+  KeyboardType
+  LastOperationStatus
+  LigatureLevel
+  LineJustification
   LineScaleMode
-  LoaderContext
   LocalConnection
+  LocaleData
+  LocaleID
   Log
   MemoryError
-  MorphShape
+  Microphone
+  MicrophoneEnhancedMode
   Mouse
   MouseCursor
   MouseCursorData
   MouseRecord
   Multitouch
   MultitouchInputMode
+  NationalDigitsType
   NativeApplication
   NativeProcess
   NativeProcessExitEvent
   NativeProcessStartupInfo
+  NetConnection
   NetStatusEvent
+  NetStream
+  NewObjectSample
+  NumberFormatter
+  NumberParseResult
   ObjectEncoding
-  Orientation3D
   Perf
   PixelSnapping
+  PrintJob
+  PrintJobOptions
+  PrintJobOrientation
   Proxy
   QName
+  RenderingMode
+  Responder
+  Sample
   ScriptTimeoutError
-  SecurityDomain
+  SecureSocket
   SecurityError
   SecurityErrorEvent
-  ShaderInput
+  SecurityPanel
   ShaderJob
-  ShaderParameter
-  SimpleButton
-  SpreadMethod
+  ShaderPrecision
+  Socket
+  SoundAsset
+  SoundCodec
+  SpaceJustifier
+  StackFrame
   StackOverflowError
   StageAlign
   StageDisplayState
@@ -128,67 +171,102 @@ classes not linked (nothing the document classes reach names them; the Flash com
   StageOrientationEvent
   StageQuality
   StageScaleMode
-  StaticText
+  StageVideoEvent
   StatusEvent
-  SwfCharacter
-  SwfChunk
-  SwfClip
-  SwfLive
-  SwfPlace
-  SwfShape
-  SwfTimeline
+  StringTools
+  SyncEvent
   SyntaxError
   System
   SystemIdleMode
+  TabAlignment
+  TabStop
+  TextBaseline
   TextBlock
+  TextColorType
+  TextDisplayMode
   TextElement
   TextFieldAutoSize
   TextFormatAlign
+  TextJustifier
   TextLine
+  TextLineCreationResult
+  TextLineLetters
+  TextLineMirrorRegion
+  TextLineValidity
+  TextRenderer
+  TextRotation
   TimerManager
   TouchEvent
   TransformGestureEvent
   TriangleCulling
+  TypographicCase
   URLRequestHeader
   URLRequestMethod
   URLStream
   Utils3D
   VCR
   VerifyError
-  Video
+  VideoEvent
+  VideoStatus
   Vis
   Watch
   WatchEntry
+  XMLDocument
   XMLNode
+  XMLNodeType
+  XMLSocket
   flash_ui_Keyboard
   flash_ui_Mouse
   pkgfn_casi32
   pkgfn_clearInterval
+  pkgfn_clearSamples
   pkgfn_clearTimeout
-  pkgfn_domain
+  pkgfn_enterDebugger
+  pkgfn_fscommand
+  pkgfn_getClassByAlias
+  pkgfn_getGetterInvocationCount
+  pkgfn_getInvocationCount
+  pkgfn_getLexicalScopes
+  pkgfn_getMasterString
+  pkgfn_getMemberNames
+  pkgfn_getSampleCount
+  pkgfn_getSamples
+  pkgfn_getSavedThis
+  pkgfn_getSetterInvocationCount
+  pkgfn_getSize
+  pkgfn_isGetterSetter
   pkgfn_lf32
   pkgfn_lf64
   pkgfn_li16
   pkgfn_li32
   pkgfn_li8
   pkgfn_mfence
+  pkgfn_nameAt
+  pkgfn_nextIndex
+  pkgfn_pauseSampling
   pkgfn_registerClassAlias
-  pkgfn_scratch
+  pkgfn_sampleInternalAllocs
   pkgfn_sendToURL
   pkgfn_setInterval
+  pkgfn_setSamplerCallback
   pkgfn_setTimeout
   pkgfn_sf32
   pkgfn_sf64
   pkgfn_si16
   pkgfn_si32
   pkgfn_si8
+  pkgfn_startSampling
+  pkgfn_stopSampling
   pkgfn_sxi1
   pkgfn_sxi16
   pkgfn_sxi8
-  pkgvar__scratch
+  pkgfn_valueAt
+  pkgvar__lists
 
-class lookups by a name made at run time (a class only such a name reaches is not linked above, as the Flash compiler does; one the original SWF had: port.json "translated": {"keep": [names]}): 1
-  Loader.as:130: return getDefinitionByName(name) as Class;
+class lookups by a name made at run time (a class only such a name reaches is not linked above, as the Flash compiler does; one the original SWF had: port.json "translated": {"keep": [names]}): 3
+  Loader.as:145: return getDefinitionByName(name) as Class;
+  ApplicationDomain.as:26: return getDefinitionByName(name);
+  ApplicationDomain.as:32: return getDefinitionByName(name) != null;
 
 classes that crashed the tool: 0
 
@@ -201,5 +279,26 @@ texts by id (port/lang): 217 of 217 named ids are in the code
 
 engine functions that are called but not declared in the engine headers: 0
 
-member names used on untyped values (dyn_get/dyn_set/dyn_call): 141
-  A B C D DOWN E F G LEFT RIGHT T UP UTC X Z active addEventListener addline adjust align alpha api_path apply ax ay b cancel centerx centery clear click close color colorTransform colour connect content cx cy delay dir drawframe enterFrame fadeout font g getUsername gravity h hp i id3 indent index init initcol input intersects invis isGuest isosave j jumpframe jumping keyDown l leading length line m mouseDown mouseMove mouseUp newgameplusmode newgameplusunlocked newxp newyp numlines object oldxp oldyp ondeath onscan onwall onxwall onywall open orientation pixel play r rect rectset remove removefast render resize rule saveexists saveprogression script scriptflag scroll services shader showname size soundTransform speaker split state statedelay stats submit target tbcursor tbline terminal text textboxdelay textboxstate textdelay tile timer tl toLowerCase toUpperCase trigger type unload update vx vy w width wp x xp y yp z
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 191
+  A B C D DOWN E F G LEFT RIGHT T UP UTC X Z a activate active add addEventListener addline adjust align alpha api_path apply ax ay b bold bubbles c cancel cancelable centerx centery clamp clear click close color colorTransform colour connect constructor content copy cut cx cy d delay dir display drawframe end enterFrame error eventPhase face fadeout font fontFamily fontSize fontStyle fontWeight g getUsername gravity h height hp i id3 indent index init initcol inner input interpolationMethod intersects invert invis isGuest isosave italic j jumpframe jumping keep kerning keyDown l leading left length letterSpacing line link m marginLeft marginRight mouseDown mouseMove mouseUp nearest newgameplusmode newgameplusunlocked newxp newyp numlines object oldxp oldyp ondeath one onscan onwall onxwall onywall open orientation paste picture pixel play print push r rect rectset remove removed removefast render repeat resize right rule saveexists saveprogression screen script scriptflag selectAll services shader showname size sound soundTransform speaker split spreadMethod state statedelay stats submit subtract target tbcursor tbline terminal text textAlign textDecoration textIndent textboxdelay textboxstate textdelay tile timer tl toLowerCase toUpperCase trigger type underline unload update vx vy w width wp x xp y yp z
+
+faults on the 3DS (faults.py): 1 will be wrong or slow, 10 to look at
+  SPEED
+     * script: about 86 thousand steps of the game's own code a frame
+     * drawn again: graphicsclass.as:1324  draw, loops 1, ifs 3: an object with all its children drawn into a picture (Shape)
+          timer > Main.render > Main.titlerender > graphicsclass.drawbackground_menu > graphicsclass.drawline
+     * CPU picture: graphicsclass.as:324  scroll, loops 1, ifs 5: drawn by the CPU
+          timer > Main.mainloop > Main.render > Main.gamerender > graphicsclass.distort
+     * CPU picture: graphicsclass.as:1472  merge, loops 0, ifs 4: drawn by the CPU
+          timer > Main.mainloop > Main.render > Main.titlerender > graphicsclass.drawfade
+     * CPU picture: graphicsclass.as:1480  merge, loops 0, ifs 5: drawn by the CPU
+          timer > Main.mainloop > Main.render > Main.gamerender > graphicsclass.drawlightfade
+     * new picture: graphicsclass.as:318  BitmapData, loops 0, ifs 5: a new picture of 320x5 each time: memory, an upload
+          timer > Main.mainloop > Main.render > Main.gamerender > graphicsclass.distort
+  LONG FRAMES
+    !! made at once: Main.as:3446  addedToStage can make hundreds of MB of pictures in one frame
+  WAITING
+     * load without a way out: kongapi.as:41  Loader.load: listens to its end, not to its failure
+     * looks at its own address: Main.as:3668  url: a site lock? port.json "url" is NOT set (and 1 more there)
+  NOT LIKE FLASH
+     * translation: Main.as:208 nobody defines init: an error when reached

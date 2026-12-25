@@ -2,8 +2,16 @@
 #include "../game.h"
 
 static const GameVT ShaderFilter_gvt = {
+	.BitmapFilter_shadowAlone = (void *)BitmapFilter_shadowAlone,
+	.BitmapFilter_aloneAt = (void *)BitmapFilter_aloneAt,
 	.BitmapFilter_clone = (void *)ShaderFilter_clone,
+	.BitmapFilter_isNoOp = (void *)BitmapFilter_isNoOp,
 	.BitmapFilter_applyTo = (void *)ShaderFilter_applyTo,
+	.BitmapFilter_padX = (void *)BitmapFilter_padX,
+	.BitmapFilter_padY = (void *)BitmapFilter_padY,
+	.BitmapFilter_filterKey = (void *)BitmapFilter_filterKey,
+	.BitmapFilter_sigKey = (void *)BitmapFilter_sigKey,
+	.BitmapFilter_gpuScratch = (void *)BitmapFilter_gpuScratch,
 };
 static const As3GcRef ShaderFilter_gcRefs[] = {
 	{(uint16_t)offsetof(ShaderFilter, shader), 0},
@@ -13,6 +21,7 @@ const As3Class ShaderFilter_class = {
 	.gvt = &ShaderFilter_gvt,
 	.gcRefs = ShaderFilter_gcRefs,
 	.gcRefCount = 1,
+	.qualified = "flash.filters::ShaderFilter",
 };
 
 ShaderFilter *ShaderFilter_new(Shader *shader)

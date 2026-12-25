@@ -4,12 +4,16 @@
 static const GameVT sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569_gvt = {
 	.DisplayObject_contentRect = (void *)Bitmap_contentRect,
 	.DisplayObject_contentBox = (void *)Bitmap_contentBox,
+	.DisplayObject_solidRect = (void *)Bitmap_solidRect,
 	.DisplayObject_renderContent = (void *)Bitmap_renderContent,
-	.DisplayObject_sigOf = (void *)DisplayObject_sigOf,
+	.DisplayObject_sigOf = (void *)Bitmap_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObject_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_addBounds = (void *)DisplayObject_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObject_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
@@ -17,11 +21,18 @@ static const GameVT sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569_gvt = 
 	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObject_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)DisplayObject_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)DisplayObject_contentPolygons,
 	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObject_filterReach,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -38,23 +49,27 @@ static const As3GcRef sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569_gcRe
 	{(uint16_t)offsetof(sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569, _parent), 0},
 	{(uint16_t)offsetof(sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569, loadedBy), 0},
 	{(uint16_t)offsetof(sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569, blendMode), 0},
-	{(uint16_t)offsetof(sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569, filters), 0},
+	{(uint16_t)offsetof(sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569, ownFilters), 0},
 	{(uint16_t)offsetof(sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569, scrollRect), 0},
 	{(uint16_t)offsetof(sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569, opaqueBackground), 1},
 	{(uint16_t)offsetof(sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569, accessibilityProperties), 1},
 	{(uint16_t)offsetof(sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569, scale9Grid), 0},
 	{(uint16_t)offsetof(sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569, _clipBd), 0},
 	{(uint16_t)offsetof(sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569, _filterBd), 0},
+	{(uint16_t)offsetof(sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569, _filterSrcBd), 0},
+	{(uint16_t)offsetof(sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569, _filterLocBd), 0},
 	{(uint16_t)offsetof(sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569, _cacheBd), 0},
 	{(uint16_t)offsetof(sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569, _ct), 0},
-	{(uint16_t)offsetof(sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569, bitmapData), 0},
+	{(uint16_t)offsetof(sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569, _hitBox), 0},
+	{(uint16_t)offsetof(sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569, holder), 0},
+	{(uint16_t)offsetof(sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569, _bitmapData), 0},
 	{(uint16_t)offsetof(sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569, pixelSnapping), 0},
 };
 const As3Class sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569_class = {
 	"sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569", &Bitmap_class, (void *(*)(void))sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569_new,
 	.gvt = &sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569_gvt,
 	.gcRefs = sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569_gcRefs,
-	.gcRefCount = 19,
+	.gcRefCount = 23,
 };
 
 sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569 *sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569_new(void)
@@ -73,7 +88,7 @@ sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569 *sprites_png$7e7f53ed9ef3a
 void sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569_ctor(sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569 *self)
 {
 	SUPER(Bitmap_ctor((Bitmap *)self, NULL, "auto", false));
-	((Bitmap *)self)->bitmapData = Embed_bitmapData("_assets/4_sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569.png");
+	Bitmap_set_bitmapData((Bitmap *)self, Embed_bitmapData("_assets/4_sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569.png"));
 }
 
 bool sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569_inited;

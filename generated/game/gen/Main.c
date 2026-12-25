@@ -25,25 +25,37 @@ Number Main_TARGET_FPS = 60;
 
 static const GameVT Main_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
 	.DisplayObject_sigOf = (void *)Sprite_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -60,21 +72,29 @@ static const As3GcRef Main_gcRefs[] = {
 	{(uint16_t)offsetof(Main, _parent), 0},
 	{(uint16_t)offsetof(Main, loadedBy), 0},
 	{(uint16_t)offsetof(Main, blendMode), 0},
-	{(uint16_t)offsetof(Main, filters), 0},
+	{(uint16_t)offsetof(Main, ownFilters), 0},
 	{(uint16_t)offsetof(Main, scrollRect), 0},
 	{(uint16_t)offsetof(Main, opaqueBackground), 1},
 	{(uint16_t)offsetof(Main, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Main, scale9Grid), 0},
 	{(uint16_t)offsetof(Main, _clipBd), 0},
 	{(uint16_t)offsetof(Main, _filterBd), 0},
+	{(uint16_t)offsetof(Main, _filterSrcBd), 0},
+	{(uint16_t)offsetof(Main, _filterLocBd), 0},
 	{(uint16_t)offsetof(Main, _cacheBd), 0},
 	{(uint16_t)offsetof(Main, _ct), 0},
+	{(uint16_t)offsetof(Main, _hitBox), 0},
+	{(uint16_t)offsetof(Main, holder), 0},
 	{(uint16_t)offsetof(Main, focusRect), 1},
 	{(uint16_t)offsetof(Main, contextMenu), 1},
+	{(uint16_t)offsetof(Main, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(Main, _children), 0},
+	{(uint16_t)offsetof(Main, _outline), 0},
+	{(uint16_t)offsetof(Main, _still), 0},
 	{(uint16_t)offsetof(Main, hitArea), 0},
-	{(uint16_t)offsetof(Main, soundTransform), 1},
+	{(uint16_t)offsetof(Main, _soundTransform), 0},
 	{(uint16_t)offsetof(Main, _graphics), 0},
+	{(uint16_t)offsetof(Main, _dropTarget), 0},
 	{(uint16_t)offsetof(Main, gfx), 0},
 	{(uint16_t)offsetof(Main, music), 0},
 	{(uint16_t)offsetof(Main, map), 0},
@@ -151,7 +171,7 @@ const As3Class Main_class = {
 	"Main", &Sprite_class, (void *(*)(void))Main_new,
 	.gvt = &Main_gvt,
 	.gcRefs = Main_gcRefs,
-	.gcRefCount = 94,
+	.gcRefCount = 102,
 };
 
 Main *Main_new(void)
@@ -2476,18 +2496,22 @@ void Main_titlerender(Main *self, KeyPoll *param1, graphicsclass *param2, mapcla
 
 void Main_gamerender(Main *self, KeyPoll *param1, graphicsclass *param2, mapclass *param3, gameclass *param4, entityclass *param5)
 {
-	int32_t _t1;
-	Number _t2;
-	int32_t _t3;
-	const char *_t4;
+	BitmapData *_t1;
+	Any _t2;
+	Matrix *_t3;
+	ColorTransform *_t4;
 	int32_t _t5;
-	const char *_t6;
+	Number _t6;
 	int32_t _t7;
 	const char *_t8;
 	int32_t _t9;
 	const char *_t10;
 	int32_t _t11;
 	const char *_t12;
+	int32_t _t13;
+	const char *_t14;
+	int32_t _t15;
+	const char *_t16;
 	AS3_SELF(self);
 	if (AS3_NN(graphicsclass *, param2)->background == 3) {
 		graphicsclass_fillrect((graphicsclass *)param2, 0, 0, 320, 240, 0, 0, 0);
@@ -2568,7 +2592,7 @@ void Main_gamerender(Main *self, KeyPoll *param1, graphicsclass *param2, mapclas
 		graphicsclass_drawmap_top((graphicsclass *)param2, param4, param3);
 		graphicsclass_drawontextbuffer((graphicsclass *)param2, 3);
 		Matrix_scale((Matrix *)(AS3_NN(graphicsclass *, param2)->scaleMatrix), 2, 2);
-		BitmapData_draw((BitmapData *)(AS3_NN(graphicsclass *, param2)->textbuffer), ((const BitmapData *)List_getObj(AS3_NN(graphicsclass *, param2)->images, 2)), (const Matrix *)AS3_NN(graphicsclass *, param2)->scaleMatrix, NULL, "multiply", NULL, false);
+		_t1 = AS3_NN(graphicsclass *, param2)->textbuffer, _t2 = List_get(AS3_NN(graphicsclass *, param2)->images, 2), _t3 = AS3_NN(graphicsclass *, param2)->scaleMatrix, _t4 = as3_copy((ColorTransform[]){{1, 1, 1, 1, 0, 0, 0, 0}}, sizeof(ColorTransform)), ((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), DisplayObject_drawSource(_t1, _t2, true, _t3, false, _t4, "multiply", NULL, false));
 		Matrix_identity((Matrix *)(AS3_NN(graphicsclass *, param2)->scaleMatrix));
 		graphicsclass_drawgui((graphicsclass *)param2);
 		graphicsclass_render((graphicsclass *)param2, param4);
@@ -2601,7 +2625,7 @@ void Main_gamerender(Main *self, KeyPoll *param1, graphicsclass *param2, mapclas
 				self->j = 0;
 			}
 			if (self->j == 0) {
-				_t1 = AS3_INT((((((((Number)(AS3_NN(mapclass *, param3)->savex) * 16) - ((Number)(AS3_NN(mapclass *, param3)->savey) * 16)) + 160) - 32) + AS3_NN(mapclass *, param3)->xoffset) - 4)), _t3 = AS3_INT(((((((((_t2 = (((Number)(AS3_NN(mapclass *, param3)->savex) * 8) + ((Number)(AS3_NN(mapclass *, param3)->savey) * 8)), (_t2 - ((Number)(mapclass_height((mapclass *)param3, AS3_NN(mapclass *, param3)->savex, AS3_NN(mapclass *, param3)->savey)) * 8))) + 72) - 32) - 4) - 8) + AS3_NN(mapclass *, param3)->yoffset) - self->i) + 2)), _t4 = NativeText_lang("Main.gamerender#2", "GAME SAVED"), graphicsclass_print((graphicsclass *)param2, _t1, _t3, _t4, 255, 255, 255, false);
+				_t5 = AS3_INT((((((((Number)(AS3_NN(mapclass *, param3)->savex) * 16) - ((Number)(AS3_NN(mapclass *, param3)->savey) * 16)) + 160) - 32) + AS3_NN(mapclass *, param3)->xoffset) - 4)), _t7 = AS3_INT(((((((((_t6 = (((Number)(AS3_NN(mapclass *, param3)->savex) * 8) + ((Number)(AS3_NN(mapclass *, param3)->savey) * 8)), (_t6 - ((Number)(mapclass_height((mapclass *)param3, AS3_NN(mapclass *, param3)->savex, AS3_NN(mapclass *, param3)->savey)) * 8))) + 72) - 32) - 4) - 8) + AS3_NN(mapclass *, param3)->yoffset) - self->i) + 2)), _t8 = NativeText_lang("Main.gamerender#2", "GAME SAVED"), graphicsclass_print((graphicsclass *)param2, _t5, _t7, _t8, 255, 255, 255, false);
 			}
 		}
 		if (AS3_NN(gameclass *, param4)->interferemessage > 0) {
@@ -2614,11 +2638,11 @@ void Main_gamerender(Main *self, KeyPoll *param1, graphicsclass *param2, mapclas
 				self->j = 0;
 			}
 			if (self->j == 0) {
-				_t5 = AS3_INT((170 + ((Number)help_glow / 16))), _t6 = NativeText_lang("Main.gamerender#3", "ERROR: TOO MUCH"), graphicsclass_print2((graphicsclass *)param2, 5, _t5, _t6, 128, 128, 128, false);
-				_t7 = AS3_INT((180 + ((Number)help_glow / 16))), _t8 = NativeText_lang("Main.gamerender#4", "INTERFERENCE"), graphicsclass_print2((graphicsclass *)param2, 5, _t7, _t8, 128, 128, 128, false);
+				_t9 = AS3_INT((170 + ((Number)help_glow / 16))), _t10 = NativeText_lang("Main.gamerender#3", "ERROR: TOO MUCH"), graphicsclass_print2((graphicsclass *)param2, 5, _t9, _t10, 128, 128, 128, false);
+				_t11 = AS3_INT((180 + ((Number)help_glow / 16))), _t12 = NativeText_lang("Main.gamerender#4", "INTERFERENCE"), graphicsclass_print2((graphicsclass *)param2, 5, _t11, _t12, 128, 128, 128, false);
 			} else {
-				_t9 = AS3_INT((170 + ((Number)help_glow / 16))), _t10 = NativeText_lang("Main.gamerender#5", "ERROR: TOO MUCH"), graphicsclass_print2((graphicsclass *)param2, 5, _t9, _t10, 200, 200, 200, false);
-				_t11 = AS3_INT((180 + ((Number)help_glow / 16))), _t12 = NativeText_lang("Main.gamerender#6", "INTERFERENCE"), graphicsclass_print2((graphicsclass *)param2, 5, _t11, _t12, 200, 200, 200, false);
+				_t13 = AS3_INT((170 + ((Number)help_glow / 16))), _t14 = NativeText_lang("Main.gamerender#5", "ERROR: TOO MUCH"), graphicsclass_print2((graphicsclass *)param2, 5, _t13, _t14, 200, 200, 200, false);
+				_t15 = AS3_INT((180 + ((Number)help_glow / 16))), _t16 = NativeText_lang("Main.gamerender#6", "INTERFERENCE"), graphicsclass_print2((graphicsclass *)param2, 5, _t15, _t16, 200, 200, 200, false);
 			}
 		}
 		graphicsclass_drawgui((graphicsclass *)param2);
@@ -2700,115 +2724,115 @@ void Main_gameinit(Main *self, Event *param1)
 		AS3_NN(mapclass *, self->map)->oldschooldoors = false;
 		graphicsclass_init((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_tiles, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_maketilearray((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_sprites, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_makespritearray((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_bfont, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_makebfont((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_bfont, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_makebfont2((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_bfont2, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_makebfont3((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_bfont2, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_makebfont4((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_bfont3, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_makebfont5((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_bfont3, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_makebfont6((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image0, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image1, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image2, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image3, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image4, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image5, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image6, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image7, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image8, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image9, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image10, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image11, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image12, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image13, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image14, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image15, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image16, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image17, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image18, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image19, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image20, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image21, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image22, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image23, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image24, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image25, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image26, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image27, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image28, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
 		_t3 = self->gfx, AS3_STORE_FIELD(BitmapData *, AS3_NN(graphicsclass *, _t3), AS3_NN(graphicsclass *, _t3)->buffer, BitmapData_new(320, 240, false, 0));
 		DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->gfx);
@@ -2818,7 +2842,7 @@ void Main_gameinit(Main *self, Event *param1)
 		graphicsclass_init((graphicsclass *)self->gfx);
 		DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->gfx);
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_bfont, 0, NULL), &Bitmap_class);
-		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_makebfont((graphicsclass *)self->gfx);
 		_t4 = self->gfx, AS3_STORE_FIELD(BitmapData *, AS3_NN(graphicsclass *, _t4), AS3_NN(graphicsclass *, _t4)->buffer, BitmapData_new(320, 240, false, 0));
 		V_EventDispatcher_addEventListener(self, "enterFrame", any_fn(self, (void *)Main_lockedloop), false, 0, false);

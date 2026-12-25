@@ -18,6 +18,7 @@ static const GameVT Sound_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
@@ -37,6 +38,7 @@ const As3Class Sound_class = {
 	.gvt = &Sound_gvt,
 	.gcRefs = Sound_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "flash.media::Sound",
 };
 
 Sound *Sound_new(URLRequest *stream, SoundLoaderContext *context)
@@ -89,6 +91,23 @@ void Sound_loadPCMFromByteArray(Sound *self, As3Bytes *bytes, uint32_t samples, 
 	self->_pcmRate = AS3_INT(sampleRate);
 	self->_pcmChannels = (stereo ? 2 : 1);
 	Sound_toPcm(bytes, AS3_UINT(((Number)samples * self->_pcmChannels)), as3_streq(format, "short"), self->_pcm);
+}
+
+/* ADAPTATION: an MP3 in memory is not decoded here (the 3DS has no time for it). The sound of these bytes that */
+/* port.py made ready is played (SoundBackend.prepared: a game's port/files/_made/sounds/<their CRC-32>.mp3); */
+/* without one the sound is silent. */
+void Sound_loadCompressedDataFromByteArray(Sound *self, As3Bytes *bytes, uint32_t bytesLength)
+{
+	As3Bytes *data = NULL;
+	AS3_SELF(self);
+	if (bytes == NULL) {
+		as3_throw(any_obj(TypeError_new("Error #2007: Parameter bytes must be non-null.", 2007)));
+	}
+	data = As3Bytes_new();
+	if ((int64_t)bytesLength > (int64_t)0) {
+		As3Bytes_readBytes(bytes, data, 0, bytesLength);
+	}
+	self->_id = SoundBackend_prepared(data);
 }
 
 void Sound_toPcm(As3Bytes *from, uint32_t values, bool short16, As3Bytes *to)
@@ -145,7 +164,7 @@ SoundChannel *Sound_play(Sound *self, Number startTime, int32_t loops, SoundTran
 	if ((self->_id < 0) && EventDispatcher_hasEventListener((EventDispatcher *)self, SampleDataEvent_SAMPLE_DATA)) {
 		Sound_extracted = NULL;
 		data = As3Bytes_new();
-		EventDispatcher_dispatchEvent((EventDispatcher *)self, (Event *)SampleDataEvent_new(SampleDataEvent_SAMPLE_DATA, false, false, 0, data));
+		V_EventDispatcher_dispatchEvent(self, (Event *)SampleDataEvent_new(SampleDataEvent_SAMPLE_DATA, false, false, 0, data));
 		source = Sound_extracted;
 		Sound_extracted = NULL;
 		/* ADAPTATION: extract() gives no samples here, so a listener that reads them (Big Pixel Racing's */
@@ -197,7 +216,7 @@ SoundChannel *Sound_playSampled(Sound *self, As3Bytes *data, SoundTransform *snd
 			return NULL;
 		}
 		data = As3Bytes_new();
-		EventDispatcher_dispatchEvent((EventDispatcher *)self, (Event *)SampleDataEvent_new(SampleDataEvent_SAMPLE_DATA, false, false, (Number)(at), data));
+		V_EventDispatcher_dispatchEvent(self, (Event *)SampleDataEvent_new(SampleDataEvent_SAMPLE_DATA, false, false, (Number)(at), data));
 	}
 	return (_t1 = SoundBackend_fromBytes(all, 0, AS3_NN(As3Bytes *, all)->length, 16, 2, 44100), Sound_begin(_t1, 0, 0, sndTransform));
 	return NULL;
@@ -262,9 +281,9 @@ static void Sound_fn1(Sound_load_env *_penv)
 	Sound *self = _penv->self;
 	(void)self;
 	if (AS3_NN(Sound *, _penv->self_)->_id >= 0) {
-		EventDispatcher_dispatchEvent((EventDispatcher *)_penv->self_, Event_new(Event_COMPLETE, false, false));
+		V_EventDispatcher_dispatchEvent(_penv->self_, Event_new(Event_COMPLETE, false, false));
 	} else {
-		EventDispatcher_dispatchEvent((EventDispatcher *)_penv->self_, (Event *)IOErrorEvent_new(IOErrorEvent_IO_ERROR, false, false, AS3_CAT("Error #2032: Stream Error. URL: ", AS3_NN(Sound *, _penv->self_)->url), 2032));
+		V_EventDispatcher_dispatchEvent(_penv->self_, (Event *)IOErrorEvent_new(IOErrorEvent_IO_ERROR, false, false, AS3_CAT("Error #2032: Stream Error. URL: ", AS3_NN(Sound *, _penv->self_)->url), 2032));
 	}
 }
 

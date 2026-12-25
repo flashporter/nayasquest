@@ -17,25 +17,37 @@ static As3DynSite _dx13; /* a dynamic access's site */
 
 static const GameVT scriptclass_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
 	.DisplayObject_sigOf = (void *)Sprite_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -52,21 +64,29 @@ static const As3GcRef scriptclass_gcRefs[] = {
 	{(uint16_t)offsetof(scriptclass, _parent), 0},
 	{(uint16_t)offsetof(scriptclass, loadedBy), 0},
 	{(uint16_t)offsetof(scriptclass, blendMode), 0},
-	{(uint16_t)offsetof(scriptclass, filters), 0},
+	{(uint16_t)offsetof(scriptclass, ownFilters), 0},
 	{(uint16_t)offsetof(scriptclass, scrollRect), 0},
 	{(uint16_t)offsetof(scriptclass, opaqueBackground), 1},
 	{(uint16_t)offsetof(scriptclass, accessibilityProperties), 1},
 	{(uint16_t)offsetof(scriptclass, scale9Grid), 0},
 	{(uint16_t)offsetof(scriptclass, _clipBd), 0},
 	{(uint16_t)offsetof(scriptclass, _filterBd), 0},
+	{(uint16_t)offsetof(scriptclass, _filterSrcBd), 0},
+	{(uint16_t)offsetof(scriptclass, _filterLocBd), 0},
 	{(uint16_t)offsetof(scriptclass, _cacheBd), 0},
 	{(uint16_t)offsetof(scriptclass, _ct), 0},
+	{(uint16_t)offsetof(scriptclass, _hitBox), 0},
+	{(uint16_t)offsetof(scriptclass, holder), 0},
 	{(uint16_t)offsetof(scriptclass, focusRect), 1},
 	{(uint16_t)offsetof(scriptclass, contextMenu), 1},
+	{(uint16_t)offsetof(scriptclass, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(scriptclass, _children), 0},
+	{(uint16_t)offsetof(scriptclass, _outline), 0},
+	{(uint16_t)offsetof(scriptclass, _still), 0},
 	{(uint16_t)offsetof(scriptclass, hitArea), 0},
-	{(uint16_t)offsetof(scriptclass, soundTransform), 1},
+	{(uint16_t)offsetof(scriptclass, _soundTransform), 0},
 	{(uint16_t)offsetof(scriptclass, _graphics), 0},
+	{(uint16_t)offsetof(scriptclass, _dropTarget), 0},
 	{(uint16_t)offsetof(scriptclass, commands), 0},
 	{(uint16_t)offsetof(scriptclass, words), 0},
 	{(uint16_t)offsetof(scriptclass, txt), 0},
@@ -78,7 +98,7 @@ const As3Class scriptclass_class = {
 	"scriptclass", &Sprite_class, (void *(*)(void))scriptclass_new,
 	.gvt = &scriptclass_gvt,
 	.gcRefs = scriptclass_gcRefs,
-	.gcRefCount = 29,
+	.gcRefCount = 37,
 };
 
 scriptclass *scriptclass_new(void)
@@ -602,47 +622,47 @@ void scriptclass_run(scriptclass *self, KeyPoll *param1, graphicsclass *param2, 
 			AS3_NN(gameclass *, param3)->press_map = false;
 			if (as3_streq(any_to_str(List_get(self->words, 0)), "adjustplayer")) {
 				self->i = entityclass_getplayer((entityclass *)param5);
-				_t1 = List_get(AS3_NN(entityclass *, param5)->entities, self->i), dyn_set_site(&_dx3, NULL, _t1, "xp", any_add(dyn_get_site(&_dx2, NULL, List_get(AS3_NN(entityclass *, param5)->entities, self->i), "xp"), any_num(AS3_INT(any_to_num(List_get(self->words, 1))))));
-				_t2 = List_get(AS3_NN(entityclass *, param5)->entities, self->i), dyn_set_site(&_dx5, NULL, _t2, "yp", any_add(dyn_get_site(&_dx4, NULL, List_get(AS3_NN(entityclass *, param5)->entities, self->i), "yp"), any_num(AS3_INT(any_to_num(List_get(self->words, 2))))));
+				_t1 = List_get(AS3_NN(entityclass *, param5)->entities, self->i), dyn_set_site(&_dx3, NULL, _t1, "xp", any_add(dyn_get_site(&_dx2, NULL, List_get(AS3_NN(entityclass *, param5)->entities, self->i), "xp"), any_num(AS3_INT(List_getNum(self->words, 1)))));
+				_t2 = List_get(AS3_NN(entityclass *, param5)->entities, self->i), dyn_set_site(&_dx5, NULL, _t2, "yp", any_add(dyn_get_site(&_dx4, NULL, List_get(AS3_NN(entityclass *, param5)->entities, self->i), "yp"), any_num(AS3_INT(List_getNum(self->words, 2)))));
 				self->scriptdelay = 1;
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "ifflag")) {
-				if (any_eq((_t3 = AS3_NN(entityclass *, param5)->flags, _t4 = AS3_INT(any_to_num(List_get(self->words, 1))), List_get(_t3, _t4)), any_num(1))) {
+				if (any_eq((_t3 = AS3_NN(entityclass *, param5)->flags, _t4 = AS3_INT(List_getNum(self->words, 1)), List_get(_t3, _t4)), any_num(1))) {
 					scriptclass_load((scriptclass *)self, param4, param3, any_coerce_str(List_get(self->words, 2)));
 					self->position = (int32_t)(uint32_t)(((int64_t)self->position - 1));
 				}
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "ifclear")) {
-				if ((AS3_INT(any_to_num(List_get(self->words, 1))) == 5) && AS3_NN(mapclass *, param4)->clear5) {
+				if ((AS3_INT(List_getNum(self->words, 1)) == 5) && AS3_NN(mapclass *, param4)->clear5) {
 					scriptclass_load((scriptclass *)self, param4, param3, any_coerce_str(List_get(self->words, 2)));
 					self->position = (int32_t)(uint32_t)(((int64_t)self->position - 1));
-				} else if ((AS3_INT(any_to_num(List_get(self->words, 1))) == 6) && AS3_NN(mapclass *, param4)->clear6) {
+				} else if ((AS3_INT(List_getNum(self->words, 1)) == 6) && AS3_NN(mapclass *, param4)->clear6) {
 					scriptclass_load((scriptclass *)self, param4, param3, any_coerce_str(List_get(self->words, 2)));
 					self->position = (int32_t)(uint32_t)(((int64_t)self->position - 1));
-				} else if ((AS3_INT(any_to_num(List_get(self->words, 1))) == 7) && AS3_NN(mapclass *, param4)->clear7) {
+				} else if ((AS3_INT(List_getNum(self->words, 1)) == 7) && AS3_NN(mapclass *, param4)->clear7) {
 					scriptclass_load((scriptclass *)self, param4, param3, any_coerce_str(List_get(self->words, 2)));
 					self->position = (int32_t)(uint32_t)(((int64_t)self->position - 1));
 				}
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "clear")) {
-				if (AS3_INT(any_to_num(List_get(self->words, 1))) == 5) {
+				if (AS3_INT(List_getNum(self->words, 1)) == 5) {
 					mapclass_clearscript((mapclass *)param4, 5);
 				}
-				if (AS3_INT(any_to_num(List_get(self->words, 1))) == 6) {
+				if (AS3_INT(List_getNum(self->words, 1)) == 6) {
 					mapclass_clearscript((mapclass *)param4, 6);
 				}
-				if (AS3_INT(any_to_num(List_get(self->words, 1))) == 7) {
+				if (AS3_INT(List_getNum(self->words, 1)) == 7) {
 					mapclass_clearscript((mapclass *)param4, 7);
 				}
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "gotscanner")) {
 				AS3_NN(gameclass *, param3)->scantype = 0;
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "ifflagstop")) {
-				if (any_eq((_t5 = AS3_NN(entityclass *, param5)->flags, _t6 = AS3_INT(any_to_num(List_get(self->words, 1))), List_get(_t5, _t6)), any_num(1))) {
+				if (any_eq((_t5 = AS3_NN(entityclass *, param5)->flags, _t6 = AS3_INT(List_getNum(self->words, 1)), List_get(_t5, _t6)), any_num(1))) {
 					self->position = self->scriptlength;
 				}
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "delay")) {
-				self->scriptdelay = AS3_INT(any_to_num(List_get(self->words, 1)));
+				self->scriptdelay = AS3_INT(List_getNum(self->words, 1));
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "textdelay")) {
-				self->textdelay = AS3_INT(any_to_num(List_get(self->words, 1)));
+				self->textdelay = AS3_INT(List_getNum(self->words, 1));
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "flash")) {
-				_t7 = param3, AS3_NN(gameclass *, _t7)->flashlight = AS3_INT(any_to_num(List_get(self->words, 1)));
+				_t7 = param3, AS3_NN(gameclass *, _t7)->flashlight = AS3_INT(List_getNum(self->words, 1));
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "saveflash")) {
 				AS3_NN(gameclass *, param3)->flashlight = 25;
 				musicclass_playef((musicclass *)param6, 9, 0, 1);
@@ -650,12 +670,12 @@ void scriptclass_run(scriptclass *self, KeyPoll *param1, graphicsclass *param2, 
 				AS3_NN(gameclass *, param3)->savemessage = 120;
 				gameclass_savegame((gameclass *)param3);
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "saveprogression")) {
-				if (AS3_INT(any_to_num(List_get(self->words, 1))) > AS3_NN(gameclass *, param3)->saveprogression) {
-					_t8 = param3, AS3_NN(gameclass *, _t8)->saveprogression = AS3_INT(any_to_num(List_get(self->words, 1)));
+				if (AS3_INT(List_getNum(self->words, 1)) > AS3_NN(gameclass *, param3)->saveprogression) {
+					_t8 = param3, AS3_NN(gameclass *, _t8)->saveprogression = AS3_INT(List_getNum(self->words, 1));
 				}
 				gameclass_savegame((gameclass *)param3);
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "shake")) {
-				_t9 = param3, AS3_NN(gameclass *, _t9)->screenshake = AS3_INT(any_to_num(List_get(self->words, 1)));
+				_t9 = param3, AS3_NN(gameclass *, _t9)->screenshake = AS3_INT(List_getNum(self->words, 1));
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "runending")) {
 				AS3_NN(gameclass *, param3)->endingstate = 1;
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "walk")) {
@@ -668,14 +688,14 @@ void scriptclass_run(scriptclass *self, KeyPoll *param1, graphicsclass *param2, 
 				} else if (as3_streq(any_to_str(List_get(self->words, 1)), "down")) {
 					AS3_NN(gameclass *, param3)->press_down = true;
 				}
-				self->scriptdelay = AS3_INT(any_to_num(List_get(self->words, 2)));
+				self->scriptdelay = AS3_INT(List_getNum(self->words, 2));
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "pos")) {
-				_t10 = param2, AS3_NN(graphicsclass *, _t10)->reddotx = AS3_INT(any_to_num(List_get(self->words, 1)));
-				_t11 = param2, AS3_NN(graphicsclass *, _t11)->reddoty = AS3_INT(any_to_num(List_get(self->words, 2)));
+				_t10 = param2, AS3_NN(graphicsclass *, _t10)->reddotx = AS3_INT(List_getNum(self->words, 1));
+				_t11 = param2, AS3_NN(graphicsclass *, _t11)->reddoty = AS3_INT(List_getNum(self->words, 2));
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "colour")) {
-				_t12 = param2, AS3_NN(graphicsclass *, _t12)->boxcol = AS3_INT(any_to_num(List_get(self->words, 1)));
+				_t12 = param2, AS3_NN(graphicsclass *, _t12)->boxcol = AS3_INT(List_getNum(self->words, 1));
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "width")) {
-				_t13 = param2, AS3_NN(graphicsclass *, _t13)->linewidth = AS3_INT(any_to_num(List_get(self->words, 1)));
+				_t13 = param2, AS3_NN(graphicsclass *, _t13)->linewidth = AS3_INT(List_getNum(self->words, 1));
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "cleartext")) {
 				if (AS3_NN(graphicsclass *, param2)->activetb > (-1)) {
 					dyn_set_site(&_dx6, NULL, List_get(AS3_NN(graphicsclass *, param2)->textbox, AS3_NN(graphicsclass *, param2)->activetb), "textboxstate", any_num(4));
@@ -720,7 +740,7 @@ void scriptclass_run(scriptclass *self, KeyPoll *param1, graphicsclass *param2, 
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "releaseplayer")) {
 				AS3_NN(gameclass *, param3)->scriptmovecheck = true;
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "scriptflag")) {
-				_t17 = param4, AS3_NN(mapclass *, _t17)->scriptflag = AS3_INT(any_to_num(List_get(self->words, 1)));
+				_t17 = param4, AS3_NN(mapclass *, _t17)->scriptflag = AS3_INT(List_getNum(self->words, 1));
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "fadeout")) {
 				AS3_NN(graphicsclass *, param2)->fademode = 1;
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "fadein")) {
@@ -730,13 +750,13 @@ void scriptclass_run(scriptclass *self, KeyPoll *param1, graphicsclass *param2, 
 					dyn_set_site(&_dx10, NULL, List_get(AS3_NN(graphicsclass *, param2)->textbox, AS3_NN(graphicsclass *, param2)->activetb), "textboxstate", any_num(4));
 				}
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "setflag")) {
-				_t18 = AS3_NN(entityclass *, param5)->flags, _t19 = AS3_INT(any_to_num(List_get(self->words, 1))), List_set(_t18, _t19, any_num(1));
+				_t18 = AS3_NN(entityclass *, param5)->flags, _t19 = AS3_INT(List_getNum(self->words, 1)), List_set(_t18, _t19, any_num(1));
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "ondeath")) {
 				AS3_NN(gameclass *, param3)->ondeath = true;
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "onscan")) {
 				AS3_NN(gameclass *, param3)->onscan = true;
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "clearflag")) {
-				_t20 = AS3_NN(entityclass *, param5)->flags, _t21 = AS3_INT(any_to_num(List_get(self->words, 1))), List_set(_t20, _t21, any_num(0));
+				_t20 = AS3_NN(entityclass *, param5)->flags, _t21 = AS3_INT(List_getNum(self->words, 1)), List_set(_t20, _t21, any_num(0));
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "removenpc")) {
 				self->i = 0;
 				while (self->i < AS3_NN(entityclass *, param5)->nentity) {

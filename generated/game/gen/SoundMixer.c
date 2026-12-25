@@ -10,6 +10,7 @@ const As3Class SoundMixer_class = {
 	"SoundMixer", NULL, (void *(*)(void))SoundMixer_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.media::SoundMixer",
 };
 
 SoundMixer *SoundMixer_new(void)

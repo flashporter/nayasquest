@@ -6,25 +6,37 @@ static As3DynSite _dx2; /* a dynamic access's site */
 
 static const GameVT Preloader_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
 	.DisplayObject_sigOf = (void *)MovieClip_sigOf,
+	.DisplayObject_dropPictures = (void *)MovieClip_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)MovieClip_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -42,28 +54,40 @@ static const As3GcRef Preloader_gcRefs[] = {
 	{(uint16_t)offsetof(Preloader, _parent), 0},
 	{(uint16_t)offsetof(Preloader, loadedBy), 0},
 	{(uint16_t)offsetof(Preloader, blendMode), 0},
-	{(uint16_t)offsetof(Preloader, filters), 0},
+	{(uint16_t)offsetof(Preloader, ownFilters), 0},
 	{(uint16_t)offsetof(Preloader, scrollRect), 0},
 	{(uint16_t)offsetof(Preloader, opaqueBackground), 1},
 	{(uint16_t)offsetof(Preloader, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Preloader, scale9Grid), 0},
 	{(uint16_t)offsetof(Preloader, _clipBd), 0},
 	{(uint16_t)offsetof(Preloader, _filterBd), 0},
+	{(uint16_t)offsetof(Preloader, _filterSrcBd), 0},
+	{(uint16_t)offsetof(Preloader, _filterLocBd), 0},
 	{(uint16_t)offsetof(Preloader, _cacheBd), 0},
 	{(uint16_t)offsetof(Preloader, _ct), 0},
+	{(uint16_t)offsetof(Preloader, _hitBox), 0},
+	{(uint16_t)offsetof(Preloader, holder), 0},
 	{(uint16_t)offsetof(Preloader, focusRect), 1},
 	{(uint16_t)offsetof(Preloader, contextMenu), 1},
+	{(uint16_t)offsetof(Preloader, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(Preloader, _children), 0},
+	{(uint16_t)offsetof(Preloader, _outline), 0},
+	{(uint16_t)offsetof(Preloader, _still), 0},
 	{(uint16_t)offsetof(Preloader, hitArea), 0},
-	{(uint16_t)offsetof(Preloader, soundTransform), 1},
+	{(uint16_t)offsetof(Preloader, _soundTransform), 0},
 	{(uint16_t)offsetof(Preloader, _graphics), 0},
+	{(uint16_t)offsetof(Preloader, _dropTarget), 0},
 	{(uint16_t)offsetof(Preloader, _swfShow), 1},
 	{(uint16_t)offsetof(Preloader, _swfDraw), 1},
 	{(uint16_t)offsetof(Preloader, _labelNames), 0},
 	{(uint16_t)offsetof(Preloader, _labelFrames), 0},
+	{(uint16_t)offsetof(Preloader, _labelNow), 0},
 	{(uint16_t)offsetof(Preloader, _scripts), 1},
-	{(uint16_t)offsetof(Preloader, currentScene), 1},
-	{(uint16_t)offsetof(Preloader, scenes), 0},
+	{(uint16_t)offsetof(Preloader, _sceneNames), 0},
+	{(uint16_t)offsetof(Preloader, _swfDrop), 1},
+	{(uint16_t)offsetof(Preloader, _swfStream), 0},
+	{(uint16_t)offsetof(Preloader, _scenes), 0},
+	{(uint16_t)offsetof(Preloader, _sceneFrom), 0},
 	{(uint16_t)offsetof(Preloader, buffer), 0},
 	{(uint16_t)offsetof(Preloader, backbuffer), 0},
 	{(uint16_t)offsetof(Preloader, screenbuffer), 0},
@@ -82,7 +106,7 @@ const As3Class Preloader_class = {
 	"Preloader", &MovieClip_class, (void *(*)(void))Preloader_new,
 	.gvt = &Preloader_gvt,
 	.gcRefs = Preloader_gcRefs,
-	.gcRefCount = 44,
+	.gcRefCount = 56,
 };
 
 Preloader *Preloader_new(void)
@@ -141,7 +165,7 @@ void Preloader_ctor(Preloader *self)
 	AS3_STORE_FIELD(Point *, self, self->tpoint, Point_alloc(0, 0));
 	AS3_STORE_FIELD(Rectangle *, self, self->bfont_rect, Rectangle_alloc(0, 0, 8, 8));
 	_loc1_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_bfont, 0, NULL), &Bitmap_class);
-	AS3_STORE_FIELD(BitmapData *, self, self->buffer, AS3_NN(Bitmap *, _loc1_)->bitmapData);
+	AS3_STORE_FIELD(BitmapData *, self, self->buffer, Bitmap_get_bitmapData(_loc1_));
 	Preloader_makebfont((Preloader *)self);
 	AS3_STORE_FIELD(BitmapData *, self, self->backbuffer, BitmapData_new(self->screenwidth, self->screenheight, false, 0));
 	AS3_STORE_FIELD(BitmapData *, self, self->screenbuffer, BitmapData_new(self->screenwidth, self->screenheight, false, 0));
@@ -201,7 +225,7 @@ void Preloader_printcol(Preloader *self, int32_t param1, int32_t param2, const c
 		self->cur = AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param3), _loc6_));
 		self->tpoint->x = (Number)(((int64_t)param1 + self->bfontpos));
 		self->tpoint->y = param2;
-		dyn_callv_site(&_dx1, &Preloader_class, List_get(self->bfont, self->cur), "colorTransform", 2, (Any[]){any_rect(self->bfont_rect), any_raw(self->ct)});
+		dyn_callv_site(&_dx1, &Preloader_class, List_get(self->bfont, self->cur), "colorTransform", 2, (Any[]){any_rect(self->bfont_rect), any_colorTransform(self->ct)});
 		BitmapData_copyPixels((BitmapData *)self->backbuffer, ((const BitmapData *)List_getObj(self->bfont, self->cur)), (*self->bfont_rect), (*self->tpoint), false);
 		self->bfontpos = AS3_INT(any_to_num(any_add(any_num(self->bfontpos), List_get(self->bfontlen, self->cur))));
 		_loc6_++;
@@ -243,7 +267,7 @@ void Preloader_print(Preloader *self, int32_t param1, int32_t param2, const char
 		self->cur = AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param3), _loc8_));
 		self->tpoint->x = (Number)(((int64_t)param1 + self->bfontpos));
 		self->tpoint->y = param2;
-		dyn_callv_site(&_dx2, &Preloader_class, List_get(self->bfont, self->cur), "colorTransform", 2, (Any[]){any_rect(self->bfont_rect), any_raw(self->ct)});
+		dyn_callv_site(&_dx2, &Preloader_class, List_get(self->bfont, self->cur), "colorTransform", 2, (Any[]){any_rect(self->bfont_rect), any_colorTransform(self->ct)});
 		BitmapData_copyPixels((BitmapData *)self->backbuffer, ((const BitmapData *)List_getObj(self->bfont, self->cur)), (*self->bfont_rect), (*self->tpoint), false);
 		self->bfontpos = AS3_INT(any_to_num(any_add(any_num(self->bfontpos), List_get(self->bfontlen, self->cur))));
 		_loc8_++;

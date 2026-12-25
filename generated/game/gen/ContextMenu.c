@@ -5,6 +5,7 @@ static const GameVT ContextMenu_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
@@ -18,12 +19,15 @@ static const As3GcRef ContextMenu_gcRefs[] = {
 	{(uint16_t)offsetof(ContextMenu, customItems), 0},
 	{(uint16_t)offsetof(ContextMenu, builtInItems), 0},
 	{(uint16_t)offsetof(ContextMenu, items), 0},
+	{(uint16_t)offsetof(ContextMenu, clipboardItems), 0},
+	{(uint16_t)offsetof(ContextMenu, link), 0},
 };
 const As3Class ContextMenu_class = {
 	"ContextMenu", &EventDispatcher_class, (void *(*)(void))ContextMenu_new,
 	.gvt = &ContextMenu_gvt,
 	.gcRefs = ContextMenu_gcRefs,
-	.gcRefCount = 5,
+	.gcRefCount = 7,
+	.qualified = "flash.ui::ContextMenu",
 };
 
 ContextMenu *ContextMenu_new(void)
@@ -65,10 +69,24 @@ void ContextMenu_hideBuiltInItems(ContextMenu *self)
 ContextMenu *ContextMenu_clone(ContextMenu *self)
 {
 	ContextMenu *c = NULL;
-	ContextMenu *_t1;
+	ContextMenuItem *item = NULL;
+	uint32_t _i1;
+	As3List *_l1;
+	ContextMenu *_t2;
+	ContextMenu *_t3;
 	AS3_SELF(self);
 	c = ContextMenu_new();
-	_t1 = c, AS3_STORE_FIELD(As3List *, AS3_NN(ContextMenu *, _t1), AS3_NN(ContextMenu *, _t1)->customItems, List_slice(AS3_NN(As3List *, self->customItems), 0, 16777215));
+	/* its own entries, so a change to the copy does not reach this menu */
+	for (_l1 = list_values(self->customItems), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (!list_has_item(_l1, _i1))
+			continue;
+		item = AS3_ITEM_TO(ContextMenuItem *, List_get(_l1, _i1), List_getObj(_l1, _i1), &ContextMenuItem_class);
+		List_push(AS3_NN(As3List *, AS3_NN(ContextMenu *, c)->customItems), any_obj(ContextMenuItem_clone((ContextMenuItem *)item)));
+	}
+	_t2 = c, AS3_STORE_FIELD(ContextMenuBuiltInItems *, AS3_NN(ContextMenu *, _t2), AS3_NN(ContextMenu *, _t2)->builtInItems, ContextMenuBuiltInItems_clone((ContextMenuBuiltInItems *)self->builtInItems));
+	_t3 = c, AS3_STORE_FIELD(ContextMenuClipboardItems *, AS3_NN(ContextMenu *, _t3), AS3_NN(ContextMenu *, _t3)->clipboardItems, ContextMenuClipboardItems_clone((ContextMenuClipboardItems *)self->clipboardItems));
+	AS3_NN(ContextMenu *, c)->clipboardMenu = self->clipboardMenu;
+	AS3_STORE_FIELD(URLRequest *, AS3_NN(ContextMenu *, c), AS3_NN(ContextMenu *, c)->link, self->link);
 	return c;
 	return NULL;
 }
@@ -79,6 +97,9 @@ void ContextMenu_fields(ContextMenu *self)
 	AS3_STORE_FIELD(As3List *, self, self->customItems, List_new());
 	AS3_STORE_FIELD(ContextMenuBuiltInItems *, self, self->builtInItems, ContextMenuBuiltInItems_new());
 	AS3_STORE_FIELD(As3List *, self, self->items, List_new());
+	AS3_STORE_FIELD(ContextMenuClipboardItems *, self, self->clipboardItems, ContextMenuClipboardItems_new());
+	self->clipboardMenu = false;
+	AS3_STORE_FIELD(URLRequest *, self, self->link, NULL);
 }
 
 bool ContextMenu_inited;

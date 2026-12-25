@@ -145,8 +145,8 @@ void help_init(void)
 	help_cosine = List_new();
 	_loc1_ = 0;
 	while (_loc1_ < 64) {
-		_t1 = help_sine, _t2 = _loc1_, _t3 = sin(((Number)(_loc1_ * 6.283) / 64)), List_set(_t1, _t2, any_num(_t3));
-		_t4 = help_cosine, _t5 = _loc1_, _t6 = cos(((Number)(_loc1_ * 6.283) / 64)), List_set(_t4, _t5, any_num(_t6));
+		_t1 = help_sine, _t2 = _loc1_, _t3 = sin(((Number)(_loc1_ * 6.283) / 64)), List_setNum(_t1, _t2, _t3);
+		_t4 = help_cosine, _t5 = _loc1_, _t6 = cos(((Number)(_loc1_ * 6.283) / 64)), List_setNum(_t4, _t5, _t6);
 		_loc1_++;
 	}
 	help_glow = 0;
@@ -220,8 +220,13 @@ void help_removeObject(Any param1, As3List *param2)
 	const char *_loc3_ = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	_loc3_ = NULL;
-	for (_l1 = any_keys(any_obj(param2)), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = any_obj(param2), _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc3_ = any_coerce_str(List_get(_l1, _i1));
 		if (any_eq(dyn_index_in(NULL, any_obj(param2), any_str(_loc3_)), param1)) {
 			List_spliceDrop(AS3_NN(As3List *, param2), AS3_INT(as3_str_num(_loc3_)), 1, NULL);
@@ -370,7 +375,7 @@ void help_adjustletter(int32_t param1, int32_t param2)
 	Number _loc4_ = NAN;
 	_loc3_ = param1;
 	_loc4_ = any_to_num(any_add(List_get(help_bfontlen, _loc3_), any_num(param2)));
-	List_set(help_bfontlen, _loc3_, any_num(_loc4_));
+	List_setNum(help_bfontlen, _loc3_, _loc4_);
 	List_setN(help_bfontlen, (Number)(((int64_t)param1 + 32)), any_add(List_getN(help_bfontlen, (Number)(((int64_t)param1 + 32))), any_num(param2)));
 }
 
@@ -380,7 +385,7 @@ void help_adjustcharacter(int32_t param1, int32_t param2)
 	Number _loc4_ = NAN;
 	_loc3_ = param1;
 	_loc4_ = any_to_num(any_add(List_get(help_bfontlen, _loc3_), any_num(param2)));
-	List_set(help_bfontlen, _loc3_, any_num(_loc4_));
+	List_setNum(help_bfontlen, _loc3_, _loc4_);
 }
 
 void help_createbfont(void)

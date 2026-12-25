@@ -223,7 +223,7 @@ void mapclass_fillcontentp20(mapclass *self, As3List *param1, int32_t param2, in
 			} else if (any_eq(List_get(_loc4_, self->i), any_num(1))) {
 				dyn_index_set_in(&mapclass_class, any_obj(self->contents), any_add(any_num(((int64_t)self->i + 1)), List_getN(self->vmult, (Number)(((int64_t)self->j + 1)))), any_num(param2));
 			} else {
-				_t1 = self->contents, _t2 = any_add(any_num(((int64_t)self->i + 1)), List_getN(self->vmult, (Number)(((int64_t)self->j + 1)))), _t3 = ((int64_t)((int64_t)(AS3_INT(any_to_num(List_get(_loc4_, self->i)))) + param2) - param3), dyn_index_set_in(&mapclass_class, any_obj(_t1), _t2, any_num(_t3));
+				_t1 = self->contents, _t2 = any_add(any_num(((int64_t)self->i + 1)), List_getN(self->vmult, (Number)(((int64_t)self->j + 1)))), _t3 = ((int64_t)((int64_t)(AS3_INT(List_getNum(_loc4_, self->i))) + param2) - param3), dyn_index_set_in(&mapclass_class, any_obj(_t1), _t2, any_num(_t3));
 			}
 			self->i = (int32_t)(uint32_t)(((int64_t)self->i + 1));
 		}

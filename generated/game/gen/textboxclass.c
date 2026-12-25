@@ -5,25 +5,37 @@ static As3DynSite _dx1; /* a dynamic access's site */
 
 static const GameVT textboxclass_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
 	.DisplayObject_sigOf = (void *)Sprite_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -40,21 +52,29 @@ static const As3GcRef textboxclass_gcRefs[] = {
 	{(uint16_t)offsetof(textboxclass, _parent), 0},
 	{(uint16_t)offsetof(textboxclass, loadedBy), 0},
 	{(uint16_t)offsetof(textboxclass, blendMode), 0},
-	{(uint16_t)offsetof(textboxclass, filters), 0},
+	{(uint16_t)offsetof(textboxclass, ownFilters), 0},
 	{(uint16_t)offsetof(textboxclass, scrollRect), 0},
 	{(uint16_t)offsetof(textboxclass, opaqueBackground), 1},
 	{(uint16_t)offsetof(textboxclass, accessibilityProperties), 1},
 	{(uint16_t)offsetof(textboxclass, scale9Grid), 0},
 	{(uint16_t)offsetof(textboxclass, _clipBd), 0},
 	{(uint16_t)offsetof(textboxclass, _filterBd), 0},
+	{(uint16_t)offsetof(textboxclass, _filterSrcBd), 0},
+	{(uint16_t)offsetof(textboxclass, _filterLocBd), 0},
 	{(uint16_t)offsetof(textboxclass, _cacheBd), 0},
 	{(uint16_t)offsetof(textboxclass, _ct), 0},
+	{(uint16_t)offsetof(textboxclass, _hitBox), 0},
+	{(uint16_t)offsetof(textboxclass, holder), 0},
 	{(uint16_t)offsetof(textboxclass, focusRect), 1},
 	{(uint16_t)offsetof(textboxclass, contextMenu), 1},
+	{(uint16_t)offsetof(textboxclass, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(textboxclass, _children), 0},
+	{(uint16_t)offsetof(textboxclass, _outline), 0},
+	{(uint16_t)offsetof(textboxclass, _still), 0},
 	{(uint16_t)offsetof(textboxclass, hitArea), 0},
-	{(uint16_t)offsetof(textboxclass, soundTransform), 1},
+	{(uint16_t)offsetof(textboxclass, _soundTransform), 0},
 	{(uint16_t)offsetof(textboxclass, _graphics), 0},
+	{(uint16_t)offsetof(textboxclass, _dropTarget), 0},
 	{(uint16_t)offsetof(textboxclass, line), 0},
 	{(uint16_t)offsetof(textboxclass, textrect), 0},
 };
@@ -62,7 +82,7 @@ const As3Class textboxclass_class = {
 	"textboxclass", &Sprite_class, (void *(*)(void))textboxclass_new,
 	.gvt = &textboxclass_gvt,
 	.gcRefs = textboxclass_gcRefs,
-	.gcRefCount = 25,
+	.gcRefCount = 33,
 };
 
 textboxclass *textboxclass_new(void)
@@ -100,8 +120,8 @@ void textboxclass_firstcreate(textboxclass *self)
 		List_push(AS3_NN(As3List *, self->line), any_str(_loc1_));
 		self->iter = (int32_t)(uint32_t)(((int64_t)self->iter + 1));
 	}
-	self->x = 0;
-	self->y = 0;
+	as3_shown_num(&self->x, offsetof(textboxclass, x), 0);
+	as3_shown_num(&self->y, offsetof(textboxclass, y), 0);
 	self->w = 0;
 	self->h = 0;
 	self->numlines = 0;

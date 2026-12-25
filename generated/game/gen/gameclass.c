@@ -28,25 +28,37 @@ static As3DynSite _dx24; /* a dynamic access's site */
 
 static const GameVT gameclass_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
 	.DisplayObject_sigOf = (void *)Sprite_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -63,21 +75,29 @@ static const As3GcRef gameclass_gcRefs[] = {
 	{(uint16_t)offsetof(gameclass, _parent), 0},
 	{(uint16_t)offsetof(gameclass, loadedBy), 0},
 	{(uint16_t)offsetof(gameclass, blendMode), 0},
-	{(uint16_t)offsetof(gameclass, filters), 0},
+	{(uint16_t)offsetof(gameclass, ownFilters), 0},
 	{(uint16_t)offsetof(gameclass, scrollRect), 0},
 	{(uint16_t)offsetof(gameclass, opaqueBackground), 1},
 	{(uint16_t)offsetof(gameclass, accessibilityProperties), 1},
 	{(uint16_t)offsetof(gameclass, scale9Grid), 0},
 	{(uint16_t)offsetof(gameclass, _clipBd), 0},
 	{(uint16_t)offsetof(gameclass, _filterBd), 0},
+	{(uint16_t)offsetof(gameclass, _filterSrcBd), 0},
+	{(uint16_t)offsetof(gameclass, _filterLocBd), 0},
 	{(uint16_t)offsetof(gameclass, _cacheBd), 0},
 	{(uint16_t)offsetof(gameclass, _ct), 0},
+	{(uint16_t)offsetof(gameclass, _hitBox), 0},
+	{(uint16_t)offsetof(gameclass, holder), 0},
 	{(uint16_t)offsetof(gameclass, focusRect), 1},
 	{(uint16_t)offsetof(gameclass, contextMenu), 1},
+	{(uint16_t)offsetof(gameclass, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(gameclass, _children), 0},
+	{(uint16_t)offsetof(gameclass, _outline), 0},
+	{(uint16_t)offsetof(gameclass, _still), 0},
 	{(uint16_t)offsetof(gameclass, hitArea), 0},
-	{(uint16_t)offsetof(gameclass, soundTransform), 1},
+	{(uint16_t)offsetof(gameclass, _soundTransform), 0},
 	{(uint16_t)offsetof(gameclass, _graphics), 0},
+	{(uint16_t)offsetof(gameclass, _dropTarget), 0},
 	{(uint16_t)offsetof(gameclass, loadscript), 0},
 	{(uint16_t)offsetof(gameclass, teststring), 0},
 	{(uint16_t)offsetof(gameclass, tempstring), 0},
@@ -92,7 +112,7 @@ const As3Class gameclass_class = {
 	"gameclass", &Sprite_class, NULL,
 	.gvt = &gameclass_gvt,
 	.gcRefs = gameclass_gcRefs,
-	.gcRefCount = 32,
+	.gcRefCount = 40,
 };
 
 gameclass *gameclass_new(entityclass *param1, musicclass *param2)
@@ -1260,13 +1280,13 @@ void gameclass_updatebackground(gameclass *self, graphicsclass *param1)
 		self->i = 0;
 		while (self->i < 80) {
 			_loc2_ = self->i;
-			_loc3_ = any_to_num(any_add(List_get(self->stary, _loc2_), any_num(((Number)(any_to_num(List_get(self->starspeed, self->i))) / 2))));
-			List_set(self->stary, _loc2_, any_num(_loc3_));
-			if (any_to_num(List_get(self->stary, self->i)) > 240) {
-				_t1 = self->starx, _t2 = self->i, _t3 = ((Number)(AS3_INT((Math_random() * 80))) * 4), List_set(_t1, _t2, any_num(_t3));
-				_t4 = self->stary, _t5 = self->i, _t7 = (_t6 = (-10), ((int64_t)_t6 - (AS3_INT((Math_random() * 50))))), List_set(_t4, _t5, any_num(_t7));
-				_t8 = self->starspeed, _t9 = self->i, _t10 = ((int64_t)(AS3_INT((Math_random() * 4))) + 1), List_set(_t8, _t9, any_num(_t10));
-				_t11 = self->startype, _t12 = self->i, _t13 = AS3_INT((Math_random() * 2)), List_set(_t11, _t12, any_num(_t13));
+			_loc3_ = any_to_num(any_add(List_get(self->stary, _loc2_), any_num(((Number)(List_getNum(self->starspeed, self->i)) / 2))));
+			List_setNum(self->stary, _loc2_, _loc3_);
+			if (List_getNum(self->stary, self->i) > 240) {
+				_t1 = self->starx, _t2 = self->i, _t3 = ((Number)(AS3_INT((Math_random() * 80))) * 4), List_setNum(_t1, _t2, _t3);
+				_t4 = self->stary, _t5 = self->i, _t7 = (_t6 = (-10), ((int64_t)_t6 - (AS3_INT((Math_random() * 50))))), List_setNum(_t4, _t5, (Number)(_t7));
+				_t8 = self->starspeed, _t9 = self->i, _t10 = ((int64_t)(AS3_INT((Math_random() * 4))) + 1), List_setNum(_t8, _t9, (Number)(_t10));
+				_t11 = self->startype, _t12 = self->i, _t13 = AS3_INT((Math_random() * 2)), List_setNum(_t11, _t12, _t13);
 			}
 			self->i = (int32_t)(uint32_t)(((int64_t)self->i + 1));
 		}
