@@ -32,6 +32,7 @@ static const GameVT c_sw_png$f37d889d940e7138c3748142820e8330734040043_gvt = {
 	.DisplayObject_contentPolygons = (void *)DisplayObject_contentPolygons,
 	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.DisplayObject_filterReach = (void *)DisplayObject_filterReach,
+	.EventDispatcher_nativeHears = (void *)EventDispatcher_nativeHears,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,

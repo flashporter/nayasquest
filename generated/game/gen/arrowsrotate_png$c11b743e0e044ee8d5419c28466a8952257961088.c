@@ -32,6 +32,7 @@ static const GameVT arrowsrotate_png$c11b743e0e044ee8d5419c28466a8952257961088_g
 	.DisplayObject_contentPolygons = (void *)DisplayObject_contentPolygons,
 	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.DisplayObject_filterReach = (void *)DisplayObject_filterReach,
+	.EventDispatcher_nativeHears = (void *)EventDispatcher_nativeHears,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
