@@ -7,8 +7,8 @@ static const GameVT ShaderFilter_gvt = {
 	.BitmapFilter_clone = (void *)ShaderFilter_clone,
 	.BitmapFilter_isNoOp = (void *)BitmapFilter_isNoOp,
 	.BitmapFilter_applyTo = (void *)ShaderFilter_applyTo,
-	.BitmapFilter_padX = (void *)BitmapFilter_padX,
-	.BitmapFilter_padY = (void *)BitmapFilter_padY,
+	.BitmapFilter_padX = (void *)ShaderFilter_padX,
+	.BitmapFilter_padY = (void *)ShaderFilter_padY,
 	.BitmapFilter_filterKey = (void *)BitmapFilter_filterKey,
 	.BitmapFilter_sigKey = (void *)BitmapFilter_sigKey,
 	.BitmapFilter_gpuScratch = (void *)BitmapFilter_gpuScratch,
@@ -42,15 +42,55 @@ void ShaderFilter_ctor(ShaderFilter *self, Shader *shader)
 
 BitmapFilter *ShaderFilter_clone(ShaderFilter *self)
 {
+	ShaderFilter *f = NULL;
 	AS3_SELF(self);
-	return (BitmapFilter *)ShaderFilter_new(self->shader);
+	f = ShaderFilter_new(self->shader);
+	AS3_NN(ShaderFilter *, f)->leftExtension = self->leftExtension;
+	AS3_NN(ShaderFilter *, f)->topExtension = self->topExtension;
+	AS3_NN(ShaderFilter *, f)->rightExtension = self->rightExtension;
+	AS3_NN(ShaderFilter *, f)->bottomExtension = self->bottomExtension;
+	return (BitmapFilter *)f;
 	return NULL;
+}
+
+int32_t ShaderFilter_padX(ShaderFilter *self)
+{
+	int32_t m = 0;
+	AS3_SELF(self);
+	m = ((self->leftExtension > self->rightExtension) ? self->leftExtension : self->rightExtension);
+	return ((m > 0) ? (((m < BitmapFilter_REACH_MOST) ? m : BitmapFilter_REACH_MOST)) : 0);
+	return 0;
+}
+
+int32_t ShaderFilter_padY(ShaderFilter *self)
+{
+	int32_t m = 0;
+	AS3_SELF(self);
+	m = ((self->topExtension > self->bottomExtension) ? self->topExtension : self->bottomExtension);
+	return ((m > 0) ? (((m < BitmapFilter_REACH_MOST) ? m : BitmapFilter_REACH_MOST)) : 0);
+	return 0;
 }
 
 void ShaderFilter_applyTo(ShaderFilter *self, BitmapData *target, BitmapData *source, Rectangle *sourceRect, Point *destPoint)
 {
+	As3Bytes *_t1;
+	void *_t2;
+	BitmapData *_t3;
+	BitmapData *_t4;
+	int32_t _t5;
+	int32_t _t6;
+	int32_t _t7;
+	int32_t _t8;
+	int32_t _t9;
 	AS3_SELF(self);
-	BitmapData_copyPixels((BitmapData *)target, (const BitmapData *)source, (*sourceRect), (*destPoint), false);
+	if ((((target == NULL) || (source == NULL)) || (sourceRect == NULL)) || (destPoint == NULL)) {
+		return;
+	}
+	if ((self->shader == NULL) || (Shader_get_byteCode(self->shader) == NULL)) {
+		BitmapFilter_copyUnfiltered(target, source, sourceRect, destPoint);
+		return;
+	}
+	_t1 = Shader_get_byteCode(self->shader), _t2 = (void *)AS3_NN(Shader *, self->shader)->data, _t3 = target, _t4 = source, _t5 = AS3_INT(sourceRect->x), _t6 = AS3_INT(sourceRect->y), _t7 = AS3_INT(sourceRect->width), _t8 = AS3_INT(sourceRect->height), _t9 = AS3_INT(destPoint->x), ShaderJobNative_runFilter(_t1, _t2, _t3, _t4, _t5, _t6, _t7, _t8, _t9, AS3_INT(destPoint->y));
 }
 
 /* the field initialisers of a library class: run by every X_new before the constructors */

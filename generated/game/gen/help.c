@@ -144,10 +144,14 @@ void help_init(void)
 	help_sine = List_new();
 	help_cosine = List_new();
 	_loc1_ = 0;
-	while (_loc1_ < 64) {
-		_t1 = help_sine, _t2 = _loc1_, _t3 = sin(((Number)(_loc1_ * 6.283) / 64)), List_setNum(_t1, _t2, _t3);
-		_t4 = help_cosine, _t5 = _loc1_, _t6 = cos(((Number)(_loc1_ * 6.283) / 64)), List_setNum(_t4, _t5, _t6);
-		_loc1_++;
+	{
+		As3NumRw _nw0 = List_numRw(help_sine);
+		As3NumRw _nw1 = (help_cosine != help_sine) ? List_numRw(help_cosine) : List_numRwAliased();
+		while (_loc1_ < 64) {
+			_t1 = help_sine, _t2 = _loc1_, _t3 = sin(((Number)(_loc1_ * 6.283) / 64)), List_rwSet(&_nw0, _t1, _t2, _t3);
+			_t4 = help_cosine, _t5 = _loc1_, _t6 = cos(((Number)(_loc1_ * 6.283) / 64)), List_rwSet(&_nw1, _t4, _t5, _t6);
+			_loc1_++;
+		}
 	}
 	help_glow = 0;
 	help_glowdir = 0;

@@ -46,6 +46,7 @@ static const GameVT scriptclass_gvt = {
 	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
+	.DisplayObjectContainer_mouseArea = (void *)Sprite_mouseArea,
 	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
@@ -750,13 +751,13 @@ void scriptclass_run(scriptclass *self, KeyPoll *param1, graphicsclass *param2, 
 					dyn_set_site(&_dx10, NULL, List_get(AS3_NN(graphicsclass *, param2)->textbox, AS3_NN(graphicsclass *, param2)->activetb), "textboxstate", any_num(4));
 				}
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "setflag")) {
-				_t18 = AS3_NN(entityclass *, param5)->flags, _t19 = AS3_INT(List_getNum(self->words, 1)), List_set(_t18, _t19, any_num(1));
+				_t18 = AS3_NN(entityclass *, param5)->flags, _t19 = AS3_INT(List_getNum(self->words, 1)), List_setNum(_t18, _t19, 1);
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "ondeath")) {
 				AS3_NN(gameclass *, param3)->ondeath = true;
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "onscan")) {
 				AS3_NN(gameclass *, param3)->onscan = true;
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "clearflag")) {
-				_t20 = AS3_NN(entityclass *, param5)->flags, _t21 = AS3_INT(List_getNum(self->words, 1)), List_set(_t20, _t21, any_num(0));
+				_t20 = AS3_NN(entityclass *, param5)->flags, _t21 = AS3_INT(List_getNum(self->words, 1)), List_setNum(_t20, _t21, 0);
 			} else if (as3_streq(any_to_str(List_get(self->words, 0)), "removenpc")) {
 				self->i = 0;
 				while (self->i < AS3_NN(entityclass *, param5)->nentity) {

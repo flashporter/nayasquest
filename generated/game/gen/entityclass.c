@@ -289,7 +289,7 @@ void entityclass_resetflags(entityclass *self)
 	self->i = 0;
 	while (self->i < 300) {
 		if (any_eq(List_get(self->flags, self->i), any_num(2))) {
-			List_set(self->flags, self->i, any_num(0));
+			List_setNum(self->flags, self->i, 0);
 		}
 		self->i = (int32_t)(uint32_t)(((int64_t)self->i + 1));
 	}
@@ -301,7 +301,7 @@ void entityclass_confirmflags(entityclass *self)
 	self->i = 0;
 	while (self->i < 300) {
 		if (any_eq(List_get(self->flags, self->i), any_num(2))) {
-			List_set(self->flags, self->i, any_num(1));
+			List_setNum(self->flags, self->i, 1);
 		}
 		self->i = (int32_t)(uint32_t)(((int64_t)self->i + 1));
 	}
