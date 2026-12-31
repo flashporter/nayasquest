@@ -4,7 +4,9 @@
 
 ## Play
 
-Copy `nayasquest.3dsx` to `SD:/3ds/` and start it from the Homebrew Launcher, or install `nayasquest.cia` with FBI and start it from the HOME menu (the release page has a QR code for FBI's Remote Install). Sound needs `SD:/3ds/dspfirm.cdc` (dumped from your own console). Saves go to `SD:/3ds/nayasquest/`.
+Copy `nayasquest.3dsx` to `SD:/3ds/` and start it from the Homebrew Launcher, or install `nayasquest.cia` with FBI and start it from the HOME menu (the release page has a QR code for FBI's Remote Install). Saves go to `SD:/3ds/nayasquest/`.
+
+On a console without `SD:/3ds/dspfirm.cdc` the sound is played by [OpenDSP](https://github.com/Cellenseres/OpenDSP) (Cellenseres, BSD 2-Clause: `engine/vendor/opendsp/LICENSE`).
 
 START + SELECT leaves the game.
 
