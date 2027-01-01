@@ -456,12 +456,12 @@ void gameclass_loadgame(gameclass *self)
 {
 	AS3_SELF(self);
 	AS3_STORE_FIELD(SharedObject *, self, self->isosave, ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal("isosave", NULL, false)));
-	if (any_to_num(dyn_get_site(&_dx16, NULL, AS3_NN(SharedObject *, self->isosave)->data, "saveprogression")) > self->saveprogression) {
-		self->saveprogression = AS3_INT(any_to_num(dyn_get_site(&_dx17, NULL, AS3_NN(SharedObject *, self->isosave)->data, "saveprogression")));
+	if (dyn_num_site(&_dx16, NULL, AS3_NN(SharedObject *, self->isosave)->data, "saveprogression") > self->saveprogression) {
+		self->saveprogression = AS3_INT(dyn_num_site(&_dx17, NULL, AS3_NN(SharedObject *, self->isosave)->data, "saveprogression"));
 	}
-	self->orientation = AS3_INT(any_to_num(dyn_get_site(&_dx18, NULL, AS3_NN(SharedObject *, self->isosave)->data, "orientation")));
-	self->newgameplusunlocked = AS3_INT(any_to_num(dyn_get_site(&_dx19, NULL, AS3_NN(SharedObject *, self->isosave)->data, "newgameplusunlocked")));
-	self->newgameplusmode = AS3_INT(any_to_num(dyn_get_site(&_dx20, NULL, AS3_NN(SharedObject *, self->isosave)->data, "newgameplusmode")));
+	self->orientation = AS3_INT(dyn_num_site(&_dx18, NULL, AS3_NN(SharedObject *, self->isosave)->data, "orientation"));
+	self->newgameplusunlocked = AS3_INT(dyn_num_site(&_dx19, NULL, AS3_NN(SharedObject *, self->isosave)->data, "newgameplusunlocked"));
+	self->newgameplusmode = AS3_INT(dyn_num_site(&_dx20, NULL, AS3_NN(SharedObject *, self->isosave)->data, "newgameplusmode"));
 	SharedObject_flush((SharedObject *)self->isosave, 0);
 	SharedObject_close((SharedObject *)self->isosave);
 }

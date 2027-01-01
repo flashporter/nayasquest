@@ -905,7 +905,7 @@ void graphicsclass_updatetextbox(graphicsclass *self, gameclass *param1, musiccl
 	while (self->i < self->ntextbox) {
 		dyn_callv_site(&_dx1, NULL, List_get(self->textbox, self->i), "update", 0, NULL);
 		if (any_eq(dyn_get_site(&_dx2, NULL, List_get(self->textbox, self->i), "textboxstate"), any_num(2))) {
-			if (any_to_num(dyn_get_site(&_dx3, NULL, List_get(self->textbox, self->i), "textboxdelay")) <= 0) {
+			if (dyn_num_site(&_dx3, NULL, List_get(self->textbox, self->i), "textboxdelay") <= 0) {
 				AS3_NN(gameclass *, param1)->talktimer--;
 				if (AS3_NN(gameclass *, param1)->talktimer <= 0) {
 					if (self->boxcol == 0) {
@@ -973,7 +973,7 @@ void graphicsclass_textboxcenterx(graphicsclass *self)
 int32_t graphicsclass_textboxwidth(graphicsclass *self)
 {
 	AS3_SELF(self);
-	return AS3_INT(any_to_num(dyn_get_site(&_dx18, NULL, List_get(self->textbox, self->m), "w")));
+	return AS3_INT(dyn_num_site(&_dx18, NULL, List_get(self->textbox, self->m), "w"));
 	return 0;
 }
 
@@ -1166,23 +1166,23 @@ void graphicsclass_drawgui(graphicsclass *self)
 	while (self->i < self->ntextbox) {
 		if (dyn_bool_site(&_dx36, NULL, List_get(self->textbox, self->i), "active")) {
 			if (any_eq(dyn_get_site(&_dx37, NULL, List_get(self->textbox, self->i), "dir"), any_num(0))) {
-				_t1 = AS3_INT(any_to_num(any_add(dyn_get_site(&_dx38, NULL, List_get(self->textbox, self->i), "xp"), any_num((((1 - any_to_num(dyn_get_site(&_dx39, NULL, List_get(self->textbox, self->i), "tl")))) * 50))))), _t2 = AS3_INT(any_to_num(any_add(dyn_get_site(&_dx40, NULL, List_get(self->textbox, self->i), "yp"), any_num((((1 - any_to_num(dyn_get_site(&_dx41, NULL, List_get(self->textbox, self->i), "tl")))) * 12))))), _t3 = AS3_INT(((Number)((any_to_num(dyn_get_site(&_dx42, NULL, List_get(self->textbox, self->i), "w")) - (((1 - any_to_num(dyn_get_site(&_dx43, NULL, List_get(self->textbox, self->i), "tl")))) * 100))) / 5)), _t4 = AS3_INT(((Number)((any_to_num(dyn_get_site(&_dx44, NULL, List_get(self->textbox, self->i), "h")) - (((1 - any_to_num(dyn_get_site(&_dx45, NULL, List_get(self->textbox, self->i), "tl")))) * 24))) / 5)), graphicsclass_drawisobox((graphicsclass *)self, _t1, _t2, _t3, _t4, 0, 0);
-				if (dyn_bool_site(&_dx46, NULL, List_get(self->textbox, self->i), "showname") && (any_to_num(dyn_get_site(&_dx47, NULL, List_get(self->textbox, self->i), "textboxstate")) < 4)) {
+				_t1 = AS3_INT(any_to_num(any_add(dyn_get_site(&_dx38, NULL, List_get(self->textbox, self->i), "xp"), any_num((((1 - dyn_num_site(&_dx39, NULL, List_get(self->textbox, self->i), "tl"))) * 50))))), _t2 = AS3_INT(any_to_num(any_add(dyn_get_site(&_dx40, NULL, List_get(self->textbox, self->i), "yp"), any_num((((1 - dyn_num_site(&_dx41, NULL, List_get(self->textbox, self->i), "tl"))) * 12))))), _t3 = AS3_INT(((Number)((dyn_num_site(&_dx42, NULL, List_get(self->textbox, self->i), "w") - (((1 - dyn_num_site(&_dx43, NULL, List_get(self->textbox, self->i), "tl"))) * 100))) / 5)), _t4 = AS3_INT(((Number)((dyn_num_site(&_dx44, NULL, List_get(self->textbox, self->i), "h") - (((1 - dyn_num_site(&_dx45, NULL, List_get(self->textbox, self->i), "tl"))) * 24))) / 5)), graphicsclass_drawisobox((graphicsclass *)self, _t1, _t2, _t3, _t4, 0, 0);
+				if (dyn_bool_site(&_dx46, NULL, List_get(self->textbox, self->i), "showname") && (dyn_num_site(&_dx47, NULL, List_get(self->textbox, self->i), "textboxstate") < 4)) {
 					self->j = 0;
-					while (self->j < any_to_num(dyn_get_site(&_dx48, NULL, List_get(self->textbox, self->i), "numlines"))) {
+					while (self->j < dyn_num_site(&_dx48, NULL, List_get(self->textbox, self->i), "numlines")) {
 						if (self->j != 0) {
-							graphicsclass_tbprint((graphicsclass *)self, self->j, AS3_INT(any_to_num(dyn_get_site(&_dx49, NULL, List_get(self->textbox, self->i), "tbline"))), AS3_INT(any_to_num(dyn_get_site(&_dx50, NULL, List_get(self->textbox, self->i), "tbcursor"))), AS3_INT(any_to_num(any_add(dyn_get_site(&_dx51, NULL, List_get(self->textbox, self->i), "xp"), any_num(4)))), AS3_INT((any_to_num(dyn_get_site(&_dx52, NULL, List_get(self->textbox, self->i), "yp")) - 8)), any_coerce_str(dyn_index_in(NULL, dyn_get_site(&_dx53, NULL, List_get(self->textbox, self->i), "line"), any_num(self->j))), 255, 255, 255);
+							graphicsclass_tbprint((graphicsclass *)self, self->j, AS3_INT(dyn_num_site(&_dx49, NULL, List_get(self->textbox, self->i), "tbline")), AS3_INT(dyn_num_site(&_dx50, NULL, List_get(self->textbox, self->i), "tbcursor")), AS3_INT(any_to_num(any_add(dyn_get_site(&_dx51, NULL, List_get(self->textbox, self->i), "xp"), any_num(4)))), AS3_INT((dyn_num_site(&_dx52, NULL, List_get(self->textbox, self->i), "yp") - 8)), any_coerce_str(dyn_index_n(NULL, dyn_get_site(&_dx53, NULL, List_get(self->textbox, self->i), "line"), self->j)), 255, 255, 255);
 						}
 						self->j = (int32_t)(uint32_t)(((int64_t)self->j + 1));
 					}
 				}
 			} else {
-				_t5 = AS3_INT(any_to_num(any_add(dyn_get_site(&_dx54, NULL, List_get(self->textbox, self->i), "xp"), any_num((((1 - any_to_num(dyn_get_site(&_dx55, NULL, List_get(self->textbox, self->i), "tl")))) * 50))))), _t6 = AS3_INT(any_to_num(any_add(dyn_get_site(&_dx56, NULL, List_get(self->textbox, self->i), "yp"), any_num((((1 - any_to_num(dyn_get_site(&_dx57, NULL, List_get(self->textbox, self->i), "tl")))) * 12))))), _t7 = AS3_INT(((Number)((any_to_num(dyn_get_site(&_dx58, NULL, List_get(self->textbox, self->i), "w")) - (((1 - any_to_num(dyn_get_site(&_dx59, NULL, List_get(self->textbox, self->i), "tl")))) * 100))) / 5)), _t8 = AS3_INT(((Number)((any_to_num(dyn_get_site(&_dx60, NULL, List_get(self->textbox, self->i), "h")) - (((1 - any_to_num(dyn_get_site(&_dx61, NULL, List_get(self->textbox, self->i), "tl")))) * 24))) / 5)), graphicsclass_drawisobox((graphicsclass *)self, _t5, _t6, _t7, _t8, 1, 0);
-				if (dyn_bool_site(&_dx62, NULL, List_get(self->textbox, self->i), "showname") && (any_to_num(dyn_get_site(&_dx63, NULL, List_get(self->textbox, self->i), "textboxstate")) < 4)) {
+				_t5 = AS3_INT(any_to_num(any_add(dyn_get_site(&_dx54, NULL, List_get(self->textbox, self->i), "xp"), any_num((((1 - dyn_num_site(&_dx55, NULL, List_get(self->textbox, self->i), "tl"))) * 50))))), _t6 = AS3_INT(any_to_num(any_add(dyn_get_site(&_dx56, NULL, List_get(self->textbox, self->i), "yp"), any_num((((1 - dyn_num_site(&_dx57, NULL, List_get(self->textbox, self->i), "tl"))) * 12))))), _t7 = AS3_INT(((Number)((dyn_num_site(&_dx58, NULL, List_get(self->textbox, self->i), "w") - (((1 - dyn_num_site(&_dx59, NULL, List_get(self->textbox, self->i), "tl"))) * 100))) / 5)), _t8 = AS3_INT(((Number)((dyn_num_site(&_dx60, NULL, List_get(self->textbox, self->i), "h") - (((1 - dyn_num_site(&_dx61, NULL, List_get(self->textbox, self->i), "tl"))) * 24))) / 5)), graphicsclass_drawisobox((graphicsclass *)self, _t5, _t6, _t7, _t8, 1, 0);
+				if (dyn_bool_site(&_dx62, NULL, List_get(self->textbox, self->i), "showname") && (dyn_num_site(&_dx63, NULL, List_get(self->textbox, self->i), "textboxstate") < 4)) {
 					self->j = 0;
-					while (self->j < any_to_num(dyn_get_site(&_dx64, NULL, List_get(self->textbox, self->i), "numlines"))) {
+					while (self->j < dyn_num_site(&_dx64, NULL, List_get(self->textbox, self->i), "numlines")) {
 						if (self->j != 0) {
-							graphicsclass_tbprint2((graphicsclass *)self, self->j, AS3_INT(any_to_num(dyn_get_site(&_dx65, NULL, List_get(self->textbox, self->i), "tbline"))), AS3_INT(any_to_num(dyn_get_site(&_dx66, NULL, List_get(self->textbox, self->i), "tbcursor"))), AS3_INT(any_to_num(any_add(dyn_get_site(&_dx67, NULL, List_get(self->textbox, self->i), "xp"), any_num(4)))), AS3_INT((any_to_num(dyn_get_site(&_dx68, NULL, List_get(self->textbox, self->i), "yp")) - 4)), any_coerce_str(dyn_index_in(NULL, dyn_get_site(&_dx69, NULL, List_get(self->textbox, self->i), "line"), any_num(self->j))), 255, 255, 255);
+							graphicsclass_tbprint2((graphicsclass *)self, self->j, AS3_INT(dyn_num_site(&_dx65, NULL, List_get(self->textbox, self->i), "tbline")), AS3_INT(dyn_num_site(&_dx66, NULL, List_get(self->textbox, self->i), "tbcursor")), AS3_INT(any_to_num(any_add(dyn_get_site(&_dx67, NULL, List_get(self->textbox, self->i), "xp"), any_num(4)))), AS3_INT((dyn_num_site(&_dx68, NULL, List_get(self->textbox, self->i), "yp") - 4)), any_coerce_str(dyn_index_n(NULL, dyn_get_site(&_dx69, NULL, List_get(self->textbox, self->i), "line"), self->j)), 255, 255, 255);
 						}
 						self->j = (int32_t)(uint32_t)(((int64_t)self->j + 1));
 					}
@@ -1354,7 +1354,7 @@ void graphicsclass_drawimagecentered(graphicsclass *self, int32_t param1, int32_
 	const BitmapData *_t1;
 	Rectangle _t2;
 	AS3_SELF(self);
-	_t1 = ((const BitmapData *)List_getObj(self->images, param1)), _t2 = (*(Rectangle *)any_to_obj(dyn_get_site(&_dx76, NULL, List_get(self->images, param1), "rect"))), BitmapData_copyPixels((BitmapData *)self->backbuffer, _t1, _t2, Point_new(((Number)((320 - any_to_num(dyn_get_site(&_dx77, NULL, List_get(self->images, param1), "width")))) / 2), param2), false);
+	_t1 = ((const BitmapData *)List_getObj(self->images, param1)), _t2 = (*(Rectangle *)any_to_obj(dyn_get_site(&_dx76, NULL, List_get(self->images, param1), "rect"))), BitmapData_copyPixels((BitmapData *)self->backbuffer, _t1, _t2, Point_new(((Number)((320 - dyn_num_site(&_dx77, NULL, List_get(self->images, param1), "width"))) / 2), param2), false);
 }
 
 void graphicsclass_drawimage_noshade(graphicsclass *self, int32_t param1, int32_t param2, int32_t param3)
@@ -1422,8 +1422,8 @@ void graphicsclass_drawentities(graphicsclass *self, gameclass *param1, entitycl
 				}
 			} else if (any_eq(dyn_get_site(&_dx84, NULL, List_get(AS3_NN(entityclass *, param2)->entities, self->i), "size"), any_num(2))) {
 				if (!(dyn_bool_site(&_dx85, NULL, List_get(AS3_NN(entityclass *, param2)->entities, self->i), "invis")) && dyn_bool_site(&_dx86, NULL, List_get(AS3_NN(entityclass *, param2)->entities, self->i), "active")) {
-					_t3 = ((const BitmapData *)any_to_obj(List_index_in(NULL, self->tiles, dyn_get_site(&_dx87, NULL, List_get(AS3_NN(entityclass *, param2)->entities, self->i), "drawframe")))), _t4 = (*self->tiles_rect), BitmapData_copyPixels((BitmapData *)self->backbuffer, _t3, _t4, Point_new(any_to_num(dyn_get_site(&_dx88, NULL, List_get(AS3_NN(entityclass *, param2)->entities, self->i), "xp")), any_to_num(dyn_get_site(&_dx89, NULL, List_get(AS3_NN(entityclass *, param2)->entities, self->i), "yp"))), false);
-					_t5 = ((const BitmapData *)any_to_obj(List_index_in(NULL, self->tiles, any_add(dyn_get_site(&_dx90, NULL, List_get(AS3_NN(entityclass *, param2)->entities, self->i), "drawframe"), any_num(20))))), _t6 = (*self->tiles_rect), BitmapData_copyPixels((BitmapData *)self->backbuffer, _t5, _t6, Point_new(any_to_num(dyn_get_site(&_dx91, NULL, List_get(AS3_NN(entityclass *, param2)->entities, self->i), "xp")), any_to_num(any_add(dyn_get_site(&_dx92, NULL, List_get(AS3_NN(entityclass *, param2)->entities, self->i), "yp"), any_num(16)))), false);
+					_t3 = ((const BitmapData *)any_to_obj(List_index_in(NULL, self->tiles, dyn_get_site(&_dx87, NULL, List_get(AS3_NN(entityclass *, param2)->entities, self->i), "drawframe")))), _t4 = (*self->tiles_rect), BitmapData_copyPixels((BitmapData *)self->backbuffer, _t3, _t4, Point_new(dyn_num_site(&_dx88, NULL, List_get(AS3_NN(entityclass *, param2)->entities, self->i), "xp"), dyn_num_site(&_dx89, NULL, List_get(AS3_NN(entityclass *, param2)->entities, self->i), "yp")), false);
+					_t5 = ((const BitmapData *)any_to_obj(List_index_in(NULL, self->tiles, any_add(dyn_get_site(&_dx90, NULL, List_get(AS3_NN(entityclass *, param2)->entities, self->i), "drawframe"), any_num(20))))), _t6 = (*self->tiles_rect), BitmapData_copyPixels((BitmapData *)self->backbuffer, _t5, _t6, Point_new(dyn_num_site(&_dx91, NULL, List_get(AS3_NN(entityclass *, param2)->entities, self->i), "xp"), any_to_num(any_add(dyn_get_site(&_dx92, NULL, List_get(AS3_NN(entityclass *, param2)->entities, self->i), "yp"), any_num(16)))), false);
 				}
 			} else if (!(dyn_bool_site(&_dx93, NULL, List_get(AS3_NN(entityclass *, param2)->entities, self->i), "invis"))) {
 				_t7 = ((const BitmapData *)any_to_obj(List_index_in(NULL, self->tiles, dyn_get_site(&_dx94, NULL, List_get(AS3_NN(entityclass *, param2)->entities, self->i), "drawframe")))), _t8 = (*self->tiles_rect), BitmapData_copyPixels((BitmapData *)self->backbuffer, _t7, _t8, Point_new(any_to_num(any_add(dyn_get_site(&_dx95, NULL, List_get(AS3_NN(entityclass *, param2)->entities, self->i), "xp"), any_num(160))), any_to_num(any_add(dyn_get_site(&_dx96, NULL, List_get(AS3_NN(entityclass *, param2)->entities, self->i), "yp"), any_num(50)))), false);
@@ -4315,11 +4315,14 @@ void graphicsclass_tbprint(graphicsclass *self, int32_t param1, int32_t param2, 
 	} else if (param1 == param2) {
 		AS3_STORE_FIELD(const char *, self, self->tempstring, "");
 		self->j = 0;
-		while (self->j < as3_strlen(AS3_NN(const char *, param6))) {
-			if (param3 > self->j) {
-				AS3_STORE_FIELD(const char *, self, self->tempstring, AS3_CAT(self->tempstring, as3_str_charAt(AS3_NN(const char *, param6), self->j)));
+		{
+			As3Text _tx1 = {param6, -1, false, 0, 0, 0};
+			while (self->j < Text_lengthNN(&_tx1)) {
+				if (param3 > self->j) {
+					AS3_STORE_FIELD(const char *, self, self->tempstring, AS3_CAT(self->tempstring, Text_atNN(&_tx1, self->j)));
+				}
+				self->j = (int32_t)(uint32_t)(((int64_t)self->j + 1));
 			}
-			self->j = (int32_t)(uint32_t)(((int64_t)self->j + 1));
 		}
 		graphicsclass_print((graphicsclass *)self, param4, AS3_INT((param5 + ((Number)param1 * 10))), self->tempstring, AS3_INT((param7 * 0.75)), AS3_INT((param8 * 0.75)), AS3_INT((param9 * 0.75)), false);
 	}
@@ -4336,11 +4339,14 @@ void graphicsclass_tbprint2(graphicsclass *self, int32_t param1, int32_t param2,
 	} else if (param1 == param2) {
 		AS3_STORE_FIELD(const char *, self, self->tempstring, "");
 		self->j = 0;
-		while (self->j < as3_strlen(AS3_NN(const char *, param6))) {
-			if (param3 > self->j) {
-				AS3_STORE_FIELD(const char *, self, self->tempstring, AS3_CAT(self->tempstring, as3_str_charAt(AS3_NN(const char *, param6), self->j)));
+		{
+			As3Text _tx1 = {param6, -1, false, 0, 0, 0};
+			while (self->j < Text_lengthNN(&_tx1)) {
+				if (param3 > self->j) {
+					AS3_STORE_FIELD(const char *, self, self->tempstring, AS3_CAT(self->tempstring, Text_atNN(&_tx1, self->j)));
+				}
+				self->j = (int32_t)(uint32_t)(((int64_t)self->j + 1));
 			}
-			self->j = (int32_t)(uint32_t)(((int64_t)self->j + 1));
 		}
 		graphicsclass_print2((graphicsclass *)self, param4, AS3_INT((param5 + ((Number)param1 * 10))), self->tempstring, AS3_INT((param7 * 0.75)), AS3_INT((param8 * 0.75)), AS3_INT((param9 * 0.75)), false);
 	}
@@ -4398,14 +4404,17 @@ void graphicsclass_print3(graphicsclass *self, int32_t param1, int32_t param2, c
 	}
 	self->bfontpos3 = 0;
 	_loc8_ = 0;
-	while (_loc8_ < as3_strlen(AS3_NN(const char *, param3))) {
-		self->cur = AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param3), _loc8_));
-		BitmapData_fillRect((BitmapData *)self->templetter3, BitmapData_get_rect(self->templetter3), 0);
-		BitmapData_copyPixels((BitmapData *)self->templetter3, ((const BitmapData *)List_getObj(self->bfont3, self->cur)), (*(Rectangle *)any_to_obj(dyn_get_site(&_dx97, NULL, List_get(self->bfont3, self->cur), "rect"))), (*self->tl), false);
-		BitmapData_colorTransform((BitmapData *)self->templetter3, (*(Rectangle *)any_to_obj(dyn_get_site(&_dx98, NULL, List_get(self->bfont3, self->cur), "rect"))), (const ColorTransform *)self->ct);
-		_t2 = (const BitmapData *)self->templetter3, _t3 = (*(Rectangle *)any_to_obj(dyn_get_site(&_dx99, NULL, List_get(self->bfont3, self->cur), "rect"))), BitmapData_copyPixels((BitmapData *)self->textbuffer, _t2, _t3, Point_new((Number)(((int64_t)param1 + self->bfontpos3)), (param2 - ((Number)self->bfontpos3 / 2))), false);
-		self->bfontpos3 = AS3_INT(any_to_num(any_add(any_num(self->bfontpos3), List_get(self->bfontlen3, self->cur))));
-		_loc8_++;
+	{
+		As3Text _tx1 = {param3, -1, false, 0, 0, 0};
+		while (_loc8_ < Text_lengthNN(&_tx1)) {
+			self->cur = AS3_INT(Text_codeNN(&_tx1, _loc8_));
+			BitmapData_fillRect((BitmapData *)self->templetter3, BitmapData_get_rect(self->templetter3), 0);
+			BitmapData_copyPixels((BitmapData *)self->templetter3, ((const BitmapData *)List_getObj(self->bfont3, self->cur)), (*(Rectangle *)any_to_obj(dyn_get_site(&_dx97, NULL, List_get(self->bfont3, self->cur), "rect"))), (*self->tl), false);
+			BitmapData_colorTransform((BitmapData *)self->templetter3, (*(Rectangle *)any_to_obj(dyn_get_site(&_dx98, NULL, List_get(self->bfont3, self->cur), "rect"))), (const ColorTransform *)self->ct);
+			_t2 = (const BitmapData *)self->templetter3, _t3 = (*(Rectangle *)any_to_obj(dyn_get_site(&_dx99, NULL, List_get(self->bfont3, self->cur), "rect"))), BitmapData_copyPixels((BitmapData *)self->textbuffer, _t2, _t3, Point_new((Number)(((int64_t)param1 + self->bfontpos3)), (param2 - ((Number)self->bfontpos3 / 2))), false);
+			self->bfontpos3 = AS3_INT(any_to_num(any_add(any_num(self->bfontpos3), List_get(self->bfontlen3, self->cur))));
+			_loc8_++;
+		}
 	}
 }
 
@@ -4443,14 +4452,17 @@ void graphicsclass_print4(graphicsclass *self, int32_t param1, int32_t param2, c
 	}
 	self->bfontpos4 = 0;
 	_loc8_ = 0;
-	while (_loc8_ < as3_strlen(AS3_NN(const char *, param3))) {
-		self->cur = AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param3), _loc8_));
-		BitmapData_fillRect((BitmapData *)self->templetter3, BitmapData_get_rect(self->templetter3), 0);
-		BitmapData_copyPixels((BitmapData *)self->templetter3, ((const BitmapData *)List_getObj(self->bfont4, self->cur)), (*(Rectangle *)any_to_obj(dyn_get_site(&_dx100, NULL, List_get(self->bfont4, self->cur), "rect"))), (*self->tl), false);
-		BitmapData_colorTransform((BitmapData *)self->templetter3, (*(Rectangle *)any_to_obj(dyn_get_site(&_dx101, NULL, List_get(self->bfont4, self->cur), "rect"))), (const ColorTransform *)self->ct);
-		_t2 = (const BitmapData *)self->templetter3, _t3 = (*(Rectangle *)any_to_obj(dyn_get_site(&_dx102, NULL, List_get(self->bfont4, self->cur), "rect"))), BitmapData_copyPixels((BitmapData *)self->textbuffer, _t2, _t3, Point_new((Number)(((int64_t)param1 + self->bfontpos4)), (param2 + ((Number)self->bfontpos4 / 2))), false);
-		self->bfontpos4 = AS3_INT(any_to_num(any_add(any_num(self->bfontpos4), List_get(self->bfontlen4, self->cur))));
-		_loc8_++;
+	{
+		As3Text _tx1 = {param3, -1, false, 0, 0, 0};
+		while (_loc8_ < Text_lengthNN(&_tx1)) {
+			self->cur = AS3_INT(Text_codeNN(&_tx1, _loc8_));
+			BitmapData_fillRect((BitmapData *)self->templetter3, BitmapData_get_rect(self->templetter3), 0);
+			BitmapData_copyPixels((BitmapData *)self->templetter3, ((const BitmapData *)List_getObj(self->bfont4, self->cur)), (*(Rectangle *)any_to_obj(dyn_get_site(&_dx100, NULL, List_get(self->bfont4, self->cur), "rect"))), (*self->tl), false);
+			BitmapData_colorTransform((BitmapData *)self->templetter3, (*(Rectangle *)any_to_obj(dyn_get_site(&_dx101, NULL, List_get(self->bfont4, self->cur), "rect"))), (const ColorTransform *)self->ct);
+			_t2 = (const BitmapData *)self->templetter3, _t3 = (*(Rectangle *)any_to_obj(dyn_get_site(&_dx102, NULL, List_get(self->bfont4, self->cur), "rect"))), BitmapData_copyPixels((BitmapData *)self->textbuffer, _t2, _t3, Point_new((Number)(((int64_t)param1 + self->bfontpos4)), (param2 + ((Number)self->bfontpos4 / 2))), false);
+			self->bfontpos4 = AS3_INT(any_to_num(any_add(any_num(self->bfontpos4), List_get(self->bfontlen4, self->cur))));
+			_loc8_++;
+		}
 	}
 }
 
@@ -4488,14 +4500,17 @@ void graphicsclass_print(graphicsclass *self, int32_t param1, int32_t param2, co
 	}
 	self->bfontpos5 = 0;
 	_loc8_ = 0;
-	while (_loc8_ < as3_strlen(AS3_NN(const char *, param3))) {
-		self->cur = AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param3), _loc8_));
-		BitmapData_fillRect((BitmapData *)self->templetter3, BitmapData_get_rect(self->templetter3), 0);
-		BitmapData_copyPixels((BitmapData *)self->templetter3, ((const BitmapData *)List_getObj(self->bfont5, self->cur)), (*(Rectangle *)any_to_obj(dyn_get_site(&_dx103, NULL, List_get(self->bfont5, self->cur), "rect"))), (*self->tl), false);
-		BitmapData_colorTransform((BitmapData *)self->templetter3, (*(Rectangle *)any_to_obj(dyn_get_site(&_dx104, NULL, List_get(self->bfont5, self->cur), "rect"))), (const ColorTransform *)self->ct);
-		_t2 = (const BitmapData *)self->templetter3, _t3 = (*(Rectangle *)any_to_obj(dyn_get_site(&_dx105, NULL, List_get(self->bfont5, self->cur), "rect"))), BitmapData_copyPixels((BitmapData *)self->textbuffer, _t2, _t3, Point_new((Number)(((int64_t)param1 + self->bfontpos5)), (param2 - ((Number)self->bfontpos5 / 2))), false);
-		self->bfontpos5 = AS3_INT(any_to_num(any_add(any_num(self->bfontpos5), List_get(self->bfontlen5, self->cur))));
-		_loc8_++;
+	{
+		As3Text _tx1 = {param3, -1, false, 0, 0, 0};
+		while (_loc8_ < Text_lengthNN(&_tx1)) {
+			self->cur = AS3_INT(Text_codeNN(&_tx1, _loc8_));
+			BitmapData_fillRect((BitmapData *)self->templetter3, BitmapData_get_rect(self->templetter3), 0);
+			BitmapData_copyPixels((BitmapData *)self->templetter3, ((const BitmapData *)List_getObj(self->bfont5, self->cur)), (*(Rectangle *)any_to_obj(dyn_get_site(&_dx103, NULL, List_get(self->bfont5, self->cur), "rect"))), (*self->tl), false);
+			BitmapData_colorTransform((BitmapData *)self->templetter3, (*(Rectangle *)any_to_obj(dyn_get_site(&_dx104, NULL, List_get(self->bfont5, self->cur), "rect"))), (const ColorTransform *)self->ct);
+			_t2 = (const BitmapData *)self->templetter3, _t3 = (*(Rectangle *)any_to_obj(dyn_get_site(&_dx105, NULL, List_get(self->bfont5, self->cur), "rect"))), BitmapData_copyPixels((BitmapData *)self->textbuffer, _t2, _t3, Point_new((Number)(((int64_t)param1 + self->bfontpos5)), (param2 - ((Number)self->bfontpos5 / 2))), false);
+			self->bfontpos5 = AS3_INT(any_to_num(any_add(any_num(self->bfontpos5), List_get(self->bfontlen5, self->cur))));
+			_loc8_++;
+		}
 	}
 }
 
@@ -4533,14 +4548,17 @@ void graphicsclass_print2(graphicsclass *self, int32_t param1, int32_t param2, c
 	}
 	self->bfontpos6 = 0;
 	_loc8_ = 0;
-	while (_loc8_ < as3_strlen(AS3_NN(const char *, param3))) {
-		self->cur = AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param3), _loc8_));
-		BitmapData_fillRect((BitmapData *)self->templetter3, BitmapData_get_rect(self->templetter3), 0);
-		BitmapData_copyPixels((BitmapData *)self->templetter3, ((const BitmapData *)List_getObj(self->bfont6, self->cur)), (*(Rectangle *)any_to_obj(dyn_get_site(&_dx106, NULL, List_get(self->bfont6, self->cur), "rect"))), (*self->tl), false);
-		BitmapData_colorTransform((BitmapData *)self->templetter3, (*(Rectangle *)any_to_obj(dyn_get_site(&_dx107, NULL, List_get(self->bfont6, self->cur), "rect"))), (const ColorTransform *)self->ct);
-		_t2 = (const BitmapData *)self->templetter3, _t3 = (*(Rectangle *)any_to_obj(dyn_get_site(&_dx108, NULL, List_get(self->bfont6, self->cur), "rect"))), BitmapData_copyPixels((BitmapData *)self->textbuffer, _t2, _t3, Point_new((Number)(((int64_t)param1 + self->bfontpos6)), (param2 + ((Number)self->bfontpos6 / 2))), false);
-		self->bfontpos6 = AS3_INT(any_to_num(any_add(any_num(self->bfontpos6), List_get(self->bfontlen6, self->cur))));
-		_loc8_++;
+	{
+		As3Text _tx1 = {param3, -1, false, 0, 0, 0};
+		while (_loc8_ < Text_lengthNN(&_tx1)) {
+			self->cur = AS3_INT(Text_codeNN(&_tx1, _loc8_));
+			BitmapData_fillRect((BitmapData *)self->templetter3, BitmapData_get_rect(self->templetter3), 0);
+			BitmapData_copyPixels((BitmapData *)self->templetter3, ((const BitmapData *)List_getObj(self->bfont6, self->cur)), (*(Rectangle *)any_to_obj(dyn_get_site(&_dx106, NULL, List_get(self->bfont6, self->cur), "rect"))), (*self->tl), false);
+			BitmapData_colorTransform((BitmapData *)self->templetter3, (*(Rectangle *)any_to_obj(dyn_get_site(&_dx107, NULL, List_get(self->bfont6, self->cur), "rect"))), (const ColorTransform *)self->ct);
+			_t2 = (const BitmapData *)self->templetter3, _t3 = (*(Rectangle *)any_to_obj(dyn_get_site(&_dx108, NULL, List_get(self->bfont6, self->cur), "rect"))), BitmapData_copyPixels((BitmapData *)self->textbuffer, _t2, _t3, Point_new((Number)(((int64_t)param1 + self->bfontpos6)), (param2 + ((Number)self->bfontpos6 / 2))), false);
+			self->bfontpos6 = AS3_INT(any_to_num(any_add(any_num(self->bfontpos6), List_get(self->bfontlen6, self->cur))));
+			_loc8_++;
+		}
 	}
 }
 
@@ -4610,14 +4628,17 @@ void graphicsclass_bigprint(graphicsclass *self, int32_t param1, int32_t param2,
 	}
 	self->bfontpos = 0;
 	self->i = 0;
-	while (self->i < as3_strlen(AS3_NN(const char *, param3))) {
-		self->cur = AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param3), self->i));
-		BitmapData_fillRect((BitmapData *)self->templetter, BitmapData_get_rect(self->templetter), 0);
-		BitmapData_copyPixels((BitmapData *)self->templetter, ((const BitmapData *)List_getObj(self->bfont5, self->cur)), (*(Rectangle *)any_to_obj(dyn_get_site(&_dx109, NULL, List_get(self->bfont5, self->cur), "rect"))), (*self->tl), false);
-		BitmapData_colorTransform((BitmapData *)self->templetter, (*(Rectangle *)any_to_obj(dyn_get_site(&_dx110, NULL, List_get(self->bfont5, self->cur), "rect"))), (const ColorTransform *)self->ct);
-		_t3 = (const BitmapData *)self->templetter, _t4 = (*(Rectangle *)any_to_obj(dyn_get_site(&_dx111, NULL, List_get(self->bfont5, self->cur), "rect"))), BitmapData_copyPixels((BitmapData *)self->bigbuffer, _t3, _t4, Point_new(self->bfontpos5, (200 - ((Number)self->bfontpos5 / 2))), false);
-		self->bfontpos5 = AS3_INT(any_to_num(any_add(any_num(self->bfontpos5), List_get(self->bfontlen5, self->cur))));
-		self->i = (int32_t)(uint32_t)(((int64_t)self->i + 1));
+	{
+		As3Text _tx1 = {param3, -1, false, 0, 0, 0};
+		while (self->i < Text_lengthNN(&_tx1)) {
+			self->cur = AS3_INT(Text_codeNN(&_tx1, self->i));
+			BitmapData_fillRect((BitmapData *)self->templetter, BitmapData_get_rect(self->templetter), 0);
+			BitmapData_copyPixels((BitmapData *)self->templetter, ((const BitmapData *)List_getObj(self->bfont5, self->cur)), (*(Rectangle *)any_to_obj(dyn_get_site(&_dx109, NULL, List_get(self->bfont5, self->cur), "rect"))), (*self->tl), false);
+			BitmapData_colorTransform((BitmapData *)self->templetter, (*(Rectangle *)any_to_obj(dyn_get_site(&_dx110, NULL, List_get(self->bfont5, self->cur), "rect"))), (const ColorTransform *)self->ct);
+			_t3 = (const BitmapData *)self->templetter, _t4 = (*(Rectangle *)any_to_obj(dyn_get_site(&_dx111, NULL, List_get(self->bfont5, self->cur), "rect"))), BitmapData_copyPixels((BitmapData *)self->bigbuffer, _t3, _t4, Point_new(self->bfontpos5, (200 - ((Number)self->bfontpos5 / 2))), false);
+			self->bfontpos5 = AS3_INT(any_to_num(any_add(any_num(self->bfontpos5), List_get(self->bfontlen5, self->cur))));
+			self->i = (int32_t)(uint32_t)(((int64_t)self->i + 1));
+		}
 	}
 	Matrix_translate((Matrix *)self->scaleMatrix, param1, (Number)(((int64_t)param2 - 400)));
 	_t5 = self->textbuffer, _t6 = self->scaleMatrix, DisplayObject_drawOnto((DisplayObject *)self->bigbufferscreen, _t5, true, _t6, false, as3_copy((ColorTransform[]){{1, 1, 1, 1, 0, 0, 0, 0}}, sizeof(ColorTransform)), NULL, NULL, false);
@@ -4631,10 +4652,13 @@ int32_t graphicsclass_len(graphicsclass *self, const char *param1)
 	_loc2_ = 0;
 	self->bfontpos = 0;
 	_loc2_ = 0;
-	while (_loc2_ < as3_strlen(AS3_NN(const char *, param1))) {
-		self->cur = AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param1), _loc2_));
-		self->bfontpos = AS3_INT(any_to_num(any_add(any_num(self->bfontpos), List_get(self->bfontlen, self->cur))));
-		_loc2_++;
+	{
+		As3Text _tx1 = {param1, -1, false, 0, 0, 0};
+		while (_loc2_ < Text_lengthNN(&_tx1)) {
+			self->cur = AS3_INT(Text_codeNN(&_tx1, _loc2_));
+			self->bfontpos = AS3_INT(any_to_num(any_add(any_num(self->bfontpos), List_get(self->bfontlen, self->cur))));
+			_loc2_++;
+		}
 	}
 	return self->bfontpos;
 	return 0;

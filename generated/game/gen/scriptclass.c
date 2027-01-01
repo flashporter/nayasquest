@@ -558,33 +558,36 @@ void scriptclass_tokenize(scriptclass *self, const char *param1)
 	self->j = 0;
 	AS3_STORE_FIELD(const char *, self, self->tempword, "");
 	self->i = 0;
-	while (self->i < as3_strlen(AS3_NN(const char *, param1))) {
-		AS3_STORE_FIELD(const char *, self, self->currentletter, as3_str_substr(AS3_NN(const char *, param1), self->i, 1));
-		if ((as3_streq(self->currentletter, "(") || as3_streq(self->currentletter, ")")) || as3_streq(self->currentletter, ",")) {
-			List_set(self->words, self->j, any_str(self->tempword));
-			_t1 = self->words, _t2 = self->j, _t3 = dyn_callv_site(&_dx1, NULL, List_get(self->words, self->j), "toLowerCase", 0, NULL), List_set(_t1, _t2, _t3);
-			self->j = (int32_t)(uint32_t)(((int64_t)self->j + 1));
-			AS3_STORE_FIELD(const char *, self, self->tempword, "");
-			if ((self->j == 1) && as3_streq(any_to_str(List_get(self->words, 0)), "talk")) {
-				self->i = as3_strlen(AS3_NN(const char *, param1));
-				_t4 = self->words, _t5 = ((help_inited ? (void)0 : help_static_init()), help_Mid(param1, 5, (int32_t)(uint32_t)(((int64_t)(as3_strlen(AS3_NN(const char *, param1))) - 6)))), List_set(_t4, 1, any_str(_t5));
-			} else if ((self->j == 1) && as3_streq(any_to_str(List_get(self->words, 0)), "talkn")) {
-				self->i = as3_strlen(AS3_NN(const char *, param1));
-				_t6 = self->words, _t7 = ((help_inited ? (void)0 : help_static_init()), help_Mid(param1, 6, (int32_t)(uint32_t)(((int64_t)(as3_strlen(AS3_NN(const char *, param1))) - 7)))), List_set(_t6, 1, any_str(_t7));
-			} else if ((self->j == 1) && as3_streq(any_to_str(List_get(self->words, 0)), "talkr")) {
-				self->i = as3_strlen(AS3_NN(const char *, param1));
-				_t8 = self->words, _t9 = ((help_inited ? (void)0 : help_static_init()), help_Mid(param1, 6, (int32_t)(uint32_t)(((int64_t)(as3_strlen(AS3_NN(const char *, param1))) - 7)))), List_set(_t8, 1, any_str(_t9));
-			} else if ((self->j == 1) && as3_streq(any_to_str(List_get(self->words, 0)), "tname")) {
-				self->i = as3_strlen(AS3_NN(const char *, param1));
-				_t10 = self->words, _t11 = ((help_inited ? (void)0 : help_static_init()), help_Mid(param1, 6, (int32_t)(uint32_t)(((int64_t)(as3_strlen(AS3_NN(const char *, param1))) - 7)))), List_set(_t10, 1, any_str(_t11));
-			} else if ((self->j == 1) && as3_streq(any_to_str(List_get(self->words, 0)), "speaker")) {
-				self->i = as3_strlen(AS3_NN(const char *, param1));
-				_t12 = self->words, _t13 = ((help_inited ? (void)0 : help_static_init()), help_Mid(param1, 8, (int32_t)(uint32_t)(((int64_t)(as3_strlen(AS3_NN(const char *, param1))) - 9)))), List_set(_t12, 1, any_str(_t13));
+	{
+		As3Text _tx1 = {param1, -1, false, 0, 0, 0};
+		while (self->i < Text_lengthNN(&_tx1)) {
+			AS3_STORE_FIELD(const char *, self, self->currentletter, as3_str_substr(AS3_NN(const char *, param1), self->i, 1));
+			if ((as3_streq(self->currentletter, "(") || as3_streq(self->currentletter, ")")) || as3_streq(self->currentletter, ",")) {
+				List_set(self->words, self->j, any_str(self->tempword));
+				_t1 = self->words, _t2 = self->j, _t3 = dyn_callv_site(&_dx1, NULL, List_get(self->words, self->j), "toLowerCase", 0, NULL), List_set(_t1, _t2, _t3);
+				self->j = (int32_t)(uint32_t)(((int64_t)self->j + 1));
+				AS3_STORE_FIELD(const char *, self, self->tempword, "");
+				if ((self->j == 1) && as3_streq(any_to_str(List_get(self->words, 0)), "talk")) {
+					self->i = Text_lengthNN(&_tx1);
+					_t4 = self->words, _t5 = ((help_inited ? (void)0 : help_static_init()), help_Mid(param1, 5, (int32_t)(uint32_t)(((int64_t)(Text_lengthNN(&_tx1)) - 6)))), List_set(_t4, 1, any_str(_t5));
+				} else if ((self->j == 1) && as3_streq(any_to_str(List_get(self->words, 0)), "talkn")) {
+					self->i = Text_lengthNN(&_tx1);
+					_t6 = self->words, _t7 = ((help_inited ? (void)0 : help_static_init()), help_Mid(param1, 6, (int32_t)(uint32_t)(((int64_t)(Text_lengthNN(&_tx1)) - 7)))), List_set(_t6, 1, any_str(_t7));
+				} else if ((self->j == 1) && as3_streq(any_to_str(List_get(self->words, 0)), "talkr")) {
+					self->i = Text_lengthNN(&_tx1);
+					_t8 = self->words, _t9 = ((help_inited ? (void)0 : help_static_init()), help_Mid(param1, 6, (int32_t)(uint32_t)(((int64_t)(Text_lengthNN(&_tx1)) - 7)))), List_set(_t8, 1, any_str(_t9));
+				} else if ((self->j == 1) && as3_streq(any_to_str(List_get(self->words, 0)), "tname")) {
+					self->i = Text_lengthNN(&_tx1);
+					_t10 = self->words, _t11 = ((help_inited ? (void)0 : help_static_init()), help_Mid(param1, 6, (int32_t)(uint32_t)(((int64_t)(Text_lengthNN(&_tx1)) - 7)))), List_set(_t10, 1, any_str(_t11));
+				} else if ((self->j == 1) && as3_streq(any_to_str(List_get(self->words, 0)), "speaker")) {
+					self->i = Text_lengthNN(&_tx1);
+					_t12 = self->words, _t13 = ((help_inited ? (void)0 : help_static_init()), help_Mid(param1, 8, (int32_t)(uint32_t)(((int64_t)(Text_lengthNN(&_tx1)) - 9)))), List_set(_t12, 1, any_str(_t13));
+				}
+			} else if (!as3_streq(self->currentletter, " ")) {
+				AS3_STORE_FIELD(const char *, self, self->tempword, AS3_CAT(self->tempword, self->currentletter));
 			}
-		} else if (!as3_streq(self->currentletter, " ")) {
-			AS3_STORE_FIELD(const char *, self, self->tempword, AS3_CAT(self->tempword, self->currentletter));
+			self->i = (int32_t)(uint32_t)(((int64_t)self->i + 1));
 		}
-		self->i = (int32_t)(uint32_t)(((int64_t)self->i + 1));
 	}
 	if (!as3_streq(self->tempword, "")) {
 		List_set(self->words, self->j, any_str(self->tempword));

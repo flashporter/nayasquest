@@ -243,7 +243,7 @@ void textboxclass_update(textboxclass *self)
 		if (self->textboxdelay <= 0) {
 			self->textboxdelay = 0;
 			self->tbcursor += 3;
-			if (self->tbcursor > any_to_num(dyn_get_site(&_dx1, NULL, List_get(self->line, self->tbline), "length"))) {
+			if (self->tbcursor > dyn_length_num(&_dx1, NULL, List_get(self->line, self->tbline))) {
 				self->tbline = (int32_t)(uint32_t)(((int64_t)self->tbline + 1));
 				self->tbcursor = 0;
 				if (self->tbline >= self->numlines) {

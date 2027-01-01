@@ -340,10 +340,13 @@ int32_t help_len(const char *param1)
 	_loc2_ = 0;
 	help_bfontpos = 0;
 	_loc2_ = 0;
-	while (_loc2_ < as3_strlen(AS3_NN(const char *, param1))) {
-		help_cur = AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param1), _loc2_));
-		help_bfontpos = AS3_INT(any_to_num(any_add(any_num(help_bfontpos), List_get(help_bfontlen, help_cur))));
-		_loc2_++;
+	{
+		As3Text _tx1 = {param1, -1, false, 0, 0, 0};
+		while (_loc2_ < Text_lengthNN(&_tx1)) {
+			help_cur = AS3_INT(Text_codeNN(&_tx1, _loc2_));
+			help_bfontpos = AS3_INT(any_to_num(any_add(any_num(help_bfontpos), List_get(help_bfontlen, help_cur))));
+			_loc2_++;
+		}
 	}
 	return help_bfontpos;
 	return 0;

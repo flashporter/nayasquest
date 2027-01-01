@@ -223,14 +223,17 @@ void Preloader_printcol(Preloader *self, int32_t param1, int32_t param2, const c
 	}
 	self->bfontpos = 0;
 	_loc6_ = 0;
-	while (_loc6_ < as3_strlen(AS3_NN(const char *, param3))) {
-		self->cur = AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param3), _loc6_));
-		self->tpoint->x = (Number)(((int64_t)param1 + self->bfontpos));
-		self->tpoint->y = param2;
-		dyn_callv_site(&_dx1, &Preloader_class, List_get(self->bfont, self->cur), "colorTransform", 2, (Any[]){any_rect(self->bfont_rect), any_colorTransform(self->ct)});
-		BitmapData_copyPixels((BitmapData *)self->backbuffer, ((const BitmapData *)List_getObj(self->bfont, self->cur)), (*self->bfont_rect), (*self->tpoint), false);
-		self->bfontpos = AS3_INT(any_to_num(any_add(any_num(self->bfontpos), List_get(self->bfontlen, self->cur))));
-		_loc6_++;
+	{
+		As3Text _tx1 = {param3, -1, false, 0, 0, 0};
+		while (_loc6_ < Text_lengthNN(&_tx1)) {
+			self->cur = AS3_INT(Text_codeNN(&_tx1, _loc6_));
+			self->tpoint->x = (Number)(((int64_t)param1 + self->bfontpos));
+			self->tpoint->y = param2;
+			dyn_callv_site(&_dx1, &Preloader_class, List_get(self->bfont, self->cur), "colorTransform", 2, (Any[]){any_rect(self->bfont_rect), any_colorTransform(self->ct)});
+			BitmapData_copyPixels((BitmapData *)self->backbuffer, ((const BitmapData *)List_getObj(self->bfont, self->cur)), (*self->bfont_rect), (*self->tpoint), false);
+			self->bfontpos = AS3_INT(any_to_num(any_add(any_num(self->bfontpos), List_get(self->bfontlen, self->cur))));
+			_loc6_++;
+		}
 	}
 }
 
@@ -265,14 +268,17 @@ void Preloader_print(Preloader *self, int32_t param1, int32_t param2, const char
 	}
 	self->bfontpos = 0;
 	_loc8_ = 0;
-	while (_loc8_ < as3_strlen(AS3_NN(const char *, param3))) {
-		self->cur = AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param3), _loc8_));
-		self->tpoint->x = (Number)(((int64_t)param1 + self->bfontpos));
-		self->tpoint->y = param2;
-		dyn_callv_site(&_dx2, &Preloader_class, List_get(self->bfont, self->cur), "colorTransform", 2, (Any[]){any_rect(self->bfont_rect), any_colorTransform(self->ct)});
-		BitmapData_copyPixels((BitmapData *)self->backbuffer, ((const BitmapData *)List_getObj(self->bfont, self->cur)), (*self->bfont_rect), (*self->tpoint), false);
-		self->bfontpos = AS3_INT(any_to_num(any_add(any_num(self->bfontpos), List_get(self->bfontlen, self->cur))));
-		_loc8_++;
+	{
+		As3Text _tx1 = {param3, -1, false, 0, 0, 0};
+		while (_loc8_ < Text_lengthNN(&_tx1)) {
+			self->cur = AS3_INT(Text_codeNN(&_tx1, _loc8_));
+			self->tpoint->x = (Number)(((int64_t)param1 + self->bfontpos));
+			self->tpoint->y = param2;
+			dyn_callv_site(&_dx2, &Preloader_class, List_get(self->bfont, self->cur), "colorTransform", 2, (Any[]){any_rect(self->bfont_rect), any_colorTransform(self->ct)});
+			BitmapData_copyPixels((BitmapData *)self->backbuffer, ((const BitmapData *)List_getObj(self->bfont, self->cur)), (*self->bfont_rect), (*self->tpoint), false);
+			self->bfontpos = AS3_INT(any_to_num(any_add(any_num(self->bfontpos), List_get(self->bfontlen, self->cur))));
+			_loc8_++;
+		}
 	}
 }
 
@@ -336,10 +342,13 @@ int32_t Preloader_len(Preloader *self, const char *param1)
 	_loc2_ = 0;
 	self->bfontpos = 0;
 	_loc2_ = 0;
-	while (_loc2_ < as3_strlen(AS3_NN(const char *, param1))) {
-		self->cur = AS3_INT(as3_str_charCodeAt(AS3_NN(const char *, param1), _loc2_));
-		self->bfontpos = AS3_INT(any_to_num(any_add(any_num(self->bfontpos), List_get(self->bfontlen, self->cur))));
-		_loc2_++;
+	{
+		As3Text _tx1 = {param1, -1, false, 0, 0, 0};
+		while (_loc2_ < Text_lengthNN(&_tx1)) {
+			self->cur = AS3_INT(Text_codeNN(&_tx1, _loc2_));
+			self->bfontpos = AS3_INT(any_to_num(any_add(any_num(self->bfontpos), List_get(self->bfontlen, self->cur))));
+			_loc2_++;
+		}
 	}
 	return self->bfontpos;
 	return 0;

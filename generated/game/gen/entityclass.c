@@ -458,14 +458,14 @@ void entityclass_updateentitylogic(entityclass *self, int32_t param1, gameclass 
 	dyn_set_site(&_dx44, NULL, List_get(self->entities, param1), "vy", any_add(dyn_get_site(&_dx44, NULL, List_get(self->entities, param1), "vy"), dyn_get_site(&_dx45, NULL, List_get(self->entities, param1), "ay")));
 	dyn_set_site(&_dx46, NULL, List_get(self->entities, param1), "ax", any_num(0));
 	if (dyn_bool_site(&_dx47, NULL, List_get(self->entities, param1), "jumping")) {
-		if (any_to_num(dyn_get_site(&_dx48, NULL, List_get(self->entities, param1), "ay")) < 0) {
-			_t1 = any_to_num(dyn_get_site(&_dx49, NULL, List_get(self->entities, param1), "ay")), dyn_set_site(&_dx49, NULL, List_get(self->entities, param1), "ay", any_num(((+(any_to_num(dyn_get_site(&_dx49, NULL, List_get(self->entities, param1), "ay")))) + 1))), _t1;
+		if (dyn_num_site(&_dx48, NULL, List_get(self->entities, param1), "ay") < 0) {
+			_t1 = dyn_num_site(&_dx49, NULL, List_get(self->entities, param1), "ay"), dyn_set_site(&_dx49, NULL, List_get(self->entities, param1), "ay", any_num(((+(dyn_num_site(&_dx49, NULL, List_get(self->entities, param1), "ay"))) + 1))), _t1;
 		}
-		if (any_to_num(dyn_get_site(&_dx50, NULL, List_get(self->entities, param1), "ay")) > (-1)) {
+		if (dyn_num_site(&_dx50, NULL, List_get(self->entities, param1), "ay") > (-1)) {
 			dyn_set_site(&_dx51, NULL, List_get(self->entities, param1), "ay", any_num(0));
 		}
-		_t2 = any_to_num(dyn_get_site(&_dx52, NULL, List_get(self->entities, param1), "jumpframe")), dyn_set_site(&_dx52, NULL, List_get(self->entities, param1), "jumpframe", any_num(((+(any_to_num(dyn_get_site(&_dx52, NULL, List_get(self->entities, param1), "jumpframe")))) - 1))), _t2;
-		if (any_to_num(dyn_get_site(&_dx53, NULL, List_get(self->entities, param1), "jumpframe")) <= 0) {
+		_t2 = dyn_num_site(&_dx52, NULL, List_get(self->entities, param1), "jumpframe"), dyn_set_site(&_dx52, NULL, List_get(self->entities, param1), "jumpframe", any_num(((+(dyn_num_site(&_dx52, NULL, List_get(self->entities, param1), "jumpframe"))) - 1))), _t2;
+		if (dyn_num_site(&_dx53, NULL, List_get(self->entities, param1), "jumpframe") <= 0) {
 			dyn_set_site(&_dx54, NULL, List_get(self->entities, param1), "jumping", any_bool(false));
 		}
 	} else if (dyn_bool_site(&_dx55, NULL, List_get(self->entities, param1), "gravity")) {
@@ -481,23 +481,23 @@ void entityclass_updateentitylogic(entityclass *self, int32_t param1, gameclass 
 void entityclass_entitymapcollision(entityclass *self, int32_t param1, mapclass *param2)
 {
 	AS3_SELF(self);
-	if (entityclass_testwallsx((entityclass *)self, param2, param1, AS3_INT(any_to_num(dyn_get_site(&_dx64, NULL, List_get(self->entities, param1), "newxp"))), AS3_INT(any_to_num(dyn_get_site(&_dx65, NULL, List_get(self->entities, param1), "yp"))))) {
+	if (entityclass_testwallsx((entityclass *)self, param2, param1, AS3_INT(dyn_num_site(&_dx64, NULL, List_get(self->entities, param1), "newxp")), AS3_INT(dyn_num_site(&_dx65, NULL, List_get(self->entities, param1), "yp")))) {
 		dyn_set_site(&_dx67, NULL, List_get(self->entities, param1), "xp", dyn_get_site(&_dx66, NULL, List_get(self->entities, param1), "newxp"));
 	} else {
-		if (any_to_num(dyn_get_site(&_dx68, NULL, List_get(self->entities, param1), "onwall")) > 0) {
+		if (dyn_num_site(&_dx68, NULL, List_get(self->entities, param1), "onwall") > 0) {
 			dyn_set_site(&_dx70, NULL, List_get(self->entities, param1), "state", dyn_get_site(&_dx69, NULL, List_get(self->entities, param1), "onwall"));
 		}
-		if (any_to_num(dyn_get_site(&_dx71, NULL, List_get(self->entities, param1), "onxwall")) > 0) {
+		if (dyn_num_site(&_dx71, NULL, List_get(self->entities, param1), "onxwall") > 0) {
 			dyn_set_site(&_dx73, NULL, List_get(self->entities, param1), "state", dyn_get_site(&_dx72, NULL, List_get(self->entities, param1), "onxwall"));
 		}
 	}
-	if (entityclass_testwallsy((entityclass *)self, param2, param1, AS3_INT(any_to_num(dyn_get_site(&_dx74, NULL, List_get(self->entities, param1), "xp"))), AS3_INT(any_to_num(dyn_get_site(&_dx75, NULL, List_get(self->entities, param1), "newyp"))))) {
+	if (entityclass_testwallsy((entityclass *)self, param2, param1, AS3_INT(dyn_num_site(&_dx74, NULL, List_get(self->entities, param1), "xp")), AS3_INT(dyn_num_site(&_dx75, NULL, List_get(self->entities, param1), "newyp")))) {
 		dyn_set_site(&_dx77, NULL, List_get(self->entities, param1), "yp", dyn_get_site(&_dx76, NULL, List_get(self->entities, param1), "newyp"));
 	} else {
-		if (any_to_num(dyn_get_site(&_dx78, NULL, List_get(self->entities, param1), "onwall")) > 0) {
+		if (dyn_num_site(&_dx78, NULL, List_get(self->entities, param1), "onwall") > 0) {
 			dyn_set_site(&_dx80, NULL, List_get(self->entities, param1), "state", dyn_get_site(&_dx79, NULL, List_get(self->entities, param1), "onwall"));
 		}
-		if (any_to_num(dyn_get_site(&_dx81, NULL, List_get(self->entities, param1), "onywall")) > 0) {
+		if (dyn_num_site(&_dx81, NULL, List_get(self->entities, param1), "onywall") > 0) {
 			dyn_set_site(&_dx83, NULL, List_get(self->entities, param1), "state", dyn_get_site(&_dx82, NULL, List_get(self->entities, param1), "onywall"));
 		}
 		dyn_set_site(&_dx84, NULL, List_get(self->entities, param1), "jumpframe", any_num(0));
@@ -521,8 +521,8 @@ void entityclass_entitycollisioncheck(entityclass *self, graphicsclass *param1, 
 	}
 	self->j = entityclass_getplayer((entityclass *)self);
 	if (self->j > (-1)) {
-		if (!(entityclass_testwallsx((entityclass *)self, param3, self->j, AS3_INT(any_to_num(dyn_get_site(&_dx87, NULL, List_get(self->entities, self->j), "xp"))), AS3_INT(any_to_num(dyn_get_site(&_dx88, NULL, List_get(self->entities, self->j), "yp")))))) {
-			dyn_set_site(&_dx89, NULL, List_get(self->entities, self->j), "yp", any_num((any_to_num(dyn_get_site(&_dx89, NULL, List_get(self->entities, self->j), "yp")) - 3)));
+		if (!(entityclass_testwallsx((entityclass *)self, param3, self->j, AS3_INT(dyn_num_site(&_dx87, NULL, List_get(self->entities, self->j), "xp")), AS3_INT(dyn_num_site(&_dx88, NULL, List_get(self->entities, self->j), "yp"))))) {
+			dyn_set_site(&_dx89, NULL, List_get(self->entities, self->j), "yp", any_num((dyn_num_site(&_dx89, NULL, List_get(self->entities, self->j), "yp") - 3)));
 		}
 	}
 	self->activetrigger = (-1);
@@ -538,15 +538,15 @@ bool entityclass_updateentities(entityclass *self, int32_t param1, gameclass *pa
 	Number _t1;
 	AS3_SELF(self);
 	if (dyn_bool_site(&_dx90, NULL, List_get(self->entities, param1), "active")) {
-		if (any_to_num(dyn_get_site(&_dx91, NULL, List_get(self->entities, param1), "statedelay")) <= 0) {
+		if (dyn_num_site(&_dx91, NULL, List_get(self->entities, param1), "statedelay") <= 0) {
 			_loc4_ = dyn_get_site(&_dx92, NULL, List_get(self->entities, param1), "type");
 			if (any_strict_eq(any_num(0), _loc4_)) {
 				if (any_eq(dyn_get_site(&_dx93, NULL, List_get(self->entities, param1), "state"), any_num(0))) {
 				}
 			}
 		} else {
-			_t1 = any_to_num(dyn_get_site(&_dx94, NULL, List_get(self->entities, param1), "statedelay")), dyn_set_site(&_dx94, NULL, List_get(self->entities, param1), "statedelay", any_num(((+(any_to_num(dyn_get_site(&_dx94, NULL, List_get(self->entities, param1), "statedelay")))) - 1))), _t1;
-			if (any_to_num(dyn_get_site(&_dx95, NULL, List_get(self->entities, param1), "statedelay")) < 0) {
+			_t1 = dyn_num_site(&_dx94, NULL, List_get(self->entities, param1), "statedelay"), dyn_set_site(&_dx94, NULL, List_get(self->entities, param1), "statedelay", any_num(((+(dyn_num_site(&_dx94, NULL, List_get(self->entities, param1), "statedelay"))) - 1))), _t1;
+			if (dyn_num_site(&_dx95, NULL, List_get(self->entities, param1), "statedelay") < 0) {
 				dyn_set_site(&_dx96, NULL, List_get(self->entities, param1), "statedelay", any_num(0));
 			}
 		}
@@ -561,12 +561,12 @@ void entityclass_animateentities(entityclass *self, gameclass *param1, int32_t p
 	Number _t1;
 	AS3_SELF(self);
 	if (dyn_bool_site(&_dx97, NULL, List_get(self->entities, param2), "active")) {
-		if (any_to_num(dyn_get_site(&_dx98, NULL, List_get(self->entities, param2), "statedelay")) <= 0) {
+		if (dyn_num_site(&_dx98, NULL, List_get(self->entities, param2), "statedelay") <= 0) {
 			_loc3_ = dyn_get_site(&_dx99, NULL, List_get(self->entities, param2), "type");
 			dyn_set_site(&_dx101, NULL, List_get(self->entities, param2), "drawframe", dyn_get_site(&_dx100, NULL, List_get(self->entities, param2), "tile"));
 		} else {
-			_t1 = any_to_num(dyn_get_site(&_dx102, NULL, List_get(self->entities, param2), "statedelay")), dyn_set_site(&_dx102, NULL, List_get(self->entities, param2), "statedelay", any_num(((+(any_to_num(dyn_get_site(&_dx102, NULL, List_get(self->entities, param2), "statedelay")))) - 1))), _t1;
-			if (any_to_num(dyn_get_site(&_dx103, NULL, List_get(self->entities, param2), "statedelay")) < 0) {
+			_t1 = dyn_num_site(&_dx102, NULL, List_get(self->entities, param2), "statedelay"), dyn_set_site(&_dx102, NULL, List_get(self->entities, param2), "statedelay", any_num(((+(dyn_num_site(&_dx102, NULL, List_get(self->entities, param2), "statedelay"))) - 1))), _t1;
+			if (dyn_num_site(&_dx103, NULL, List_get(self->entities, param2), "statedelay") < 0) {
 				dyn_set_site(&_dx104, NULL, List_get(self->entities, param2), "statedelay", any_num(0));
 			}
 		}
@@ -628,13 +628,13 @@ bool entityclass_entitycollide(entityclass *self, int32_t param1, int32_t param2
 	AS3_SELF(self);
 	self->tempx = AS3_INT(any_to_num(any_add(dyn_get_site(&_dx107, NULL, List_get(self->entities, param1), "xp"), dyn_get_site(&_dx108, NULL, List_get(self->entities, param1), "cx"))));
 	self->tempy = AS3_INT(any_to_num(any_add(dyn_get_site(&_dx109, NULL, List_get(self->entities, param1), "yp"), dyn_get_site(&_dx110, NULL, List_get(self->entities, param1), "cy"))));
-	self->tempw = AS3_INT(any_to_num(dyn_get_site(&_dx111, NULL, List_get(self->entities, param1), "w")));
-	self->temph = AS3_INT(any_to_num(dyn_get_site(&_dx112, NULL, List_get(self->entities, param1), "h")));
+	self->tempw = AS3_INT(dyn_num_site(&_dx111, NULL, List_get(self->entities, param1), "w"));
+	self->temph = AS3_INT(dyn_num_site(&_dx112, NULL, List_get(self->entities, param1), "h"));
 	entityclass_rectset((entityclass *)self, self->tempx, self->tempy, self->tempw, self->temph);
 	self->tempx = AS3_INT(any_to_num(any_add(dyn_get_site(&_dx113, NULL, List_get(self->entities, param2), "xp"), dyn_get_site(&_dx114, NULL, List_get(self->entities, param2), "cx"))));
 	self->tempy = AS3_INT(any_to_num(any_add(dyn_get_site(&_dx115, NULL, List_get(self->entities, param2), "yp"), dyn_get_site(&_dx116, NULL, List_get(self->entities, param2), "cy"))));
-	self->tempw = AS3_INT(any_to_num(dyn_get_site(&_dx117, NULL, List_get(self->entities, param2), "w")));
-	self->temph = AS3_INT(any_to_num(dyn_get_site(&_dx118, NULL, List_get(self->entities, param2), "h")));
+	self->tempw = AS3_INT(dyn_num_site(&_dx117, NULL, List_get(self->entities, param2), "w"));
+	self->temph = AS3_INT(dyn_num_site(&_dx118, NULL, List_get(self->entities, param2), "h"));
 	entityclass_rect2set((entityclass *)self, self->tempx, self->tempy, self->tempw, self->temph);
 	if (Rectangle_intersects((Rectangle *)self->temprect, (const Rectangle *)self->temprect2)) {
 		return true;
@@ -652,8 +652,8 @@ bool entityclass_checkdamage(entityclass *self)
 		if (any_eq(dyn_get_site(&_dx119, NULL, List_get(self->entities, self->i), "rule"), any_num(0))) {
 			self->tempx = AS3_INT(any_to_num(any_add(dyn_get_site(&_dx120, NULL, List_get(self->entities, self->i), "xp"), dyn_get_site(&_dx121, NULL, List_get(self->entities, self->i), "cx"))));
 			self->tempy = AS3_INT(any_to_num(any_add(dyn_get_site(&_dx122, NULL, List_get(self->entities, self->i), "yp"), dyn_get_site(&_dx123, NULL, List_get(self->entities, self->i), "cy"))));
-			self->tempw = AS3_INT(any_to_num(dyn_get_site(&_dx124, NULL, List_get(self->entities, self->i), "w")));
-			self->temph = AS3_INT(any_to_num(dyn_get_site(&_dx125, NULL, List_get(self->entities, self->i), "h")));
+			self->tempw = AS3_INT(dyn_num_site(&_dx124, NULL, List_get(self->entities, self->i), "w"));
+			self->temph = AS3_INT(dyn_num_site(&_dx125, NULL, List_get(self->entities, self->i), "h"));
 			entityclass_rectset((entityclass *)self, self->tempx, self->tempy, self->tempw, self->temph);
 			self->j = 0;
 			while (self->j < self->nblocks) {
@@ -680,15 +680,15 @@ int32_t entityclass_checktrigger(entityclass *self)
 		if (any_eq(dyn_get_site(&_dx130, NULL, List_get(self->entities, self->i), "rule"), any_num(0))) {
 			self->tempx = AS3_INT(any_to_num(any_add(dyn_get_site(&_dx131, NULL, List_get(self->entities, self->i), "xp"), dyn_get_site(&_dx132, NULL, List_get(self->entities, self->i), "cx"))));
 			self->tempy = AS3_INT(any_to_num(any_add(dyn_get_site(&_dx133, NULL, List_get(self->entities, self->i), "yp"), dyn_get_site(&_dx134, NULL, List_get(self->entities, self->i), "cy"))));
-			self->tempw = AS3_INT(any_to_num(dyn_get_site(&_dx135, NULL, List_get(self->entities, self->i), "w")));
-			self->temph = AS3_INT(any_to_num(dyn_get_site(&_dx136, NULL, List_get(self->entities, self->i), "h")));
+			self->tempw = AS3_INT(dyn_num_site(&_dx135, NULL, List_get(self->entities, self->i), "w"));
+			self->temph = AS3_INT(dyn_num_site(&_dx136, NULL, List_get(self->entities, self->i), "h"));
 			entityclass_rectset((entityclass *)self, self->tempx, self->tempy, self->tempw, self->temph);
 			self->j = 0;
 			while (self->j < self->nblocks) {
 				if (any_eq(dyn_get_site(&_dx137, NULL, List_get(self->blocks, self->j), "type"), any_num(entityclass_TRIGGER)) && dyn_bool_site(&_dx138, NULL, List_get(self->blocks, self->j), "active")) {
 					if (any_to_bool(dyn_callv_site(&_dx140, NULL, dyn_get_site(&_dx139, NULL, List_get(self->blocks, self->j), "rect"), "intersects", 1, (Any[]){any_rect(self->temprect)}))) {
-						self->activetrigger = AS3_INT(any_to_num(dyn_get_site(&_dx141, NULL, List_get(self->blocks, self->j), "trigger")));
-						return AS3_INT(any_to_num(dyn_get_site(&_dx142, NULL, List_get(self->blocks, self->j), "trigger")));
+						self->activetrigger = AS3_INT(dyn_num_site(&_dx141, NULL, List_get(self->blocks, self->j), "trigger"));
+						return AS3_INT(dyn_num_site(&_dx142, NULL, List_get(self->blocks, self->j), "trigger"));
 						break;
 					}
 				}
@@ -792,8 +792,8 @@ bool entityclass_entitycollidefloor(entityclass *self, mapclass *param1, int32_t
 	AS3_SELF(self);
 	self->tempx = AS3_INT(any_to_num(any_add(dyn_get_site(&_dx147, NULL, List_get(self->entities, param2), "xp"), dyn_get_site(&_dx148, NULL, List_get(self->entities, param2), "cx"))));
 	self->tempy = AS3_INT(any_to_num(any_add(any_add(dyn_get_site(&_dx149, NULL, List_get(self->entities, param2), "yp"), dyn_get_site(&_dx150, NULL, List_get(self->entities, param2), "cy")), any_num(1))));
-	self->tempw = AS3_INT(any_to_num(dyn_get_site(&_dx151, NULL, List_get(self->entities, param2), "w")));
-	self->temph = AS3_INT(any_to_num(dyn_get_site(&_dx152, NULL, List_get(self->entities, param2), "h")));
+	self->tempw = AS3_INT(dyn_num_site(&_dx151, NULL, List_get(self->entities, param2), "w"));
+	self->temph = AS3_INT(dyn_num_site(&_dx152, NULL, List_get(self->entities, param2), "h"));
 	entityclass_rectset((entityclass *)self, self->tempx, self->tempy, self->tempw, self->temph);
 	if (entityclass_checkwall((entityclass *)self, param1)) {
 		return true;
@@ -811,19 +811,19 @@ bool entityclass_testwallsx(entityclass *self, mapclass *param1, int32_t param2,
 	AS3_SELF(self);
 	self->tempx = AS3_INT(any_to_num(any_add(any_num(param3), dyn_get_site(&_dx153, NULL, List_get(self->entities, param2), "cx"))));
 	self->tempy = AS3_INT(any_to_num(any_add(any_num(param4), dyn_get_site(&_dx154, NULL, List_get(self->entities, param2), "cy"))));
-	self->tempw = AS3_INT(any_to_num(dyn_get_site(&_dx155, NULL, List_get(self->entities, param2), "w")));
-	self->temph = AS3_INT(any_to_num(dyn_get_site(&_dx156, NULL, List_get(self->entities, param2), "h")));
+	self->tempw = AS3_INT(dyn_num_site(&_dx155, NULL, List_get(self->entities, param2), "w"));
+	self->temph = AS3_INT(dyn_num_site(&_dx156, NULL, List_get(self->entities, param2), "h"));
 	entityclass_rectset((entityclass *)self, self->tempx, self->tempy, self->tempw, self->temph);
 	if (entityclass_checkwall((entityclass *)self, param1)) {
-		if (any_to_num(dyn_get_site(&_dx157, NULL, List_get(self->entities, param2), "vx")) > 1) {
-			_t1 = any_to_num(dyn_get_site(&_dx158, NULL, List_get(self->entities, param2), "vx")), dyn_set_site(&_dx158, NULL, List_get(self->entities, param2), "vx", any_num(((+(any_to_num(dyn_get_site(&_dx158, NULL, List_get(self->entities, param2), "vx")))) - 1))), _t1;
+		if (dyn_num_site(&_dx157, NULL, List_get(self->entities, param2), "vx") > 1) {
+			_t1 = dyn_num_site(&_dx158, NULL, List_get(self->entities, param2), "vx"), dyn_set_site(&_dx158, NULL, List_get(self->entities, param2), "vx", any_num(((+(dyn_num_site(&_dx158, NULL, List_get(self->entities, param2), "vx"))) - 1))), _t1;
 			_t2 = List_get(self->entities, param2), dyn_set_site(&_dx161, NULL, _t2, "newxp", any_num(AS3_INT(any_to_num(any_add(dyn_get_site(&_dx159, NULL, List_get(self->entities, param2), "xp"), dyn_get_site(&_dx160, NULL, List_get(self->entities, param2), "vx"))))));
-			return entityclass_testwallsx((entityclass *)self, param1, param2, AS3_INT(any_to_num(dyn_get_site(&_dx162, NULL, List_get(self->entities, param2), "newxp"))), AS3_INT(any_to_num(dyn_get_site(&_dx163, NULL, List_get(self->entities, param2), "yp"))));
+			return entityclass_testwallsx((entityclass *)self, param1, param2, AS3_INT(dyn_num_site(&_dx162, NULL, List_get(self->entities, param2), "newxp")), AS3_INT(dyn_num_site(&_dx163, NULL, List_get(self->entities, param2), "yp")));
 		}
-		if (any_to_num(dyn_get_site(&_dx164, NULL, List_get(self->entities, param2), "vx")) < (-1)) {
-			_t3 = any_to_num(dyn_get_site(&_dx165, NULL, List_get(self->entities, param2), "vx")), dyn_set_site(&_dx165, NULL, List_get(self->entities, param2), "vx", any_num(((+(any_to_num(dyn_get_site(&_dx165, NULL, List_get(self->entities, param2), "vx")))) + 1))), _t3;
+		if (dyn_num_site(&_dx164, NULL, List_get(self->entities, param2), "vx") < (-1)) {
+			_t3 = dyn_num_site(&_dx165, NULL, List_get(self->entities, param2), "vx"), dyn_set_site(&_dx165, NULL, List_get(self->entities, param2), "vx", any_num(((+(dyn_num_site(&_dx165, NULL, List_get(self->entities, param2), "vx"))) + 1))), _t3;
 			_t4 = List_get(self->entities, param2), dyn_set_site(&_dx168, NULL, _t4, "newxp", any_num(AS3_INT(any_to_num(any_add(dyn_get_site(&_dx166, NULL, List_get(self->entities, param2), "xp"), dyn_get_site(&_dx167, NULL, List_get(self->entities, param2), "vx"))))));
-			return entityclass_testwallsx((entityclass *)self, param1, param2, AS3_INT(any_to_num(dyn_get_site(&_dx169, NULL, List_get(self->entities, param2), "newxp"))), AS3_INT(any_to_num(dyn_get_site(&_dx170, NULL, List_get(self->entities, param2), "yp"))));
+			return entityclass_testwallsx((entityclass *)self, param1, param2, AS3_INT(dyn_num_site(&_dx169, NULL, List_get(self->entities, param2), "newxp")), AS3_INT(dyn_num_site(&_dx170, NULL, List_get(self->entities, param2), "yp")));
 		}
 		dyn_set_site(&_dx171, NULL, List_get(self->entities, param2), "vx", any_num(0));
 		return false;
@@ -841,19 +841,19 @@ bool entityclass_testwallsy(entityclass *self, mapclass *param1, int32_t param2,
 	AS3_SELF(self);
 	self->tempx = AS3_INT(any_to_num(any_add(any_num(param3), dyn_get_site(&_dx172, NULL, List_get(self->entities, param2), "cx"))));
 	self->tempy = AS3_INT(any_to_num(any_add(any_num(param4), dyn_get_site(&_dx173, NULL, List_get(self->entities, param2), "cy"))));
-	self->tempw = AS3_INT(any_to_num(dyn_get_site(&_dx174, NULL, List_get(self->entities, param2), "w")));
-	self->temph = AS3_INT(any_to_num(dyn_get_site(&_dx175, NULL, List_get(self->entities, param2), "h")));
+	self->tempw = AS3_INT(dyn_num_site(&_dx174, NULL, List_get(self->entities, param2), "w"));
+	self->temph = AS3_INT(dyn_num_site(&_dx175, NULL, List_get(self->entities, param2), "h"));
 	entityclass_rectset((entityclass *)self, self->tempx, self->tempy, self->tempw, self->temph);
 	if (entityclass_checkwall((entityclass *)self, param1)) {
-		if (any_to_num(dyn_get_site(&_dx176, NULL, List_get(self->entities, param2), "vy")) > 1) {
-			_t1 = any_to_num(dyn_get_site(&_dx177, NULL, List_get(self->entities, param2), "vy")), dyn_set_site(&_dx177, NULL, List_get(self->entities, param2), "vy", any_num(((+(any_to_num(dyn_get_site(&_dx177, NULL, List_get(self->entities, param2), "vy")))) - 1))), _t1;
+		if (dyn_num_site(&_dx176, NULL, List_get(self->entities, param2), "vy") > 1) {
+			_t1 = dyn_num_site(&_dx177, NULL, List_get(self->entities, param2), "vy"), dyn_set_site(&_dx177, NULL, List_get(self->entities, param2), "vy", any_num(((+(dyn_num_site(&_dx177, NULL, List_get(self->entities, param2), "vy"))) - 1))), _t1;
 			_t2 = List_get(self->entities, param2), dyn_set_site(&_dx180, NULL, _t2, "newyp", any_num(AS3_INT(any_to_num(any_add(dyn_get_site(&_dx178, NULL, List_get(self->entities, param2), "yp"), dyn_get_site(&_dx179, NULL, List_get(self->entities, param2), "vy"))))));
-			return entityclass_testwallsy((entityclass *)self, param1, param2, AS3_INT(any_to_num(dyn_get_site(&_dx181, NULL, List_get(self->entities, param2), "xp"))), AS3_INT(any_to_num(dyn_get_site(&_dx182, NULL, List_get(self->entities, param2), "newyp"))));
+			return entityclass_testwallsy((entityclass *)self, param1, param2, AS3_INT(dyn_num_site(&_dx181, NULL, List_get(self->entities, param2), "xp")), AS3_INT(dyn_num_site(&_dx182, NULL, List_get(self->entities, param2), "newyp")));
 		}
-		if (any_to_num(dyn_get_site(&_dx183, NULL, List_get(self->entities, param2), "vy")) < (-1)) {
-			_t3 = any_to_num(dyn_get_site(&_dx184, NULL, List_get(self->entities, param2), "vy")), dyn_set_site(&_dx184, NULL, List_get(self->entities, param2), "vy", any_num(((+(any_to_num(dyn_get_site(&_dx184, NULL, List_get(self->entities, param2), "vy")))) + 1))), _t3;
+		if (dyn_num_site(&_dx183, NULL, List_get(self->entities, param2), "vy") < (-1)) {
+			_t3 = dyn_num_site(&_dx184, NULL, List_get(self->entities, param2), "vy"), dyn_set_site(&_dx184, NULL, List_get(self->entities, param2), "vy", any_num(((+(dyn_num_site(&_dx184, NULL, List_get(self->entities, param2), "vy"))) + 1))), _t3;
 			_t4 = List_get(self->entities, param2), dyn_set_site(&_dx187, NULL, _t4, "newyp", any_num(AS3_INT(any_to_num(any_add(dyn_get_site(&_dx185, NULL, List_get(self->entities, param2), "yp"), dyn_get_site(&_dx186, NULL, List_get(self->entities, param2), "vy"))))));
-			return entityclass_testwallsy((entityclass *)self, param1, param2, AS3_INT(any_to_num(dyn_get_site(&_dx188, NULL, List_get(self->entities, param2), "xp"))), AS3_INT(any_to_num(dyn_get_site(&_dx189, NULL, List_get(self->entities, param2), "newyp"))));
+			return entityclass_testwallsy((entityclass *)self, param1, param2, AS3_INT(dyn_num_site(&_dx188, NULL, List_get(self->entities, param2), "xp")), AS3_INT(dyn_num_site(&_dx189, NULL, List_get(self->entities, param2), "newyp")));
 		}
 		dyn_set_site(&_dx190, NULL, List_get(self->entities, param2), "vy", any_num(0));
 		return false;
@@ -865,34 +865,34 @@ bool entityclass_testwallsy(entityclass *self, mapclass *param1, int32_t param2,
 void entityclass_applyfriction(entityclass *self, int32_t param1, Number param2, Number param3)
 {
 	AS3_SELF(self);
-	if (any_to_num(dyn_get_site(&_dx191, NULL, List_get(self->entities, param1), "vx")) > 0) {
-		dyn_set_site(&_dx192, NULL, List_get(self->entities, param1), "vx", any_num((any_to_num(dyn_get_site(&_dx192, NULL, List_get(self->entities, param1), "vx")) - param2)));
+	if (dyn_num_site(&_dx191, NULL, List_get(self->entities, param1), "vx") > 0) {
+		dyn_set_site(&_dx192, NULL, List_get(self->entities, param1), "vx", any_num((dyn_num_site(&_dx192, NULL, List_get(self->entities, param1), "vx") - param2)));
 	}
-	if (any_to_num(dyn_get_site(&_dx193, NULL, List_get(self->entities, param1), "vx")) < 0) {
+	if (dyn_num_site(&_dx193, NULL, List_get(self->entities, param1), "vx") < 0) {
 		dyn_set_site(&_dx194, NULL, List_get(self->entities, param1), "vx", any_add(dyn_get_site(&_dx194, NULL, List_get(self->entities, param1), "vx"), any_num(param2)));
 	}
-	if (any_to_num(dyn_get_site(&_dx195, NULL, List_get(self->entities, param1), "vy")) > 0) {
-		dyn_set_site(&_dx196, NULL, List_get(self->entities, param1), "vy", any_num((any_to_num(dyn_get_site(&_dx196, NULL, List_get(self->entities, param1), "vy")) - param3)));
+	if (dyn_num_site(&_dx195, NULL, List_get(self->entities, param1), "vy") > 0) {
+		dyn_set_site(&_dx196, NULL, List_get(self->entities, param1), "vy", any_num((dyn_num_site(&_dx196, NULL, List_get(self->entities, param1), "vy") - param3)));
 	}
-	if (any_to_num(dyn_get_site(&_dx197, NULL, List_get(self->entities, param1), "vy")) < 0) {
+	if (dyn_num_site(&_dx197, NULL, List_get(self->entities, param1), "vy") < 0) {
 		dyn_set_site(&_dx198, NULL, List_get(self->entities, param1), "vy", any_add(dyn_get_site(&_dx198, NULL, List_get(self->entities, param1), "vy"), any_num(param3)));
 	}
-	if (any_to_num(dyn_get_site(&_dx199, NULL, List_get(self->entities, param1), "vy")) > 4) {
+	if (dyn_num_site(&_dx199, NULL, List_get(self->entities, param1), "vy") > 4) {
 		dyn_set_site(&_dx200, NULL, List_get(self->entities, param1), "vy", any_num(4));
 	}
-	if (any_to_num(dyn_get_site(&_dx201, NULL, List_get(self->entities, param1), "vy")) < (-4)) {
+	if (dyn_num_site(&_dx201, NULL, List_get(self->entities, param1), "vy") < (-4)) {
 		dyn_set_site(&_dx202, NULL, List_get(self->entities, param1), "vy", any_num((-4)));
 	}
-	if (any_to_num(dyn_get_site(&_dx203, NULL, List_get(self->entities, param1), "vx")) > 4) {
+	if (dyn_num_site(&_dx203, NULL, List_get(self->entities, param1), "vx") > 4) {
 		dyn_set_site(&_dx204, NULL, List_get(self->entities, param1), "vx", any_num(4));
 	}
-	if (any_to_num(dyn_get_site(&_dx205, NULL, List_get(self->entities, param1), "vx")) < (-4)) {
+	if (dyn_num_site(&_dx205, NULL, List_get(self->entities, param1), "vx") < (-4)) {
 		dyn_set_site(&_dx206, NULL, List_get(self->entities, param1), "vx", any_num((-4)));
 	}
-	if (Math_abs(any_to_num(dyn_get_site(&_dx207, NULL, List_get(self->entities, param1), "vx"))) <= param2) {
+	if (Math_abs(dyn_num_site(&_dx207, NULL, List_get(self->entities, param1), "vx")) <= param2) {
 		dyn_set_site(&_dx208, NULL, List_get(self->entities, param1), "vx", any_num(0));
 	}
-	if (Math_abs(any_to_num(dyn_get_site(&_dx209, NULL, List_get(self->entities, param1), "vy"))) <= param3) {
+	if (Math_abs(dyn_num_site(&_dx209, NULL, List_get(self->entities, param1), "vy")) <= param3) {
 		dyn_set_site(&_dx210, NULL, List_get(self->entities, param1), "vy", any_num(0));
 	}
 }

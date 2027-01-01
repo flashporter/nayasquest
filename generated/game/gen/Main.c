@@ -1089,19 +1089,19 @@ void Main_editorinput(Main *self, KeyPoll *param1, graphicsclass *param2, mapcla
 		if (KeyPoll_isDown((KeyPoll *)param1, 16)) {
 			if (dyn_bool_site(&_dx7, &Main_class, List_get(AS3_NN(graphicsclass *, param2)->textbox, 0), "active")) {
 				if (KeyPoll_isDown((KeyPoll *)param1, 73)) {
-					dyn_set_site(&_dx8, &Main_class, List_get(AS3_NN(graphicsclass *, param2)->textbox, 0), "yp", any_num((any_to_num(dyn_get_site(&_dx8, &Main_class, List_get(AS3_NN(graphicsclass *, param2)->textbox, 0), "yp")) - 4)));
+					dyn_set_site(&_dx8, &Main_class, List_get(AS3_NN(graphicsclass *, param2)->textbox, 0), "yp", any_num((dyn_num_site(&_dx8, &Main_class, List_get(AS3_NN(graphicsclass *, param2)->textbox, 0), "yp") - 4)));
 					AS3_NN(gameclass *, param4)->keydelay = 4;
 				} else if (KeyPoll_isDown((KeyPoll *)param1, 75)) {
 					dyn_set_site(&_dx9, &Main_class, List_get(AS3_NN(graphicsclass *, param2)->textbox, 0), "yp", any_add(dyn_get_site(&_dx9, &Main_class, List_get(AS3_NN(graphicsclass *, param2)->textbox, 0), "yp"), any_num(4)));
 					AS3_NN(gameclass *, param4)->keydelay = 4;
 				} else if (KeyPoll_isDown((KeyPoll *)param1, 74)) {
-					dyn_set_site(&_dx10, &Main_class, List_get(AS3_NN(graphicsclass *, param2)->textbox, 0), "xp", any_num((any_to_num(dyn_get_site(&_dx10, &Main_class, List_get(AS3_NN(graphicsclass *, param2)->textbox, 0), "xp")) - 4)));
+					dyn_set_site(&_dx10, &Main_class, List_get(AS3_NN(graphicsclass *, param2)->textbox, 0), "xp", any_num((dyn_num_site(&_dx10, &Main_class, List_get(AS3_NN(graphicsclass *, param2)->textbox, 0), "xp") - 4)));
 					AS3_NN(gameclass *, param4)->keydelay = 4;
 				} else if (KeyPoll_isDown((KeyPoll *)param1, 76)) {
 					dyn_set_site(&_dx11, &Main_class, List_get(AS3_NN(graphicsclass *, param2)->textbox, 0), "xp", any_add(dyn_get_site(&_dx11, &Main_class, List_get(AS3_NN(graphicsclass *, param2)->textbox, 0), "xp"), any_num(4)));
 					AS3_NN(gameclass *, param4)->keydelay = 4;
 				} else if (KeyPoll_isDown((KeyPoll *)param1, 79)) {
-					dyn_set_site(&_dx13, &Main_class, List_get(AS3_NN(graphicsclass *, param2)->textbox, 0), "dir", any_num((1 - any_to_num(dyn_get_site(&_dx12, &Main_class, List_get(AS3_NN(graphicsclass *, param2)->textbox, 0), "dir")))));
+					dyn_set_site(&_dx13, &Main_class, List_get(AS3_NN(graphicsclass *, param2)->textbox, 0), "dir", any_num((1 - dyn_num_site(&_dx12, &Main_class, List_get(AS3_NN(graphicsclass *, param2)->textbox, 0), "dir"))));
 					AS3_NN(gameclass *, param4)->keydelay = 12;
 				} else if (KeyPoll_isDown((KeyPoll *)param1, 85)) {
 					AS3_NN(graphicsclass *, param2)->linewidth += 10;
