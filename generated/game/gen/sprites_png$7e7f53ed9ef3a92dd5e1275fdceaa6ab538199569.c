@@ -61,6 +61,7 @@ static const As3GcRef sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569_gcRe
 	{(uint16_t)offsetof(sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569, _filterLocBd), 0},
 	{(uint16_t)offsetof(sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569, _cacheBd), 0},
 	{(uint16_t)offsetof(sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569, _ct), 0},
+	{(uint16_t)offsetof(sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569, nativeProjection), 1},
 	{(uint16_t)offsetof(sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569, _hitBox), 0},
 	{(uint16_t)offsetof(sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569, holder), 0},
 	{(uint16_t)offsetof(sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569, _bitmapData), 0},
@@ -70,7 +71,7 @@ const As3Class sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569_class = {
 	"sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569", &Bitmap_class, (void *(*)(void))sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569_new,
 	.gvt = &sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569_gvt,
 	.gcRefs = sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 };
 
 sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569 *sprites_png$7e7f53ed9ef3a92dd5e1275fdceaa6ab538199569_new(void)

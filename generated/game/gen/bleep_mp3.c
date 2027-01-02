@@ -19,7 +19,7 @@ static const As3GcRef bleep_mp3_gcRefs[] = {
 	{(uint16_t)offsetof(bleep_mp3, _dispatchTarget), 1},
 	{(uint16_t)offsetof(bleep_mp3, _pcm), 0},
 	{(uint16_t)offsetof(bleep_mp3, url), 0},
-	{(uint16_t)offsetof(bleep_mp3, id3), 1},
+	{(uint16_t)offsetof(bleep_mp3, id3), 0},
 };
 const As3Class bleep_mp3_class = {
 	"bleep_mp3", &Sound_class, (void *(*)(void))bleep_mp3_new,

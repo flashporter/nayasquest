@@ -61,6 +61,7 @@ static const As3GcRef font_png_gcRefs[] = {
 	{(uint16_t)offsetof(font_png, _filterLocBd), 0},
 	{(uint16_t)offsetof(font_png, _cacheBd), 0},
 	{(uint16_t)offsetof(font_png, _ct), 0},
+	{(uint16_t)offsetof(font_png, nativeProjection), 1},
 	{(uint16_t)offsetof(font_png, _hitBox), 0},
 	{(uint16_t)offsetof(font_png, holder), 0},
 	{(uint16_t)offsetof(font_png, _bitmapData), 0},
@@ -70,7 +71,7 @@ const As3Class font_png_class = {
 	"font_png", &Bitmap_class, (void *(*)(void))font_png_new,
 	.gvt = &font_png_gvt,
 	.gcRefs = font_png_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 };
 
 font_png *font_png_new(void)

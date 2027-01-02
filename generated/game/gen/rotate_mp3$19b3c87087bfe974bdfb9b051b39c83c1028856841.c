@@ -19,7 +19,7 @@ static const As3GcRef rotate_mp3$19b3c87087bfe974bdfb9b051b39c83c1028856841_gcRe
 	{(uint16_t)offsetof(rotate_mp3$19b3c87087bfe974bdfb9b051b39c83c1028856841, _dispatchTarget), 1},
 	{(uint16_t)offsetof(rotate_mp3$19b3c87087bfe974bdfb9b051b39c83c1028856841, _pcm), 0},
 	{(uint16_t)offsetof(rotate_mp3$19b3c87087bfe974bdfb9b051b39c83c1028856841, url), 0},
-	{(uint16_t)offsetof(rotate_mp3$19b3c87087bfe974bdfb9b051b39c83c1028856841, id3), 1},
+	{(uint16_t)offsetof(rotate_mp3$19b3c87087bfe974bdfb9b051b39c83c1028856841, id3), 0},
 };
 const As3Class rotate_mp3$19b3c87087bfe974bdfb9b051b39c83c1028856841_class = {
 	"rotate_mp3$19b3c87087bfe974bdfb9b051b39c83c1028856841", &Sound_class, (void *(*)(void))rotate_mp3$19b3c87087bfe974bdfb9b051b39c83c1028856841_new,

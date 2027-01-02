@@ -19,7 +19,7 @@ static const As3GcRef _3_early_level__mp3$4a81e739042a6fdbc7c9e78abb5cf197_54754
 	{(uint16_t)offsetof(_3_early_level__mp3$4a81e739042a6fdbc7c9e78abb5cf197_547544006, _dispatchTarget), 1},
 	{(uint16_t)offsetof(_3_early_level__mp3$4a81e739042a6fdbc7c9e78abb5cf197_547544006, _pcm), 0},
 	{(uint16_t)offsetof(_3_early_level__mp3$4a81e739042a6fdbc7c9e78abb5cf197_547544006, url), 0},
-	{(uint16_t)offsetof(_3_early_level__mp3$4a81e739042a6fdbc7c9e78abb5cf197_547544006, id3), 1},
+	{(uint16_t)offsetof(_3_early_level__mp3$4a81e739042a6fdbc7c9e78abb5cf197_547544006, id3), 0},
 };
 const As3Class _3_early_level__mp3$4a81e739042a6fdbc7c9e78abb5cf197_547544006_class = {
 	"_3_early_level__mp3$4a81e739042a6fdbc7c9e78abb5cf197_547544006", &Sound_class, (void *(*)(void))_3_early_level__mp3$4a81e739042a6fdbc7c9e78abb5cf197_547544006_new,

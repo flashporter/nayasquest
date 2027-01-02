@@ -61,6 +61,7 @@ static const As3GcRef chooseorientation_png$bc549fcf1c736ea272b4063878e8f0e36935
 	{(uint16_t)offsetof(chooseorientation_png$bc549fcf1c736ea272b4063878e8f0e3693528996, _filterLocBd), 0},
 	{(uint16_t)offsetof(chooseorientation_png$bc549fcf1c736ea272b4063878e8f0e3693528996, _cacheBd), 0},
 	{(uint16_t)offsetof(chooseorientation_png$bc549fcf1c736ea272b4063878e8f0e3693528996, _ct), 0},
+	{(uint16_t)offsetof(chooseorientation_png$bc549fcf1c736ea272b4063878e8f0e3693528996, nativeProjection), 1},
 	{(uint16_t)offsetof(chooseorientation_png$bc549fcf1c736ea272b4063878e8f0e3693528996, _hitBox), 0},
 	{(uint16_t)offsetof(chooseorientation_png$bc549fcf1c736ea272b4063878e8f0e3693528996, holder), 0},
 	{(uint16_t)offsetof(chooseorientation_png$bc549fcf1c736ea272b4063878e8f0e3693528996, _bitmapData), 0},
@@ -70,7 +71,7 @@ const As3Class chooseorientation_png$bc549fcf1c736ea272b4063878e8f0e3693528996_c
 	"chooseorientation_png$bc549fcf1c736ea272b4063878e8f0e3693528996", &Bitmap_class, (void *(*)(void))chooseorientation_png$bc549fcf1c736ea272b4063878e8f0e3693528996_new,
 	.gvt = &chooseorientation_png$bc549fcf1c736ea272b4063878e8f0e3693528996_gvt,
 	.gcRefs = chooseorientation_png$bc549fcf1c736ea272b4063878e8f0e3693528996_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 };
 
 chooseorientation_png$bc549fcf1c736ea272b4063878e8f0e3693528996 *chooseorientation_png$bc549fcf1c736ea272b4063878e8f0e3693528996_new(void)

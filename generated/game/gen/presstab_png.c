@@ -61,6 +61,7 @@ static const As3GcRef presstab_png_gcRefs[] = {
 	{(uint16_t)offsetof(presstab_png, _filterLocBd), 0},
 	{(uint16_t)offsetof(presstab_png, _cacheBd), 0},
 	{(uint16_t)offsetof(presstab_png, _ct), 0},
+	{(uint16_t)offsetof(presstab_png, nativeProjection), 1},
 	{(uint16_t)offsetof(presstab_png, _hitBox), 0},
 	{(uint16_t)offsetof(presstab_png, holder), 0},
 	{(uint16_t)offsetof(presstab_png, _bitmapData), 0},
@@ -70,7 +71,7 @@ const As3Class presstab_png_class = {
 	"presstab_png", &Bitmap_class, (void *(*)(void))presstab_png_new,
 	.gvt = &presstab_png_gvt,
 	.gcRefs = presstab_png_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 };
 
 presstab_png *presstab_png_new(void)

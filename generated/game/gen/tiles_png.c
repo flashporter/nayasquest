@@ -61,6 +61,7 @@ static const As3GcRef tiles_png_gcRefs[] = {
 	{(uint16_t)offsetof(tiles_png, _filterLocBd), 0},
 	{(uint16_t)offsetof(tiles_png, _cacheBd), 0},
 	{(uint16_t)offsetof(tiles_png, _ct), 0},
+	{(uint16_t)offsetof(tiles_png, nativeProjection), 1},
 	{(uint16_t)offsetof(tiles_png, _hitBox), 0},
 	{(uint16_t)offsetof(tiles_png, holder), 0},
 	{(uint16_t)offsetof(tiles_png, _bitmapData), 0},
@@ -70,7 +71,7 @@ const As3Class tiles_png_class = {
 	"tiles_png", &Bitmap_class, (void *(*)(void))tiles_png_new,
 	.gvt = &tiles_png_gvt,
 	.gcRefs = tiles_png_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 };
 
 tiles_png *tiles_png_new(void)

@@ -85,6 +85,7 @@ static const As3GcRef Main_gcRefs[] = {
 	{(uint16_t)offsetof(Main, _filterLocBd), 0},
 	{(uint16_t)offsetof(Main, _cacheBd), 0},
 	{(uint16_t)offsetof(Main, _ct), 0},
+	{(uint16_t)offsetof(Main, nativeProjection), 1},
 	{(uint16_t)offsetof(Main, _hitBox), 0},
 	{(uint16_t)offsetof(Main, holder), 0},
 	{(uint16_t)offsetof(Main, focusRect), 1},
@@ -173,7 +174,7 @@ const As3Class Main_class = {
 	"Main", &Sprite_class, (void *(*)(void))Main_new,
 	.gvt = &Main_gvt,
 	.gcRefs = Main_gcRefs,
-	.gcRefCount = 102,
+	.gcRefCount = 103,
 };
 
 Main *Main_new(void)
@@ -2658,10 +2659,8 @@ void Main_gameinit(Main *self, Event *param1)
 	Bitmap *_loc2_ = NULL;
 	ContextMenu *_loc4_ = NULL;
 	ContextMenuItem *_loc3_ = NULL;
-	const void *_t1;
-	SoundTransform *_t2;
-	graphicsclass *_t3;
-	graphicsclass *_t4;
+	graphicsclass *_t1;
+	graphicsclass *_t2;
 	AS3_SELF(self);
 	_loc2_ = NULL;
 	_loc4_ = NULL;
@@ -2676,7 +2675,7 @@ void Main_gameinit(Main *self, Event *param1)
 		AS3_STORE_WB_ANY(self->contextMenu, any_obj(_loc4_));
 		entityclass_init((entityclass *)self->obj);
 		AS3_STORE_FIELD(KeyPoll *, self, self->key, KeyPoll_new((DisplayObject *)DisplayObject_get_stage((DisplayObject *)self)));
-		_t1 = &SoundMixer_class, ((SoundMixer_inited ? (void)0 : SoundMixer_static_init()), SoundMixer_set_soundTransform((_t2 = SoundTransform_new(1, 0))));
+		(SoundMixer_inited ? (void)0 : SoundMixer_static_init()), SoundMixer_set_soundTransform(SoundTransform_new(1, 0));
 		AS3_NN(musicclass *, self->music)->currentsong = (-1);
 		AS3_NN(musicclass *, self->music)->musicfade = 0;
 		musicclass_initefchannels((musicclass *)self->music);
@@ -2836,7 +2835,7 @@ void Main_gameinit(Main *self, Event *param1)
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_image28, 0, NULL), &Bitmap_class);
 		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_addimage((graphicsclass *)self->gfx);
-		_t3 = self->gfx, AS3_STORE_FIELD(BitmapData *, AS3_NN(graphicsclass *, _t3), AS3_NN(graphicsclass *, _t3)->buffer, BitmapData_new(320, 240, false, 0));
+		_t1 = self->gfx, AS3_STORE_FIELD(BitmapData *, AS3_NN(graphicsclass *, _t1), AS3_NN(graphicsclass *, _t1)->buffer, BitmapData_new(320, 240, false, 0));
 		DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->gfx);
 		V_EventDispatcher_addEventListener(self->_timer, "timer", any_fn(self, (void *)Main_mainloop), false, 0, false);
 		Timer_start((Timer *)self->_timer);
@@ -2846,7 +2845,7 @@ void Main_gameinit(Main *self, Event *param1)
 		_loc2_ = AS3_ANY_TO(Bitmap *, as3_newv(self->im_bfont, 0, NULL), &Bitmap_class);
 		AS3_STORE_WB(BitmapData *, AS3_NN(graphicsclass *, self->gfx)->buffer, Bitmap_get_bitmapData(_loc2_));
 		graphicsclass_makebfont((graphicsclass *)self->gfx);
-		_t4 = self->gfx, AS3_STORE_FIELD(BitmapData *, AS3_NN(graphicsclass *, _t4), AS3_NN(graphicsclass *, _t4)->buffer, BitmapData_new(320, 240, false, 0));
+		_t2 = self->gfx, AS3_STORE_FIELD(BitmapData *, AS3_NN(graphicsclass *, _t2), AS3_NN(graphicsclass *, _t2)->buffer, BitmapData_new(320, 240, false, 0));
 		V_EventDispatcher_addEventListener(self, "enterFrame", any_fn(self, (void *)Main_lockedloop), false, 0, false);
 	}
 }
@@ -2931,26 +2930,20 @@ void Main_input(Main *self)
 
 void Main_logic(Main *self)
 {
-	const void *_t1;
-	SoundTransform *_t2;
-	int _s3;
-	int32_t _t4;
-	const void *_t5;
-	SoundTransform *_t6;
-	const void *_t7;
-	SoundTransform *_t8;
+	int _s1;
+	int32_t _t2;
 	AS3_SELF(self);
 	if (!(AS3_NN(gameclass *, self->game)->infocus)) {
 		if (AS3_NN(gameclass *, self->game)->globalsound > 0) {
 			AS3_NN(gameclass *, self->game)->globalsound = 0;
-			_t1 = &SoundMixer_class, ((SoundMixer_inited ? (void)0 : SoundMixer_static_init()), SoundMixer_set_soundTransform((_t2 = SoundTransform_new(0, 0))));
+			(SoundMixer_inited ? (void)0 : SoundMixer_static_init()), SoundMixer_set_soundTransform(SoundTransform_new(0, 0));
 		}
 		musicclass_processmusic((musicclass *)self->music);
 		(help_inited ? (void)0 : help_static_init()), help_updateglow();
 	} else {
-		_t4 = AS3_NN(gameclass *, self->game)->gamestate;
-		_s3 = (_t4 == self->TITLEMODE) ? 0 : (_t4 == self->GAMEMODE) ? 1 : (_t4 == self->EDITORMODE) ? 2 : -1;
-		switch (_s3) {
+		_t2 = AS3_NN(gameclass *, self->game)->gamestate;
+		_s1 = (_t2 == self->TITLEMODE) ? 0 : (_t2 == self->GAMEMODE) ? 1 : (_t2 == self->EDITORMODE) ? 2 : -1;
+		switch (_s1) {
 		case 0:
 			Main_titlelogic((Main *)self, self->key, self->gfx, self->map, self->game, self->obj, self->music);
 			break;
@@ -2977,12 +2970,12 @@ void Main_logic(Main *self)
 		if (AS3_NN(gameclass *, self->game)->muted) {
 			if (AS3_NN(gameclass *, self->game)->globalsound == 1) {
 				AS3_NN(gameclass *, self->game)->globalsound = 0;
-				_t5 = &SoundMixer_class, ((SoundMixer_inited ? (void)0 : SoundMixer_static_init()), SoundMixer_set_soundTransform((_t6 = SoundTransform_new(0, 0))));
+				(SoundMixer_inited ? (void)0 : SoundMixer_static_init()), SoundMixer_set_soundTransform(SoundTransform_new(0, 0));
 			}
 		}
 		if (!(AS3_NN(gameclass *, self->game)->muted) && (AS3_NN(gameclass *, self->game)->globalsound == 0)) {
 			AS3_NN(gameclass *, self->game)->globalsound = 1;
-			_t7 = &SoundMixer_class, ((SoundMixer_inited ? (void)0 : SoundMixer_static_init()), SoundMixer_set_soundTransform((_t8 = SoundTransform_new(1, 0))));
+			(SoundMixer_inited ? (void)0 : SoundMixer_static_init()), SoundMixer_set_soundTransform(SoundTransform_new(1, 0));
 		}
 	}
 }

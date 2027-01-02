@@ -61,6 +61,7 @@ static const As3GcRef compassrotate_png_gcRefs[] = {
 	{(uint16_t)offsetof(compassrotate_png, _filterLocBd), 0},
 	{(uint16_t)offsetof(compassrotate_png, _cacheBd), 0},
 	{(uint16_t)offsetof(compassrotate_png, _ct), 0},
+	{(uint16_t)offsetof(compassrotate_png, nativeProjection), 1},
 	{(uint16_t)offsetof(compassrotate_png, _hitBox), 0},
 	{(uint16_t)offsetof(compassrotate_png, holder), 0},
 	{(uint16_t)offsetof(compassrotate_png, _bitmapData), 0},
@@ -70,7 +71,7 @@ const As3Class compassrotate_png_class = {
 	"compassrotate_png", &Bitmap_class, (void *(*)(void))compassrotate_png_new,
 	.gvt = &compassrotate_png_gvt,
 	.gcRefs = compassrotate_png_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 };
 
 compassrotate_png *compassrotate_png_new(void)

@@ -61,6 +61,7 @@ static const As3GcRef compass_png$71e9fdac3843215fc95a99869cc33231102458221_gcRe
 	{(uint16_t)offsetof(compass_png$71e9fdac3843215fc95a99869cc33231102458221, _filterLocBd), 0},
 	{(uint16_t)offsetof(compass_png$71e9fdac3843215fc95a99869cc33231102458221, _cacheBd), 0},
 	{(uint16_t)offsetof(compass_png$71e9fdac3843215fc95a99869cc33231102458221, _ct), 0},
+	{(uint16_t)offsetof(compass_png$71e9fdac3843215fc95a99869cc33231102458221, nativeProjection), 1},
 	{(uint16_t)offsetof(compass_png$71e9fdac3843215fc95a99869cc33231102458221, _hitBox), 0},
 	{(uint16_t)offsetof(compass_png$71e9fdac3843215fc95a99869cc33231102458221, holder), 0},
 	{(uint16_t)offsetof(compass_png$71e9fdac3843215fc95a99869cc33231102458221, _bitmapData), 0},
@@ -70,7 +71,7 @@ const As3Class compass_png$71e9fdac3843215fc95a99869cc33231102458221_class = {
 	"compass_png$71e9fdac3843215fc95a99869cc33231102458221", &Bitmap_class, (void *(*)(void))compass_png$71e9fdac3843215fc95a99869cc33231102458221_new,
 	.gvt = &compass_png$71e9fdac3843215fc95a99869cc33231102458221_gvt,
 	.gcRefs = compass_png$71e9fdac3843215fc95a99869cc33231102458221_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 };
 
 compass_png$71e9fdac3843215fc95a99869cc33231102458221 *compass_png$71e9fdac3843215fc95a99869cc33231102458221_new(void)

@@ -19,7 +19,7 @@ static const As3GcRef squishout_mp3$1622bc1c1764789350cb20e5f4b4d0661401676239_g
 	{(uint16_t)offsetof(squishout_mp3$1622bc1c1764789350cb20e5f4b4d0661401676239, _dispatchTarget), 1},
 	{(uint16_t)offsetof(squishout_mp3$1622bc1c1764789350cb20e5f4b4d0661401676239, _pcm), 0},
 	{(uint16_t)offsetof(squishout_mp3$1622bc1c1764789350cb20e5f4b4d0661401676239, url), 0},
-	{(uint16_t)offsetof(squishout_mp3$1622bc1c1764789350cb20e5f4b4d0661401676239, id3), 1},
+	{(uint16_t)offsetof(squishout_mp3$1622bc1c1764789350cb20e5f4b4d0661401676239, id3), 0},
 };
 const As3Class squishout_mp3$1622bc1c1764789350cb20e5f4b4d0661401676239_class = {
 	"squishout_mp3$1622bc1c1764789350cb20e5f4b4d0661401676239", &Sound_class, (void *(*)(void))squishout_mp3$1622bc1c1764789350cb20e5f4b4d0661401676239_new,

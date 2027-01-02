@@ -61,6 +61,7 @@ static const As3GcRef font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442_gcRefs
 	{(uint16_t)offsetof(font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442, _filterLocBd), 0},
 	{(uint16_t)offsetof(font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442, _cacheBd), 0},
 	{(uint16_t)offsetof(font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442, _ct), 0},
+	{(uint16_t)offsetof(font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442, nativeProjection), 1},
 	{(uint16_t)offsetof(font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442, _hitBox), 0},
 	{(uint16_t)offsetof(font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442, holder), 0},
 	{(uint16_t)offsetof(font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442, _bitmapData), 0},
@@ -70,7 +71,7 @@ const As3Class font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442_class = {
 	"font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442", &Bitmap_class, (void *(*)(void))font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442_new,
 	.gvt = &font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442_gvt,
 	.gcRefs = font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 };
 
 font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442 *font_png$1a1c739243ab199ceb70fa29d1f9a4911362726442_new(void)

@@ -61,6 +61,7 @@ static const As3GcRef forward_png_gcRefs[] = {
 	{(uint16_t)offsetof(forward_png, _filterLocBd), 0},
 	{(uint16_t)offsetof(forward_png, _cacheBd), 0},
 	{(uint16_t)offsetof(forward_png, _ct), 0},
+	{(uint16_t)offsetof(forward_png, nativeProjection), 1},
 	{(uint16_t)offsetof(forward_png, _hitBox), 0},
 	{(uint16_t)offsetof(forward_png, holder), 0},
 	{(uint16_t)offsetof(forward_png, _bitmapData), 0},
@@ -70,7 +71,7 @@ const As3Class forward_png_class = {
 	"forward_png", &Bitmap_class, (void *(*)(void))forward_png_new,
 	.gvt = &forward_png_gvt,
 	.gcRefs = forward_png_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 };
 
 forward_png *forward_png_new(void)

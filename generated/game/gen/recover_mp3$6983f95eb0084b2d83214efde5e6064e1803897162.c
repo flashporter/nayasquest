@@ -19,7 +19,7 @@ static const As3GcRef recover_mp3$6983f95eb0084b2d83214efde5e6064e1803897162_gcR
 	{(uint16_t)offsetof(recover_mp3$6983f95eb0084b2d83214efde5e6064e1803897162, _dispatchTarget), 1},
 	{(uint16_t)offsetof(recover_mp3$6983f95eb0084b2d83214efde5e6064e1803897162, _pcm), 0},
 	{(uint16_t)offsetof(recover_mp3$6983f95eb0084b2d83214efde5e6064e1803897162, url), 0},
-	{(uint16_t)offsetof(recover_mp3$6983f95eb0084b2d83214efde5e6064e1803897162, id3), 1},
+	{(uint16_t)offsetof(recover_mp3$6983f95eb0084b2d83214efde5e6064e1803897162, id3), 0},
 };
 const As3Class recover_mp3$6983f95eb0084b2d83214efde5e6064e1803897162_class = {
 	"recover_mp3$6983f95eb0084b2d83214efde5e6064e1803897162", &Sound_class, (void *(*)(void))recover_mp3$6983f95eb0084b2d83214efde5e6064e1803897162_new,

@@ -19,7 +19,7 @@ static const As3GcRef scannerbroken_mp3$0e5335b666ab3b14990be249609d7f3a18930456
 	{(uint16_t)offsetof(scannerbroken_mp3$0e5335b666ab3b14990be249609d7f3a1893045659, _dispatchTarget), 1},
 	{(uint16_t)offsetof(scannerbroken_mp3$0e5335b666ab3b14990be249609d7f3a1893045659, _pcm), 0},
 	{(uint16_t)offsetof(scannerbroken_mp3$0e5335b666ab3b14990be249609d7f3a1893045659, url), 0},
-	{(uint16_t)offsetof(scannerbroken_mp3$0e5335b666ab3b14990be249609d7f3a1893045659, id3), 1},
+	{(uint16_t)offsetof(scannerbroken_mp3$0e5335b666ab3b14990be249609d7f3a1893045659, id3), 0},
 };
 const As3Class scannerbroken_mp3$0e5335b666ab3b14990be249609d7f3a1893045659_class = {
 	"scannerbroken_mp3$0e5335b666ab3b14990be249609d7f3a1893045659", &Sound_class, (void *(*)(void))scannerbroken_mp3$0e5335b666ab3b14990be249609d7f3a1893045659_new,

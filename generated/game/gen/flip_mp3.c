@@ -19,7 +19,7 @@ static const As3GcRef flip_mp3_gcRefs[] = {
 	{(uint16_t)offsetof(flip_mp3, _dispatchTarget), 1},
 	{(uint16_t)offsetof(flip_mp3, _pcm), 0},
 	{(uint16_t)offsetof(flip_mp3, url), 0},
-	{(uint16_t)offsetof(flip_mp3, id3), 1},
+	{(uint16_t)offsetof(flip_mp3, id3), 0},
 };
 const As3Class flip_mp3_class = {
 	"flip_mp3", &Sound_class, (void *(*)(void))flip_mp3_new,

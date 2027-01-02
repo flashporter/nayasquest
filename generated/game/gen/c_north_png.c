@@ -61,6 +61,7 @@ static const As3GcRef c_north_png_gcRefs[] = {
 	{(uint16_t)offsetof(c_north_png, _filterLocBd), 0},
 	{(uint16_t)offsetof(c_north_png, _cacheBd), 0},
 	{(uint16_t)offsetof(c_north_png, _ct), 0},
+	{(uint16_t)offsetof(c_north_png, nativeProjection), 1},
 	{(uint16_t)offsetof(c_north_png, _hitBox), 0},
 	{(uint16_t)offsetof(c_north_png, holder), 0},
 	{(uint16_t)offsetof(c_north_png, _bitmapData), 0},
@@ -70,7 +71,7 @@ const As3Class c_north_png_class = {
 	"c_north_png", &Bitmap_class, (void *(*)(void))c_north_png_new,
 	.gvt = &c_north_png_gvt,
 	.gcRefs = c_north_png_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 };
 
 c_north_png *c_north_png_new(void)

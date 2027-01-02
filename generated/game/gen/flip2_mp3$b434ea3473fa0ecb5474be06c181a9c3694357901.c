@@ -19,7 +19,7 @@ static const As3GcRef flip2_mp3$b434ea3473fa0ecb5474be06c181a9c3694357901_gcRefs
 	{(uint16_t)offsetof(flip2_mp3$b434ea3473fa0ecb5474be06c181a9c3694357901, _dispatchTarget), 1},
 	{(uint16_t)offsetof(flip2_mp3$b434ea3473fa0ecb5474be06c181a9c3694357901, _pcm), 0},
 	{(uint16_t)offsetof(flip2_mp3$b434ea3473fa0ecb5474be06c181a9c3694357901, url), 0},
-	{(uint16_t)offsetof(flip2_mp3$b434ea3473fa0ecb5474be06c181a9c3694357901, id3), 1},
+	{(uint16_t)offsetof(flip2_mp3$b434ea3473fa0ecb5474be06c181a9c3694357901, id3), 0},
 };
 const As3Class flip2_mp3$b434ea3473fa0ecb5474be06c181a9c3694357901_class = {
 	"flip2_mp3$b434ea3473fa0ecb5474be06c181a9c3694357901", &Sound_class, (void *(*)(void))flip2_mp3$b434ea3473fa0ecb5474be06c181a9c3694357901_new,

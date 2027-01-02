@@ -61,6 +61,7 @@ static const As3GcRef arrowsrotate_png$c11b743e0e044ee8d5419c28466a8952257961088
 	{(uint16_t)offsetof(arrowsrotate_png$c11b743e0e044ee8d5419c28466a8952257961088, _filterLocBd), 0},
 	{(uint16_t)offsetof(arrowsrotate_png$c11b743e0e044ee8d5419c28466a8952257961088, _cacheBd), 0},
 	{(uint16_t)offsetof(arrowsrotate_png$c11b743e0e044ee8d5419c28466a8952257961088, _ct), 0},
+	{(uint16_t)offsetof(arrowsrotate_png$c11b743e0e044ee8d5419c28466a8952257961088, nativeProjection), 1},
 	{(uint16_t)offsetof(arrowsrotate_png$c11b743e0e044ee8d5419c28466a8952257961088, _hitBox), 0},
 	{(uint16_t)offsetof(arrowsrotate_png$c11b743e0e044ee8d5419c28466a8952257961088, holder), 0},
 	{(uint16_t)offsetof(arrowsrotate_png$c11b743e0e044ee8d5419c28466a8952257961088, _bitmapData), 0},
@@ -70,7 +71,7 @@ const As3Class arrowsrotate_png$c11b743e0e044ee8d5419c28466a8952257961088_class 
 	"arrowsrotate_png$c11b743e0e044ee8d5419c28466a8952257961088", &Bitmap_class, (void *(*)(void))arrowsrotate_png$c11b743e0e044ee8d5419c28466a8952257961088_new,
 	.gvt = &arrowsrotate_png$c11b743e0e044ee8d5419c28466a8952257961088_gvt,
 	.gcRefs = arrowsrotate_png$c11b743e0e044ee8d5419c28466a8952257961088_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 };
 
 arrowsrotate_png$c11b743e0e044ee8d5419c28466a8952257961088 *arrowsrotate_png$c11b743e0e044ee8d5419c28466a8952257961088_new(void)

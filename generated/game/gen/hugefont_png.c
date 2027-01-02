@@ -61,6 +61,7 @@ static const As3GcRef hugefont_png_gcRefs[] = {
 	{(uint16_t)offsetof(hugefont_png, _filterLocBd), 0},
 	{(uint16_t)offsetof(hugefont_png, _cacheBd), 0},
 	{(uint16_t)offsetof(hugefont_png, _ct), 0},
+	{(uint16_t)offsetof(hugefont_png, nativeProjection), 1},
 	{(uint16_t)offsetof(hugefont_png, _hitBox), 0},
 	{(uint16_t)offsetof(hugefont_png, holder), 0},
 	{(uint16_t)offsetof(hugefont_png, _bitmapData), 0},
@@ -70,7 +71,7 @@ const As3Class hugefont_png_class = {
 	"hugefont_png", &Bitmap_class, (void *(*)(void))hugefont_png_new,
 	.gvt = &hugefont_png_gvt,
 	.gcRefs = hugefont_png_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 };
 
 hugefont_png *hugefont_png_new(void)

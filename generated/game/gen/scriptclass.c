@@ -77,6 +77,7 @@ static const As3GcRef scriptclass_gcRefs[] = {
 	{(uint16_t)offsetof(scriptclass, _filterLocBd), 0},
 	{(uint16_t)offsetof(scriptclass, _cacheBd), 0},
 	{(uint16_t)offsetof(scriptclass, _ct), 0},
+	{(uint16_t)offsetof(scriptclass, nativeProjection), 1},
 	{(uint16_t)offsetof(scriptclass, _hitBox), 0},
 	{(uint16_t)offsetof(scriptclass, holder), 0},
 	{(uint16_t)offsetof(scriptclass, focusRect), 1},
@@ -100,7 +101,7 @@ const As3Class scriptclass_class = {
 	"scriptclass", &Sprite_class, (void *(*)(void))scriptclass_new,
 	.gvt = &scriptclass_gvt,
 	.gcRefs = scriptclass_gcRefs,
-	.gcRefCount = 37,
+	.gcRefCount = 38,
 };
 
 scriptclass *scriptclass_new(void)

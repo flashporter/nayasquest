@@ -19,7 +19,7 @@ static const As3GcRef _1__noise_mp3$2cda3b4823cd87d610c8e1e0582d9a4b1624630271_g
 	{(uint16_t)offsetof(_1__noise_mp3$2cda3b4823cd87d610c8e1e0582d9a4b1624630271, _dispatchTarget), 1},
 	{(uint16_t)offsetof(_1__noise_mp3$2cda3b4823cd87d610c8e1e0582d9a4b1624630271, _pcm), 0},
 	{(uint16_t)offsetof(_1__noise_mp3$2cda3b4823cd87d610c8e1e0582d9a4b1624630271, url), 0},
-	{(uint16_t)offsetof(_1__noise_mp3$2cda3b4823cd87d610c8e1e0582d9a4b1624630271, id3), 1},
+	{(uint16_t)offsetof(_1__noise_mp3$2cda3b4823cd87d610c8e1e0582d9a4b1624630271, id3), 0},
 };
 const As3Class _1__noise_mp3$2cda3b4823cd87d610c8e1e0582d9a4b1624630271_class = {
 	"_1__noise_mp3$2cda3b4823cd87d610c8e1e0582d9a4b1624630271", &Sound_class, (void *(*)(void))_1__noise_mp3$2cda3b4823cd87d610c8e1e0582d9a4b1624630271_new,

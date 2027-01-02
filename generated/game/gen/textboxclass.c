@@ -65,6 +65,7 @@ static const As3GcRef textboxclass_gcRefs[] = {
 	{(uint16_t)offsetof(textboxclass, _filterLocBd), 0},
 	{(uint16_t)offsetof(textboxclass, _cacheBd), 0},
 	{(uint16_t)offsetof(textboxclass, _ct), 0},
+	{(uint16_t)offsetof(textboxclass, nativeProjection), 1},
 	{(uint16_t)offsetof(textboxclass, _hitBox), 0},
 	{(uint16_t)offsetof(textboxclass, holder), 0},
 	{(uint16_t)offsetof(textboxclass, focusRect), 1},
@@ -84,7 +85,7 @@ const As3Class textboxclass_class = {
 	"textboxclass", &Sprite_class, (void *(*)(void))textboxclass_new,
 	.gvt = &textboxclass_gvt,
 	.gcRefs = textboxclass_gcRefs,
-	.gcRefCount = 33,
+	.gcRefCount = 34,
 };
 
 textboxclass *textboxclass_new(void)

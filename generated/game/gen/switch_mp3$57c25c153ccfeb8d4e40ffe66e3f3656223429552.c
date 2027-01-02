@@ -19,7 +19,7 @@ static const As3GcRef switch_mp3$57c25c153ccfeb8d4e40ffe66e3f3656223429552_gcRef
 	{(uint16_t)offsetof(switch_mp3$57c25c153ccfeb8d4e40ffe66e3f3656223429552, _dispatchTarget), 1},
 	{(uint16_t)offsetof(switch_mp3$57c25c153ccfeb8d4e40ffe66e3f3656223429552, _pcm), 0},
 	{(uint16_t)offsetof(switch_mp3$57c25c153ccfeb8d4e40ffe66e3f3656223429552, url), 0},
-	{(uint16_t)offsetof(switch_mp3$57c25c153ccfeb8d4e40ffe66e3f3656223429552, id3), 1},
+	{(uint16_t)offsetof(switch_mp3$57c25c153ccfeb8d4e40ffe66e3f3656223429552, id3), 0},
 };
 const As3Class switch_mp3$57c25c153ccfeb8d4e40ffe66e3f3656223429552_class = {
 	"switch_mp3$57c25c153ccfeb8d4e40ffe66e3f3656223429552", &Sound_class, (void *(*)(void))switch_mp3$57c25c153ccfeb8d4e40ffe66e3f3656223429552_new,

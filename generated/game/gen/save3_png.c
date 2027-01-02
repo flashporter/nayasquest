@@ -61,6 +61,7 @@ static const As3GcRef save3_png_gcRefs[] = {
 	{(uint16_t)offsetof(save3_png, _filterLocBd), 0},
 	{(uint16_t)offsetof(save3_png, _cacheBd), 0},
 	{(uint16_t)offsetof(save3_png, _ct), 0},
+	{(uint16_t)offsetof(save3_png, nativeProjection), 1},
 	{(uint16_t)offsetof(save3_png, _hitBox), 0},
 	{(uint16_t)offsetof(save3_png, holder), 0},
 	{(uint16_t)offsetof(save3_png, _bitmapData), 0},
@@ -70,7 +71,7 @@ const As3Class save3_png_class = {
 	"save3_png", &Bitmap_class, (void *(*)(void))save3_png_new,
 	.gvt = &save3_png_gvt,
 	.gcRefs = save3_png_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 };
 
 save3_png *save3_png_new(void)

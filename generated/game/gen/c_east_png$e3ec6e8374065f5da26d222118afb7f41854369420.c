@@ -61,6 +61,7 @@ static const As3GcRef c_east_png$e3ec6e8374065f5da26d222118afb7f41854369420_gcRe
 	{(uint16_t)offsetof(c_east_png$e3ec6e8374065f5da26d222118afb7f41854369420, _filterLocBd), 0},
 	{(uint16_t)offsetof(c_east_png$e3ec6e8374065f5da26d222118afb7f41854369420, _cacheBd), 0},
 	{(uint16_t)offsetof(c_east_png$e3ec6e8374065f5da26d222118afb7f41854369420, _ct), 0},
+	{(uint16_t)offsetof(c_east_png$e3ec6e8374065f5da26d222118afb7f41854369420, nativeProjection), 1},
 	{(uint16_t)offsetof(c_east_png$e3ec6e8374065f5da26d222118afb7f41854369420, _hitBox), 0},
 	{(uint16_t)offsetof(c_east_png$e3ec6e8374065f5da26d222118afb7f41854369420, holder), 0},
 	{(uint16_t)offsetof(c_east_png$e3ec6e8374065f5da26d222118afb7f41854369420, _bitmapData), 0},
@@ -70,7 +71,7 @@ const As3Class c_east_png$e3ec6e8374065f5da26d222118afb7f41854369420_class = {
 	"c_east_png$e3ec6e8374065f5da26d222118afb7f41854369420", &Bitmap_class, (void *(*)(void))c_east_png$e3ec6e8374065f5da26d222118afb7f41854369420_new,
 	.gvt = &c_east_png$e3ec6e8374065f5da26d222118afb7f41854369420_gvt,
 	.gcRefs = c_east_png$e3ec6e8374065f5da26d222118afb7f41854369420_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 };
 
 c_east_png$e3ec6e8374065f5da26d222118afb7f41854369420 *c_east_png$e3ec6e8374065f5da26d222118afb7f41854369420_new(void)

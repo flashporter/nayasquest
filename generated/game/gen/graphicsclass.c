@@ -175,6 +175,7 @@ static const As3GcRef graphicsclass_gcRefs[] = {
 	{(uint16_t)offsetof(graphicsclass, _filterLocBd), 0},
 	{(uint16_t)offsetof(graphicsclass, _cacheBd), 0},
 	{(uint16_t)offsetof(graphicsclass, _ct), 0},
+	{(uint16_t)offsetof(graphicsclass, nativeProjection), 1},
 	{(uint16_t)offsetof(graphicsclass, _hitBox), 0},
 	{(uint16_t)offsetof(graphicsclass, holder), 0},
 	{(uint16_t)offsetof(graphicsclass, focusRect), 1},
@@ -254,7 +255,7 @@ const As3Class graphicsclass_class = {
 	"graphicsclass", &Sprite_class, (void *(*)(void))graphicsclass_new,
 	.gvt = &graphicsclass_gvt,
 	.gcRefs = graphicsclass_gcRefs,
-	.gcRefCount = 93,
+	.gcRefCount = 94,
 };
 
 graphicsclass *graphicsclass_new(void)

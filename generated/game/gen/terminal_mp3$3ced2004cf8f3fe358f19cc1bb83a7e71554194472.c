@@ -19,7 +19,7 @@ static const As3GcRef terminal_mp3$3ced2004cf8f3fe358f19cc1bb83a7e71554194472_gc
 	{(uint16_t)offsetof(terminal_mp3$3ced2004cf8f3fe358f19cc1bb83a7e71554194472, _dispatchTarget), 1},
 	{(uint16_t)offsetof(terminal_mp3$3ced2004cf8f3fe358f19cc1bb83a7e71554194472, _pcm), 0},
 	{(uint16_t)offsetof(terminal_mp3$3ced2004cf8f3fe358f19cc1bb83a7e71554194472, url), 0},
-	{(uint16_t)offsetof(terminal_mp3$3ced2004cf8f3fe358f19cc1bb83a7e71554194472, id3), 1},
+	{(uint16_t)offsetof(terminal_mp3$3ced2004cf8f3fe358f19cc1bb83a7e71554194472, id3), 0},
 };
 const As3Class terminal_mp3$3ced2004cf8f3fe358f19cc1bb83a7e71554194472_class = {
 	"terminal_mp3$3ced2004cf8f3fe358f19cc1bb83a7e71554194472", &Sound_class, (void *(*)(void))terminal_mp3$3ced2004cf8f3fe358f19cc1bb83a7e71554194472_new,

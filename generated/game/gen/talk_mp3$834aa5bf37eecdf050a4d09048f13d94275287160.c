@@ -19,7 +19,7 @@ static const As3GcRef talk_mp3$834aa5bf37eecdf050a4d09048f13d94275287160_gcRefs[
 	{(uint16_t)offsetof(talk_mp3$834aa5bf37eecdf050a4d09048f13d94275287160, _dispatchTarget), 1},
 	{(uint16_t)offsetof(talk_mp3$834aa5bf37eecdf050a4d09048f13d94275287160, _pcm), 0},
 	{(uint16_t)offsetof(talk_mp3$834aa5bf37eecdf050a4d09048f13d94275287160, url), 0},
-	{(uint16_t)offsetof(talk_mp3$834aa5bf37eecdf050a4d09048f13d94275287160, id3), 1},
+	{(uint16_t)offsetof(talk_mp3$834aa5bf37eecdf050a4d09048f13d94275287160, id3), 0},
 };
 const As3Class talk_mp3$834aa5bf37eecdf050a4d09048f13d94275287160_class = {
 	"talk_mp3$834aa5bf37eecdf050a4d09048f13d94275287160", &Sound_class, (void *(*)(void))talk_mp3$834aa5bf37eecdf050a4d09048f13d94275287160_new,

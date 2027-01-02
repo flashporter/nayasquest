@@ -88,6 +88,7 @@ static const As3GcRef gameclass_gcRefs[] = {
 	{(uint16_t)offsetof(gameclass, _filterLocBd), 0},
 	{(uint16_t)offsetof(gameclass, _cacheBd), 0},
 	{(uint16_t)offsetof(gameclass, _ct), 0},
+	{(uint16_t)offsetof(gameclass, nativeProjection), 1},
 	{(uint16_t)offsetof(gameclass, _hitBox), 0},
 	{(uint16_t)offsetof(gameclass, holder), 0},
 	{(uint16_t)offsetof(gameclass, focusRect), 1},
@@ -114,7 +115,7 @@ const As3Class gameclass_class = {
 	"gameclass", &Sprite_class, NULL,
 	.gvt = &gameclass_gvt,
 	.gcRefs = gameclass_gcRefs,
-	.gcRefCount = 40,
+	.gcRefCount = 41,
 };
 
 gameclass *gameclass_new(entityclass *param1, musicclass *param2)

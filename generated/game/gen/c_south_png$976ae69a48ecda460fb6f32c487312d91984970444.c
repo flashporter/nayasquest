@@ -61,6 +61,7 @@ static const As3GcRef c_south_png$976ae69a48ecda460fb6f32c487312d91984970444_gcR
 	{(uint16_t)offsetof(c_south_png$976ae69a48ecda460fb6f32c487312d91984970444, _filterLocBd), 0},
 	{(uint16_t)offsetof(c_south_png$976ae69a48ecda460fb6f32c487312d91984970444, _cacheBd), 0},
 	{(uint16_t)offsetof(c_south_png$976ae69a48ecda460fb6f32c487312d91984970444, _ct), 0},
+	{(uint16_t)offsetof(c_south_png$976ae69a48ecda460fb6f32c487312d91984970444, nativeProjection), 1},
 	{(uint16_t)offsetof(c_south_png$976ae69a48ecda460fb6f32c487312d91984970444, _hitBox), 0},
 	{(uint16_t)offsetof(c_south_png$976ae69a48ecda460fb6f32c487312d91984970444, holder), 0},
 	{(uint16_t)offsetof(c_south_png$976ae69a48ecda460fb6f32c487312d91984970444, _bitmapData), 0},
@@ -70,7 +71,7 @@ const As3Class c_south_png$976ae69a48ecda460fb6f32c487312d91984970444_class = {
 	"c_south_png$976ae69a48ecda460fb6f32c487312d91984970444", &Bitmap_class, (void *(*)(void))c_south_png$976ae69a48ecda460fb6f32c487312d91984970444_new,
 	.gvt = &c_south_png$976ae69a48ecda460fb6f32c487312d91984970444_gvt,
 	.gcRefs = c_south_png$976ae69a48ecda460fb6f32c487312d91984970444_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 };
 
 c_south_png$976ae69a48ecda460fb6f32c487312d91984970444 *c_south_png$976ae69a48ecda460fb6f32c487312d91984970444_new(void)

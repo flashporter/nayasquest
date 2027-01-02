@@ -19,7 +19,7 @@ static const As3GcRef save_mp3_gcRefs[] = {
 	{(uint16_t)offsetof(save_mp3, _dispatchTarget), 1},
 	{(uint16_t)offsetof(save_mp3, _pcm), 0},
 	{(uint16_t)offsetof(save_mp3, url), 0},
-	{(uint16_t)offsetof(save_mp3, id3), 1},
+	{(uint16_t)offsetof(save_mp3, id3), 0},
 };
 const As3Class save_mp3_class = {
 	"save_mp3", &Sound_class, (void *(*)(void))save_mp3_new,
