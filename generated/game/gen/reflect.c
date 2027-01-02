@@ -6516,6 +6516,12 @@ static Any thunk_LoaderInfo_gameHost(void *self, int argc, const Any *argv)
 	return any_str(LoaderInfo_gameHost());
 }
 
+static Any thunk_LoaderInfo_queryOf(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return LoaderInfo_queryOf((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)));
+}
+
 static Any thunk_LoaderInfo_tellLoaded(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
@@ -6555,6 +6561,7 @@ static const As3FieldInfo fields_LoaderInfo[] = {
 };
 static const As3MethodInfo methods_LoaderInfo[] = {
 	{"gameHost", (void *)LoaderInfo_gameHost, thunk_LoaderInfo_gameHost, true, 0, 0},
+	{"queryOf", (void *)LoaderInfo_queryOf, thunk_LoaderInfo_queryOf, true, 1, 'p'},
 	{"tellLoaded", (void *)LoaderInfo_tellLoaded, thunk_LoaderInfo_tellLoaded, false, 0, 0},
 	{"$new", (void *)LoaderInfo_new, thunk_LoaderInfo_new, true, 0},
 };
@@ -7503,6 +7510,8 @@ static const As3FieldInfo fields_MovieClip[] = {
 	{"CATCH_UP", 'i', 0, 0, &MovieClip_CATCH_UP, 'p', NULL},
 	{"_letGo", 'b', 0, offsetof(MovieClip, _letGo), NULL, 'p', NULL},
 	{"_deadAt", 'i', 0, offsetof(MovieClip, _deadAt), NULL, 'p', NULL},
+	{"_proofs", 'i', 0, 0, &MovieClip__proofs, 'p', NULL},
+	{"_countedAt", 'i', 0, 0, &MovieClip__countedAt, 'p', NULL},
 	{"LET_GO_WAIT", 'i', 0, 0, &MovieClip_LET_GO_WAIT, 'p', NULL},
 	{"LET_GO_ASK", 'i', 0, 0, &MovieClip_LET_GO_ASK, 'p', NULL},
 	{"ASK_AGAIN", 'i', 0, 0, &MovieClip_ASK_AGAIN, 'p', NULL},
@@ -17196,12 +17205,12 @@ const As3ClassInfo As3_reflect[] = {
 	{&ListenerEntry_class, fields_ListenerEntry, 4, methods_ListenerEntry, 3, 0, ListenerEntry_static_init},
 	{&Loader_class, fields_Loader, 7, methods_Loader, 18, 0, Loader_static_init},
 	{&LoaderContext_class, fields_LoaderContext, 7, methods_LoaderContext, 3, 0, LoaderContext_static_init},
-	{&LoaderInfo_class, fields_LoaderInfo, 22, methods_LoaderInfo, 3, 0, LoaderInfo_static_init},
+	{&LoaderInfo_class, fields_LoaderInfo, 22, methods_LoaderInfo, 4, 0, LoaderInfo_static_init},
 	{&Main_class, fields_Main, 93, methods_Main, 20, 0, Main_static_init},
 	{&Matrix3D_class, fields_Matrix3D, 1, methods_Matrix3D, 39, 0, Matrix3D_static_init},
 	{&MorphShape_class, NULL, 0, methods_MorphShape, 2, 0, MorphShape_static_init},
 	{&MouseEvent_class, fields_MouseEvent, 20, methods_MouseEvent, 3, 0, MouseEvent_static_init},
-	{&MovieClip_class, fields_MovieClip, 51, methods_MovieClip, 47, (uint32_t)offsetof(MovieClip, _dyn), MovieClip_static_init},
+	{&MovieClip_class, fields_MovieClip, 53, methods_MovieClip, 47, (uint32_t)offsetof(MovieClip, _dyn), MovieClip_static_init},
 	{&NativeError_class, NULL, 0, methods_NativeError, 2, 0, NativeError_static_init},
 	{&NativeWindow_class, fields_NativeWindow, 8, methods_NativeWindow, 35, 0, NativeWindow_static_init},
 	{&NormalTTF_class, NULL, 0, methods_NormalTTF, 1, (uint32_t)offsetof(NormalTTF, _dyn), NormalTTF_static_init},
